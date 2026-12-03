@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "Please cite Per Ullberg, identify the paper and commit used, and acknowledge AI assistance by Mika (Agent 1) and Nyx (Agent 2)."
+type: software
+title: "Powers of two with missing ternary digits"
+authors:
+  - family-names: Ullberg
+    given-names: Per
+abstract: >-
+  Mathematical research drafts and reproducible computations for Erdős problem 406.
+  Includes a proposed uniform counting bound and an extension of the finite verification
+  for the missing ternary digit 2. Per Ullberg directed the project. Mika (Agent 1)
+  and Nyx (Agent 2) are AI research assistants.
+keywords:
+  - number theory
+  - ternary digits
+  - powers of two
+  - computational verification
+  - Erdős problem 406
+
+url: "https://github.com/hmzakat-byte/erdos-406-research"
