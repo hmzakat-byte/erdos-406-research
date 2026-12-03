@@ -1,0 +1,5 @@
+'Erdos406.LeadingGrid.gap_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos406.LeadingGrid.separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos406.LeadingGrid.pack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos406.LeadingGrid.count_near' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos406.LeadingGrid.weighted_near' depends on axioms: [propext, Classical.choice, Quot.sound]

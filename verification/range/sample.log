@@ -1,0 +1,3 @@
+offset 3^45 width 45 jobs [0,128)
+bases 131072 bucket entries 2681380452 passed first 37456122 passed second 650674 exact tests 11407
+PASS

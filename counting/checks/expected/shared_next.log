@@ -1,0 +1,25 @@
+Evaluating pair correlations 1 2.689
+v 1 base 2.689 n 18 mass 0.20996475277771873 implied 2.6842777625960017
+Exact triangle test at 67107/25000 with M = 1
+Evaluating pair correlations 1 2.693
+v 1 base 2.693 n 15 mass 0.25253997574001735 implied 2.6880233297242637
+Exact triangle test at 134407/50000 with M = 1
+Evaluating pair correlations 2188 2.689
+v 2188 base 2.689 n 27 mass 0.04822259251338818 implied 2.682830683793467
+Exact triangle test at 67071/25000 with M = 1
+Evaluating pair correlations 4375 2.689
+v 4375 base 2.689 n 27 mass 0.04818472366456721 implied 2.682829087100793
+Exact triangle test at 67071/25000 with M = 1
+Evaluating pair correlations 2188 2.693
+v 2188 base 2.693 n 21 mass 0.0973569733836517 implied 2.6869283704628555
+Exact triangle test at 134407/50000 with M = 1
+Evaluating pair correlations 4375 2.693
+v 4375 base 2.693 n 21 mass 0.09752946913966892 implied 2.6869329794305026
+Exact triangle test at 134407/50000 with M = 1
+Evaluating pair correlations 730 2.693
+v 730 base 2.693 n 21 mass 0.040053048524576744 implied 2.6846168896103153
+Exact triangle test at 134407/50000 with M = 1
+Evaluating pair correlations 5833 2.693
+v 5833 base 2.693 n 21 mass 0.040361172637294836 implied 2.6846368252043167
+Exact triangle test at 134407/50000 with M = 1
+All exact triangle tests passed.

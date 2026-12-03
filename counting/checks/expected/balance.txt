@@ -1,0 +1,11 @@
+suffix depth multiplier between 1221363882804 and 1221363882805 in units of 10^-12
+suffix count exponent between 549230930794 and 549230930795 in units of 10^-12
+ordinary and translated leading depth multiplier between 23819949902 and 23819949903 in units of 10^-12
+ordinary and translated count exponent between 548324469505 and 548324469506 in units of 10^-12
+sparse count exponent below .598
+All rational comparisons passed.
+Near-miss spacing slack passed.
+Extra window comparisons passed.
+rebalanced suffix exponent between 549228180793 and 549228180794 in units of 10^-12
+rebalanced leading multiplier between 23829843459 and 23829843460 in units of 10^-12
+rebalanced whole exponent between 548320818087 and 548320818088 in units of 10^-12

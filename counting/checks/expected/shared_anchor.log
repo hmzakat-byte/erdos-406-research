@@ -1,0 +1,9 @@
+Evaluating pair correlations 1 2.689
+implied (display) 2.6827715579820843
+Exact anchor test passed at 67071/25000
+Evaluating pair correlations 730 2.689
+v 730 base 2.689 n 21 mass 0.03612290949840887 implied 2.6803610904649067
+Exact triangle test at 67071/25000 with M = 1
+Evaluating pair correlations 5833 2.689
+v 5833 base 2.689 n 21 mass 0.036354464519029524 implied 2.680377686264339
+Exact triangle test at 67071/25000 with M = 1

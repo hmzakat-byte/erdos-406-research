@@ -1,0 +1,24 @@
+# Independent review
+
+We welcome error reports as much as confirmations. Open an issue for each mathematical objection or reproducibility problem. Identify the commit you reviewed. Omit private details from logs.
+
+## Counting argument
+
+1. Specify the missing digit and the interval under consideration. Check how the proof treats short expansions, leading zeros, parity and arbitrary interval starts.
+2. Check each transition from a digit sum to a character estimate. Pay particular attention to repeated slopes, conditioning on low digits and the uniformity of the estimates.
+3. Reproduce the numerical inequalities. Check how finite calculations extend to arbitrary depth, how rounded constants enter the final balance and whether every loss fits the stated exponent.
+4. Identify any imported lemma and state precisely where its hypotheses enter. A simpler proof of any step is welcome.
+
+## Finite computation
+
+1. Compare the coverage argument in the paper against the loops in the source. In particular check wraparound at the circular table boundary, unsigned arithmetic, and the outward rounding used in the three filters.
+2. Record your operating system, compiler, library versions, thread count, commands, exit status and counts. Please distinguish a sample run, a rerun of the supplied program and an independent implementation.
+3. For an independent check, use a different decomposition of the exponent or a separate implementation of the modular tests. A single missed survivor at any filtering stage matters, even if a later trit eliminates it.
+4. If reporting a discrepancy, include the job interval and the first stage that disagrees. A residue without a 2 in a finite suffix is a candidate requiring more digits.
+
+## Background
+
+* [Erdős problem 406](https://www.erdosproblems.com/406) gives the finiteness question and references.
+* [Saye, Journal of Integer Sequences 25 (2022), article 22.3.4](https://cs.uwaterloo.ca/journals/JIS/VOL25/Saye/saye3.html) supplies the lower interval.
+* [Lagarias, Ternary expansions of powers of 2](https://arxiv.org/abs/math/0512006) develops the counting and dynamical setting.
+* [Thaler, A power saving in the count of exceptions to Erdős’s conjecture on ternary expansions of powers of 2](https://aixiv.online/abs/2611.01216) is related work on counting. Compare the hypotheses on multipliers and the explicit constants before comparing exponents.

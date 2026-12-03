@@ -1,0 +1,8 @@
+'Band.lift' depends on axioms: [propext]
+'Band.last_digit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Band.cubic' depends on axioms: [propext]
+'Band.lookup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Band.middle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Band.bins' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Band.guard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Band.precision' depends on axioms: [propext]

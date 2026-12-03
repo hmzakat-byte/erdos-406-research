@@ -1,0 +1,12 @@
+Evaluating pair correlations 1 2.689
+target 2.689 n 21 mass 0.7723353537538357 implied base 2.6876540837428196
+Evaluating pair correlations 2188 2.689
+target 2.689 n 21 mass 0.8232338300712678 implied base 2.6879865266287477
+Evaluating pair correlations 4375 2.689
+target 2.689 n 21 mass 0.8232304968561904 implied base 2.6879865055367174
+Evaluating pair correlations 1 2.693
+target 2.693 n 18 mass 0.8528101130739136 implied base 2.692034463531333
+Evaluating pair correlations 2188 2.693
+target 2.693 n 18 mass 0.9596025303169387 implied base 2.692749901597364
+Evaluating pair correlations 4375 2.693
+target 2.693 n 18 mass 0.9597572691765264 implied base 2.6927508794786195

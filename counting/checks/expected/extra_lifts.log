@@ -1,0 +1,14 @@
+ordinary 8-trit lifts of 1 upper (display) 2.687334959528153
+Evaluating pair correlations 730 2.693
+v 730 base 2.693 n 33 mass 0.04674433648707184 implied 2.687875015626173
+Exact triangle test at 134407/50000 with M = 18
+Evaluating pair correlations 1459 2.693
+v 1459 base 2.693 n 33 mass 0.024366552811802823 implied 2.686786242803995
+Exact triangle test at 134407/50000 with M = 18
+Evaluating pair correlations 5104 2.693
+v 5104 base 2.693 n 33 mass 0.02422184359852748 implied 2.6867762900982717
+Exact triangle test at 134407/50000 with M = 18
+Evaluating pair correlations 5833 2.693
+v 5833 base 2.693 n 33 mass 0.04719744728032727 implied 2.6878911407588744
+Exact triangle test at 134407/50000 with M = 18
+All extra lifts passed at T=2.68814.
