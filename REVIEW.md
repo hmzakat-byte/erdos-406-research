@@ -2,6 +2,12 @@
 
 We welcome error reports as much as confirmations. Open an issue for each mathematical objection or reproducibility problem. Identify the commit you reviewed. Omit private details from logs.
 
+## Uniform blocks and first occurrences
+
+1. Run `python3 updates/2026-12-04/uniform-blocks/verify.py` and compare with the saved output. Check the folded cosine inequalities, including the strict margin used for the asymptotics.
+2. Check the passage from primitive character sums to arbitrary intervals. In particular, track parity, the triangle centered at a half-integer, and the loss of partial blocks at both ends.
+3. Distinguish the two questions of whether a power passes a finite digit test and whether its full expansion omits 2. Check the uniform error term with the integer floor retained in the main term.
+
 ## Counting argument
 
 1. Specify the missing digit and the interval under consideration. Check how the proof treats short expansions, leading zeros, parity and arbitrary interval starts.

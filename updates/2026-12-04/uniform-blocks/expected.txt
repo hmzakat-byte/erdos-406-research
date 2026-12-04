@@ -1,0 +1,21 @@
+Machin bounds give 3.14159 < pi < 3.14160
+Quadratic weight
+  pair 0,1 minimum Bernstein coefficient >= 0.005523241728
+  pair 0,2 minimum Bernstein coefficient >= 0.003453706061
+  pair 1,2 minimum Bernstein coefficient >= 0.411046483457
+  primitive prefactor 107/144 < 0.746
+  alpha 0.410788719169467...
+  depth factor 1.113036672949472...
+Reflected quartic weight
+  pair 0,1 minimum Bernstein coefficient >= 0.000054028138
+  pair 0,2 minimum Bernstein coefficient >= 0.000051590939
+  pair 1,2 minimum Bernstein coefficient >= 0.406008056277
+  1 <= f < 1.5 and the pair bounds also hold with rho = 0.79704
+  primitive prefactor 962353/1291221 < 0.746
+  alpha 0.411558914766441...
+  depth factor 1.115123526616025...
+Both weights pass the common bounds 0.794, 1.16, 2.60 and 14 D^k + 4
+Primitive triangle mass tests passed through modulus 243
+Lift and first-hit projection tests passed for both generators, k = 0,...,7
+All cyclic interval starts and first-hit gaps passed for both weights, k = 0,...,6
+PASS

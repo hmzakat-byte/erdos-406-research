@@ -1,0 +1,519 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{amsmath,amssymb,booktabs,geometry,xcolor,hyperref}
+\geometry{left=26mm,right=26mm,top=24mm,bottom=24mm,headheight=15pt}
+\definecolor{ink}{RGB}{21,73,92}
+\hypersetup{colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdfauthor={Per Ullberg},
+ pdftitle={Uniform blocks of exponents forcing a ternary 2 in powers of two},
+ pdfsubject={Erdos problem 406. Research draft of 4 December 2026.},
+ pdfkeywords={ternary digits, exponential sums, character sums, powers of two}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\fl}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\head}[1]{\par\medskip\noindent\textbf{#1.}\enspace}
+\newcommand{\done}{\unskip\nobreak\hfill\(\square\)\par}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\setlength{\parindent}{1em}
+\setlength{\parskip}{2pt plus 1pt}
+\setlength{\emergencystretch}{1.5em}
+\clubpenalty=8000
+\widowpenalty=8000
+\raggedbottom
+\pagestyle{myheadings}
+\markright{\small\itshape P. Ullberg\qquad Uniform blocks of exponents}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries Uniform blocks of exponents forcing\\[3pt]
+a ternary 2 in powers of two\par}
+\vspace{11pt}
+{\large Per Ullberg}\quad(project lead)\\[4pt]
+AI research assistance by Mika (Agent 1) and Nyx (Agent 2)\\[4pt]
+4 December 2026\quad\textit{Research draft for independent review}
+\end{center}
+
+\begin{abstract}
+Let \(I\) be any interval of \(N\) consecutive nonnegative exponents.
+Put \(D=3\sqrt{0.79705}\), \(k=\lfloor\log_D N\rfloor\) and
+\(\alpha=\log_D(3/2)=0.411558914766\ldots\).
+At most \(2.60N^{1-\alpha}\) exponents \(n\in I\) have no 2 in the
+lowest \(k+1\) ternary digits of \(2^n\). If \(N^\alpha\ge3\), the
+interval contains a block of length \(L>N^\alpha/9\), starting at a
+multiple of \(L\), on which every power has a 2 among these digits.
+Here \(L\) is a power of three. We also count powers whose first 2
+appears exactly one place later. The two counts have uniform asymptotics
+at this depth. The proof uses a weighted cosine inequality on a binary
+tree, a rational polynomial certificate and a triangular Fourier
+estimate. The assertion about blocks leaves open the possibility of
+isolated powers omitting 2 altogether.
+\end{abstract}
+
+\section{Statements}
+
+Erd\H os problem 406 asks whether only finitely many powers of two omit
+the ternary digit 2 \cite{problem}. The known examples have exponents
+\(0,2,8\). The computations in \cite{intervals} treat an initial range
+and intervals around specified centers. Here the starting point of the
+interval is arbitrary. The location of the block inside it may vary.
+
+Count positions from zero at the units trit. Let \(b(n)\) be the least
+position of a 2 in \(2^n\), with \(b(n)=\infty\) if there is none.
+For \(k\ge0\) define
+\[
+ C_k(I)=\#\{n\in I:b(n)>k\},\qquad
+ F_k(I)=\#\{n\in I:b(n)=k+1\}.
+\]
+Leading zeros are allowed. Write \(p_k=(2/3)^k\). For a parameter
+\(\rho\) define
+\begin{equation}\label{eq:parameters}
+ A=2\sqrt\rho,\quad D=3\sqrt\rho,\quad
+ \alpha=\log_D(3/2),\quad k_N=\fl{\log_D N}.
+\end{equation}
+All logarithms without a subscript are natural. Decimal constants in
+inequalities and polynomial coefficients denote exact rationals.
+
+\begin{theorem}\label{th:main}
+Use either row of the following table, with exact parameters given by
+\eqref{eq:parameters}. The depth factor multiplies \(\log_3 N\) before
+taking the floor in \(k_N\).
+\begin{center}
+\begin{tabular}{lcc}
+\toprule
+\(\rho\)&\(\alpha\)&Depth factor \(\log_D 3\)\\
+\midrule
+\(0.79705\)&\(0.411558914766\ldots\)&\(1.115123526616\ldots\)\\
+\(4/5\)&\(0.410788719169\ldots\)&\(1.113036672949\ldots\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+For any interval \(I\) of \(N\ge1\) consecutive nonnegative integers the
+following hold.
+\begin{enumerate}
+\item \(C_{k_N}(I)\le 2.60N^{1-\alpha}\).
+\item If \(N^\alpha\ge3\), let \(L\) be the largest power of three at most
+\(N^\alpha/3\). Some integer \(c\ge0\) satisfies
+\[
+ [cL,(c+1)L-1]\subseteq I,\qquad
+ L>N^\alpha/9,\qquad b(n)\le k_N\ \text{throughout the block}.
+\]
+\item For every integer \(k\ge0\), \(N\ge14D^k+4\) implies
+\(F_k(I)>0\).
+\item As \(N\to\infty\), uniformly in the initial exponent,
+\[
+ C_{k_N}(I)\sim \tfrac12 Np_{k_N},\qquad
+ F_{k_N}(I)\sim \tfrac16 Np_{k_N}.
+\]
+\end{enumerate}
+\end{theorem}
+
+The third part is a finite converse at a freely specified depth. It
+requires more length than \(D^k\). The fourth part reaches the actual
+depth in the first part, asymptotically. In particular the order
+\(N^{1-\alpha}\) is sharp for the count at that depth, since
+\(N^{-\alpha}\le p_{k_N}<\tfrac32 N^{-\alpha}\).
+This says nothing about sharpness of the block length or the number of
+powers with \(b(n)=\infty\).
+
+\section{A weighted inequality for two of three children}
+
+From \(x\in[0,1]\) form children \(y_d=(x+d)/3\), \(d=0,1,2\).
+Write \(u=\min(x,1-x)\). We use the two symmetric weights
+\[
+ \begin{aligned}
+ f_4(x)&=1+0.8159u-0.6796u^2-0.2699u^3+0.1321u^4,\\
+ f_2(x)&=1+\tfrac{17}{20}u(1-u).
+ \end{aligned}
+\]
+The quartic was chosen by iterating the sum over the two outer
+branches with cosine weights, interpolating normalized values and
+rounding. Only the following exact check is needed.
+
+\begin{lemma}\label{lem:cos}
+Take \((f,\rho)=(f_4,0.79705)\) or \((f_2,4/5)\).
+For any two distinct indices \(d\),
+\begin{equation}\label{eq:cos}
+ \sum_{\text{two }d}|\cos(\pi y_d)|f(y_d)\le 2\rho f(x).
+\end{equation}
+Also \(1\le f(x)<1.5\) and \(\beta=f(1/3)/(2\rho)<0.746\).
+All three inequalities remain true for \(f_4\) with
+\(\rho_* = 0.79704\).
+\end{lemma}
+
+\noindent\textit{Proof.}
+Reflection permutes the children up to reflection, so put \(x=z/2\)
+with \(0\le z\le1\). Folding the children into \([0,1/2]\) gives
+\[
+ u_0=z/6,\qquad u_1=1/3+z/6,\qquad u_2=1/3-z/6 .
+\]
+For a folded argument \(y\), use the upper bound
+\[
+ \cos(\pi y)\le \cos(py)\le
+ T(y)=\sum_{j=0}^{m/2}\frac{(-1)^j(py)^{2j}}{(2j)!}.
+\]
+For the quartic take \((p,m)=(3.14159,12)\), and for the quadratic
+take \((3.1415,8)\). The first inequality follows by monotonicity,
+the second from the negative first omitted term and decreasing tail.
+For a rational check of \(p<\pi\), use
+\(\pi=16\arctan(1/5)-4\arctan(1/239)\) and bound each arctangent
+between its eight- and nine-term alternating sums. The identity follows
+by applying the tangent doubling formula twice to \(\arctan(1/5)\),
+obtaining \(120/119\), and then subtracting \(\arctan(1/239)\)
+from the angle to give tangent 1 in the first quadrant.
+
+For each pair \(i,j\) form the ordinary polynomial
+\[
+ P(z)=2\rho f(z/2)-T(u_i)f(u_i)-T(u_j)f(u_j)
+     =\sum_{t=0}^d p_t z^t .
+\]
+Use \(d=16\) or \(10\), respectively. In the basis
+\(\binom dk z^k(1-z)^{d-k}\) its coefficients are
+\[
+ B_k=\sum_{t=0}^k p_t\binom kt\big/\binom dt .
+\]
+This identity follows by multiplying each \(z^t\) by
+\((z+(1-z))^{d-t}\). The basis functions are nonnegative and sum to
+one. The table gives lower bounds on \(\min_k B_k\) by rational
+substitution, rounded down.
+\begin{center}
+\begin{tabular}{crr}
+\toprule
+Pair & Quartic & Quadratic\\
+\midrule
+\(0,1\)&0.000054028138&0.005523241728\\
+\(0,2\)&0.000051590939&0.003453706061\\
+\(1,2\)&0.406008056277&0.411046483457\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The bounds on \(f\) follow directly for \(0\le u\le1/2\).
+For instance \((f_4-1)/u\) for \(u>0\) is at least
+\(0.8159-0.6796/2-0.2699/4>0\), and dropping
+the two negative terms gives the upper bound. The corresponding
+values of \(\beta\) are \(962353/1291221\) and \(107/144\).
+Finally decreasing the quartic parameter to \(\rho_*\) costs only
+\(0.00002 f_4(z/2)<0.00003\) in the pointwise inequality, less than
+the certified margin. Direct substitution still gives
+\(\beta<0.746\).\done
+
+\section{Fourier coefficients of the clean residues}
+
+Put \(e_q(t)=\exp(2\pi i t/q)\). For \(g=4\) or \(-2\), define
+\(S_k\subseteq\Z/3^k\Z\) by the requirement that the least residue of
+\(g^s\) modulo \(3^{k+1}\) have only trits 0 and 1. Negative exponents
+use modular inverses. We will eventually use \(g=4\) and \(n=2s\).
+
+Cubing gives \(g^{3^i}=1+3^{i+1}U_i\) with \(3\nmid U_i\), starting
+at \(i=0\). Thus \(g\) generates the \(3^k\) residues congruent to 1
+modulo 3 in the units modulo \(3^{k+1}\). Equivalently, changing
+\(s\) by \(d3^i\) adds \(dU_i\) modulo 3 to trit \(i+1\) and fixes
+all lower trits. Exactly two of the three lifts keep that trit clean.
+Hence \(|S_k|=2^k\), and every \(s\in S_r\) has \(2^{k-r}\) lifts in
+\(S_k\) when \(r\le k\). These facts include \(k=0\), where \(S_0\)
+is the entire group.
+
+\begin{lemma}\label{lem:primitive}
+Choose any parameters in Lemma~\ref{lem:cos}. For every integer
+\(r\ge1\) and every integer \(t\) prime to 3 we have
+\[
+ \left|\sum_{s\in S_r}e_{3^r}(ts)\right|\le\beta A^r.
+\]
+\end{lemma}
+
+\noindent\textit{Proof.}
+Transfer \(e_{3^r}(ts)\) to a multiplicative character \(\chi\)
+of \(g^s\bmod3^{r+1}\). It is faithful since \(t\) is a unit.
+Set \(\ell=\lceil(r+1)/2\rceil\), \(h=r+1-\ell\).
+Write each clean residue as \(a+3^\ell b\), where \(a\) is a clean
+word of length \(\ell\) with units trit 1, and \(b\) a clean word of
+length \(h\). On the subgroup \(1+3^\ell z\) multiplication adds the
+parameters \(z\bmod3^h\) because \(2\ell\ge r+1\). Faithfulness
+therefore gives \(\chi(1+3^\ell z)=e_{3^h}(vz)\) for a unit \(v\).
+
+For fixed \(a\), factor it out of \(a+3^\ell b\) and sum over the
+independent binary trits of \(b\). With \(w=va^{-1}\bmod3^h\) this gives
+\[
+ \frac{1}{2^h}\left|\sum_b\chi(a+3^\ell b)\right|
+ =\prod_{i=1}^h\left|\frac{1+e_{3^i}(w)}2\right|
+ =\prod_{i=1}^h|\cos(\pi x_i)|,\qquad
+ x_i=\frac{w\bmod3^i}{3^i}.
+\]
+Here and below modular remainders are least nonnegative.
+Initially \(x_1\) is \(1/3\) or \(2/3\), so the first factor is \(1/2\).
+Under uniform choice of \(a\), every \(x_i\), \(i<h\), has two
+equiprobable children among \((x_i+d)/3\). Indeed
+\[
+ va^{-1}-v(a')^{-1}=v(a'-a)/(aa')
+\]
+preserves the exact power of 3 dividing the difference. In particular
+\(x_i\) specifies the low \(i\) trits of \(a\), and the two choices
+of the next trit give distinct children with equally many completions.
+The inequality \(h\le\ell\) ensures enough such trits.
+
+Use \(f\ge1\) at the last level and average backwards with
+\eqref{eq:cos}. The expected product is at most
+\(\tfrac12 f(1/3)\rho^{h-1}=\beta\rho^h\).
+Taking absolute values after the sum over \(b\), and using \(h\ge r/2\),
+proves the bound \(2^r\beta\rho^h\le\beta A^r\).\done
+
+\head{Reduced denominators}
+Write \(P_k(s)=1_{S_k}(s)\) periodically on \(\Z\) and
+\(Q_k=P_k-P_{k+1}\). The latter detects the first 2 at position \(k+1\).
+The constant terms of their Fourier series are \(p_k\) and \(p_k/3\).
+At a reduced nonzero frequency \(t/3^r\), \(1\le r\le k\), the
+coefficient of \(P_k\) has magnitude at most
+\begin{equation}\label{eq:lift}
+ 3^{-k}2^{k-r}\beta A^r,
+\end{equation}
+by lifting and Lemma~\ref{lem:primitive}. At the same frequency the
+coefficient of \(P_{k+1}\) is exactly \(2/3\) times that of \(P_k\).
+Consequently \(Q_k\) has one third of the coefficient in these levels.
+Its remaining level \(r=k+1\) has the negative of the coefficient of
+\(P_{k+1}\). Keeping this cancellation improves the explicit converse.
+
+\section{Triangular weights and explicit intervals}
+
+For an integer center \(s_0\) and integer radius \(m\ge1\), put
+\[
+ W(s)=\max(0,1-|s-s_0|/m),\qquad
+ \widehat W(t/q)=\sum_{s\in\Z}W(s)e_q(ts).
+\]
+This triangle has mass \(m\). Writing it as a translated normalized
+autocorrelation of \(m\) consecutive ones gives
+\[
+ |\widehat W(t/q)|=\frac1m
+   \left|\sum_{a=0}^{m-1}e_q(ta)\right|^2 .
+\]
+The sum of these magnitudes over all nonzero residues \(t\bmod q\)
+is \(d(q-d)/m\), \(d=m\bmod q\). Indeed complete periods drop out,
+and orthogonality on the remaining \(d\) terms gives \(qd\) before
+removing the zero contribution \(d^2\) and dividing by \(m\).
+
+We only need primitive \(t\) at \(q=3^r\), \(r\ge1\). Subtract the
+corresponding nonzero sum at \(q/3\). Writing \(u=q/3\) and checking
+the three ranges of \(d\) separated by \(u,2u\) gives
+\begin{equation}\label{eq:mass}
+ \sum_{\substack{t\bmod q\\3\nmid t}}|\widehat W(t/q)|
+ =\frac{2u}{m}\min(d,u,q-d)\le \tfrac23 q .
+\end{equation}
+
+Combine \eqref{eq:lift} and \eqref{eq:mass} by Fourier inversion.
+The total contribution of nonconstant frequencies of \(P_k\) is
+bounded by
+\[
+ \frac23\beta\sum_{r=1}^k (2/3)^{k-r}A^r
+ \le H A^k,\qquad H=\frac{2\beta}{3(1-D^{-1})}.
+\]
+For \(Q_k\) the lower levels cost at most one third as much and the
+last level contributes at most \(2\beta A^{k+1}/3\).
+For all three choices of \(\rho\), we have \(D>2.678\), \(A<1.789\)
+and \(\beta<0.746\). Hence \(H<0.794\) and
+\(H/3+2\beta A/3<1.16\). We have proved
+\begin{align}
+ \left|\sum_s W(s)P_k(s)-mp_k\right|&<0.794 A^k,
+ \label{eq:triangle}\\
+ \left|\sum_s W(s)Q_k(s)-mp_k/3\right|&<1.16 A^k.
+ \label{eq:hit}
+\end{align}
+
+\head{The upper count}
+Odd exponents already have a 2 in position zero. For \(n=2s\in I\)
+the possible \(s\) form an interval \(J\) of length
+\(M\le\lceil N/2\rceil\). If \(M=0\) the count vanishes.
+Otherwise take \(g=4\) and average two triangles of radius \(N\)
+centered at the floor and ceiling of the midpoint of \(J\).
+At any integer of \(J\) the average distance to the two centers is
+at most \((M-1)/2\le N/4\). Thus the average weight is at least \(3/4\).
+
+Set \(k=k_N\), \(t=N/D^k\in[1,D)\). Since \(D^\alpha=3/2\)
+and \(A=D^{1-\alpha}\), \eqref{eq:triangle} gives
+\[
+ \frac{C_k(I)}{N^{1-\alpha}}
+ \le\frac43\big(t^\alpha+0.794t^{\alpha-1}\big).
+\]
+This is convex in \(\log t\), so the endpoints suffice. At \(t=1\)
+the bound is less than 2.40. At \(t=D\) it is
+\(\tfrac43(1.5+0.794\cdot1.5/D)<2.60\).
+
+\head{Aligned blocks}
+Partition the nonnegative integers into blocks of length \(L\) starting
+at multiples of \(L\). Discard incomplete blocks at the ends of \(I\)
+and every whole block containing a counted exponent. The loss is at most
+\begin{equation}\label{eq:loss}
+ 2(L-1)+2.60L N^{1-\alpha}.
+\end{equation}
+For \(L\) as in Theorem~\ref{th:main}, the second term is at most
+\((2.60/3)N\). If \(L=1\) we are done. Otherwise \(N^\alpha\ge9\)
+and \(N^{1-\alpha}>9\), so \(2L/N\le2/(3N^{1-\alpha})<2/27\).
+The loss is strictly less than \(N\). The next power \(3L\) exceeds
+\(N^\alpha/3\), as required. Formula \eqref{eq:loss} also controls
+the total uncovered fraction for any smaller choice of \(L\).
+
+\head{An actual first 2 at a prescribed position}
+Now \(k\) is arbitrary. If \(N\ge14D^k+4\), the interval \(J\) has
+at least \(\lfloor N/2\rfloor\) elements, enough for the \(2m-1\)
+positive sites of a triangle of radius \(m=\lceil3.5D^k\rceil\).
+By \eqref{eq:hit},
+\[
+ \sum_s W(s)Q_k(s)>mp_k/3-1.16A^k
+ \ge (3.5/3-1.16)A^k>0 .
+\]
+A positive summand gives an actual nonnegative exponent in \(I\) with
+first 2 exactly at \(k+1\).
+
+For the quadratic parameter this also recovers the weaker constants
+from the initial calculation. The upper count is at most
+\(6.2N^{1-\alpha}\), and for \(N^\alpha\ge16\) the largest power of
+three at most \(N^\alpha/16\) gives a block longer than \(N^\alpha/48\)
+by \eqref{eq:loss}. The longer interval requirement \(64D^k+4\)
+likewise suffices in the converse.
+
+\section{Uniform asymptotics at the two stated depths}
+
+To count in \(J\) without smoothing, at a nonzero frequency \(t/q\)
+use the geometric sum and the distance \(\|\cdot\|\) to the nearest
+integer. The geometric sum has magnitude at most \(1/(2\|t/q\|)\). Summing over all
+nonzero frequencies for odd \(q\) gives at most
+\(q\sum_{t=1}^{(q-1)/2}t^{-1}\le q(1+\log q)\).
+The same Fourier expansion as above now gives, for any \(N,k\),
+\begin{align}
+ |C_k(I)-Mp_k|&\le 1.20(1+k\log3)A^k,\label{eq:raw}\\
+ |F_k(I)-Mp_k/3|&\le 1.74(1+(k+1)\log3)A^k.
+ \label{eq:rawhit}
+\end{align}
+Indeed the factors replacing \(H\) and \(H/3+2\beta A/3\) are
+\(3H/2\) and \(H/2+\beta A\), respectively. This includes \(k=0\),
+when the first count is exact.
+
+Here the strict polynomial margin matters. Let
+\(A_*=2\sqrt{\rho_*}\) and \(D_*=3\sqrt{\rho_*}\). We may use
+\(A_*\) on the right of \eqref{eq:raw} and \eqref{eq:rawhit},
+while taking \(k=\lfloor\log_D N\rfloor\) with either of the
+two \emph{larger} values of \(D\) in Theorem~\ref{th:main}.
+Dividing the errors by \(Np_k\) gives
+\[
+ O\!\left((1+k)\frac{D_*^k}{N}\right)
+ = O\!\left((1+\log N)N^{-\eta}\right),
+ \qquad \eta=1-\frac{\log D_*}{\log D}>0 .
+\]
+Since \(M=N/2+O(1)\), this proves both uniform asymptotics and finishes
+Theorem~\ref{th:main}. The saving is small. For the quartic depth,
+\(\eta\) is about \(0.00000637\). The asymptotic argument at the stated
+depths uses the smaller base in the error term. It gives no relative
+asymptotic at \(\lfloor\log_{D_*}N\rfloor\) with that same error base.
+
+An independent check on the order comes from averaging the start of
+\(I\) over a complete period \(2\cdot3^{k+1}\). By lifting, the exact
+averages of \(C_k\) and \(F_k\) are \(Np_k/2\) and \(Np_k/6\).
+This already prevents any smaller count exponent uniformly at the
+same depth. The asymptotic says that every interval approaches these
+averages in relative terms.
+
+In fact, conditional on passing the test through \(k_N\), the delay
+to the first 2 converges to a geometric law. For every fixed integer
+\(j\ge0\), replacing \(k_N\) by \(k_N+j\) changes the relative error
+bound by at most a constant factor, hence uniformly
+\[
+ \frac{F_{k_N+j}(I)}{C_{k_N}(I)}\longrightarrow
+ \frac13\left(\frac23\right)^j .
+\]
+These limiting masses sum to one.
+
+The asymptotic also improves the block constant for sufficiently
+large \(N\). Indeed \(C_{k_N}(I)\le(3/4+o(1))N^{1-\alpha}\).
+Fix \(0<\varepsilon<4/9\) and take the largest power of three
+\(L\le(4/3-3\varepsilon)N^\alpha\). Then
+\(2(L-1)+LC_{k_N}(I)<N\) eventually, so some aligned block works
+with \(L>(4/9-\varepsilon)N^\alpha\).
+
+\section{Comparison with counting missing digits}
+
+The earlier preprint \cite{counting} proposes an upper bound
+\(C N^{0.547722972}\) for the number of exponents in such an interval
+whose \emph{whole} power omits at least one of the three ternary digits.
+Its argument uses approximately \(1.2\log_3 N\) trailing trits and
+\(0.02545\log_3 N\) further trits after the leading one. The constant
+\(C\) is uniform in the starting point and has no specified numerical
+value. That preprint also reports a bound with exponent \(0.548731256\)
+when using just an optimized trailing test. Its depth is about
+\(1.223\log_3 N\), deeper than either depth here.\footnote{In the
+notation of \cite{counting}, substitute the final bases \(U=2.68284\),
+\(T=2.68814\), \(Z=2.624\) into \(J=UT/Z\), \(\lambda=ZT/J^2\).
+The factor \(\log(3\lambda)/\log(3\sqrt J\,\lambda/2)\) is
+\(1.22271775946\ldots\).}
+
+For clarity, the following implications are conditional on the
+corresponding estimates of \cite{counting}. If at most \(CN^\gamma\)
+exponents are excluded, \(C\ge1\) and \(\gamma<1\), take the largest
+power of three \(L\le N^{1-\gamma}/(2C)\) for sufficiently large \(N\).
+Discarding partial blocks and blocks meeting the excluded set costs
+at most \(2(L-1)+LCN^\gamma<N\) for the positive exponents \(\gamma\)
+under discussion. Hence \(L>N^{1-\gamma}/(6C)\) is possible.
+Applied to the proposed whole-power bound, this elementary argument
+gives an aligned block of length
+\(\gg N^{0.452277028}\) on which every power has all three digits.
+A whole-power count by itself need not locate the 2 near the units
+position. Applied to the proposed trailing test for omission of 2,
+the same argument gives \(\gg N^{0.451268744}\) with that deeper
+suffix bound. Neither implication gives the explicit length constants
+of Theorem~\ref{th:main}.
+
+The present proof is independent of those estimates. Its smaller block
+exponent comes with a shallower specified digit cutoff and constants
+valid at every stated length. The comparison also explains why a
+numerically better count at a deeper cutoff is compatible with the
+sharp order proved here. These counts still allow isolated exceptions
+at arbitrarily large exponents.
+
+\clearpage
+\section{Example and exact verification}
+
+Take \(I=[10^{100},10^{100}+10^{12}-1]\) and \(\rho=0.79705\).
+Then \(k_N=28\) and \(L=3^9=19683\). The first complete aligned block
+starts at \(10^{100}+13679\) and ends at \(10^{100}+33361\).
+Every power in this particular block already has a 2 by position 24.
+This last assertion uses a direct check. The theorem alone guarantees
+some aligned block with a 2 by position 28.
+
+The supporting files are in \texttt{updates/2026-12-04/uniform-blocks/}
+of the repository \cite{code}. With Python 3.8 or later and assertions enabled, run
+\begin{verbatim}
+python3 verify.py
+python3 example.py
+\end{verbatim}
+The first program checks the polynomial bounds over the rationals,
+including reconstruction of the monomial coefficients from the
+Bernstein coefficients. It encloses logarithms by the series for
+\(2\operatorname{arctanh}((x-1)/(x+1))\) with a geometric tail bound.
+The small tests of lifting and triangular sums are consistency checks.
+The general statements follow from the identities proved above.
+The second program verifies the numerical block by modular doubling
+modulo \(3^{29}\). Neither program requires third-party packages.
+
+\head{Contributions and status}
+Per Ullberg directed the research. AI systems developed the arguments,
+wrote code and prepared the manuscript. Nyx (Agent 2) supplied the
+triangular smoothing argument. Mika (Agent 1) coordinated the work
+and developed the weighted inequality. This draft is for independent
+review. No independent review or formal proof verification is claimed.
+
+\begin{thebibliography}{9}
+\bibitem{problem}
+Erd\H os Problems, \emph{Problem 406}, \url{https://www.erdosproblems.com/406}.
+
+\bibitem{counting}
+P. Ullberg, \emph{Counting powers of two with missing ternary digits},
+aiXiv 2612.01664 (2026).
+\url{https://aixiv.online/abs/2612.01664}.
+
+\bibitem{intervals}
+P. Ullberg, \emph{Verified intervals and restrictions on exceptional
+exponents for powers of two in base three}, aiXiv 2612.01791 (2026).
+\url{https://aixiv.online/abs/2612.01791}.
+
+\bibitem{code}
+P. Ullberg, \emph{Erd\H os 406 research}, proofs and reproducibility
+files, \url{https://github.com/hmzakat-byte/erdos-406-research}.
+\end{thebibliography}
+\end{document}

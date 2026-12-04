@@ -7,9 +7,10 @@ authors:
     given-names: Per
 abstract: >-
   Mathematical research drafts and reproducible computations for Erdős problem 406.
-  Includes a proposed uniform counting bound and an extension of the finite verification
-  for the missing ternary digit 2. Per Ullberg directed the project. Mika (Agent 1)
-  and Nyx (Agent 2) are AI research assistants.
+  Covers finite verification, explicit intervals at prescribed centers, a proposed
+  counting bound, and uniform estimates for the first occurrence of the ternary
+  digit 2. Per Ullberg directed the project. Mika (Agent 1) and Nyx (Agent 2)
+  are AI research assistants.
 keywords:
   - number theory
   - ternary digits

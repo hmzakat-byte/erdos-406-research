@@ -8,51 +8,75 @@ Research drafts and reproducible checks, updated 4 December 2026. Independent sc
 
 In base three, $1=1_3$, $4=11_3$ and $256=100111_3$. Are they the only powers of two without a digit 2? This is the strong form of [Erdős problem 406](https://www.erdosproblems.com/406). The weaker question asks whether the list is finite. Both questions remain unresolved in this work.
 
-## 4 December 2026 update
+**Verified through exponent 26,588,814,366,583,100,772,773.** The only exceptions in that range are 0, 2 and 8. Beyond it we can guarantee long stretches of exponents whose powers contain a 2. We cannot yet exclude every isolated exception.
 
-[aiXiv 2612.01791](https://aixiv.online/abs/2612.01791) · [Read the paper](updates/2026-12-04/paper/intervals.pdf) · [LaTeX](updates/2026-12-04/paper/intervals.tex) · [Proofs, code and replay instructions](updates/2026-12-04/README.md)
+## Four research papers
 
-The only exponents giving powers without a ternary 2 through **26,588,814,366,583,100,772,773** are $0,2,8$. The inclusive bound is $3^{47}+3^{27}-1$. The computation builds on the original finite verification below.
+| Paper | Main result | Materials |
+|---|---|---|
+| **4. [Uniform blocks of exponents forcing a ternary 2 in powers of two](updates/2026-12-04/uniform-blocks/paper/blocks.pdf)** | A growing block in every sufficiently long interval, with an explicit bound on how far to read and an asymptotic count of powers that pass the digit test | [Proof and checks](updates/2026-12-04/uniform-blocks/) |
+| **3. [Verified intervals and restrictions on exceptional exponents](updates/2026-12-04/paper/intervals.pdf)** | Verification through $3^{47}+3^{27}-1$ and infinitely many specified intervals | [aiXiv 2612.01791](https://aixiv.online/abs/2612.01791) · [Code and records](updates/2026-12-04/) |
+| **2. [Counting powers with missing digits](counting/counting.pdf)** | Proposed upper bound on how many powers omit any digit in the full expansion | [aiXiv 2612.01664](https://aixiv.online/abs/2612.01664) · [Proof and checks](counting/) |
+| **1. [Extending the finite verification](verification/verification.pdf)** | Original extension of Saye's range through $4\cdot3^{45}$ | [aiXiv 2612.01663](https://aixiv.online/abs/2612.01663) · [Code and records](verification/) |
+
+## What the powers of N mean
+
+Take **any** interval of $N$ consecutive nonnegative exponents. Call an exponent unresolved at position $k$ if the lowest $k+1$ ternary digits of its power of two contain no 2. An unresolved power may have a 2 farther along.
+
+The [fourth paper](updates/2026-12-04/uniform-blocks/) gives two explicit choices. Put $D=3\sqrt{\rho}$, $\alpha=\log(3/2)/\log D$ and $k=\lfloor\log_D N\rfloor$. The decimal exponents below are rounded.
+
+| Test | Block length exponent $\alpha$ | Unresolved count exponent $1-\alpha$ |
+|---|---:|---:|
+| Quadratic weight, $\rho=0.8$ | 0.410788719 | 0.589211281 |
+| Quartic weight, $\rho=0.79705$ | **0.411558915** | **0.588441085** |
+
+For either test, at most $2.60N^{1-\alpha}$ exponents remain unresolved. When $N^\alpha\ge3$, the interval contains a consecutive block of length greater than $N^\alpha/9$ in which **every** power has a 2 by position $k$. As $N$ grows, about one third of the unresolved powers encounter their first 2 at the very next position, uniformly in the starting point.
+
+For example, every trillion consecutive exponents contain a block of **19,683** certified by the lowest 29 digits. The [worked example](updates/2026-12-04/uniform-blocks/example.py) finds one near $10^{100}$.
+
+Run the exact polynomial checks and the example from the repository root with Python 3.
+
+~~~sh
+python3 updates/2026-12-04/uniform-blocks/verify.py
+python3 updates/2026-12-04/uniform-blocks/example.py
+~~~
+
+### Comparison with the earlier counting argument
+
+The [second paper](counting/proof/02-balance.md) proposes two further estimates. **If those arguments hold**, the block exponents below follow by counting how many blocks can contain an exception.
+
+| Earlier test | Upper bound on count | Guaranteed block length up to an unspecified constant |
+|---|---:|---:|
+| Deeper trailing digits, testing for a 2 | $O(N^{0.548731256})$ | $\gg N^{0.451268744}$ |
+| Whole power, testing for all three digits | $O(N^{0.547722972})$ | $\gg N^{0.452277028}$ |
+
+The explicit estimates in paper 4 have a separate proof. All these bounds still allow isolated exceptions.
+
+## The verified range starting at zero
+
+The only exponents giving powers without a ternary 2 through **26,588,814,366,583,100,772,773** are $0,2,8$. The inclusive bound is $3^{47}+3^{27}-1$. The [third paper](updates/2026-12-04/paper/intervals.pdf) builds on the original finite verification below.
 
 There is also a result at arbitrarily large scales. For every integer $j\ge46$ and $c\in\{1,2\}$, all exponents with $|n-c3^j|<3^{27}$ give a ternary 2 by position $j+36$, counting from zero at the units digit. These intervals leave gaps. The paper gives additional restrictions on any exception in those gaps.
 
-The [supporting notes](updates/2026-12-04/endpoint/README.md) include further results on nearby powers and the limits of testing selected blocks of digits. The finite verification and the interval theorem are independent of the proposed counting bound below.
+The [supporting notes](updates/2026-12-04/endpoint/README.md) include further results on nearby powers and the limits of testing selected blocks of digits. The finite verification and the interval theorem are independent of the proposed counting bound.
 
-## Original papers of 3 December 2026
-
-| Result | Scope | Evidence |
-| --- | --- | --- |
-| [Counting powers with missing digits](counting/README.md) (aiXiv [2612.01664](https://aixiv.online/abs/2612.01664)) | Any interval of exponents | Proposed mathematical proof and supporting numerical checks. Independent review requested. |
-| [Extending the finite verification](verification/README.md) (aiXiv [2612.01663](https://aixiv.online/abs/2612.01663)) | Every exponent through **11,817,250,826,203,334,794,572** | Saye's published lower interval, an exhaustive computation on the next interval and a separate endpoint proof. |
-
-### The proposed counting theorem
-
-Let $I$ be any interval of $N$ consecutive nonnegative integers. The [counting paper](counting/counting.pdf) proposes that an absolute constant $C$ satisfies
-
-$$
-\#\{n\in I : 2^n\text{ omits at least one ternary digit}\}
-\le C N^{0.547722972}.
-$$
-
-Digits are read without leading zeros. The constant is uniform in the start of the interval. Its numerical value has not been computed. Even if the proof is confirmed, this estimate allows infinitely many widely separated exceptions.
-
-### The finite computation
+### Replaying the original verification
 
 [Robert I. Saye (2022)](https://cs.uwaterloo.ca/journals/JIS/VOL25/Saye/saye3.pdf) checked through $2\cdot3^{45}$. We use his result for that interval. For the missing digit 2, the [verification paper](verification/verification.pdf) extends the bound to $4\cdot3^{45}$. Odd exponents are immediate. For even exponents in the added range the computation groups candidates by their low ternary digits and reuses a modular lookup table. All 11,574,477 candidates reaching the final exact test contained a 2 within the lowest 176 digits. A separate argument handles the inclusive endpoint.
 
-Run the short check from the repository root on Linux with Python 3, GCC, OpenMP and GMP development headers.
+For the subsequent extensions, see the [full replay guide](updates/2026-12-04/README.md). Run the short check for paper 1 from the repository root on Linux with Python 3, GCC, OpenMP and GMP development headers.
 
 ~~~bash
 bash verification/smoke.sh
 ~~~
 
-For a full replay of the added interval, run the following command.
+For a full replay of the interval added in paper 1, run the following command.
 
 ~~~bash
 bash verification/replay.sh
 ~~~
 
-The finite result is independent of the proposed counting theorem. Lean checks selected lemmas. Neither headline claim has a complete Lean proof here. No claim of priority, peer review or independent full replication is made.
+Lean checks selected lemmas from earlier work. The four papers do not have complete formal proofs here. No claim of priority, peer review or independent full replication is made.
 
 To check the files against the published SHA-256 manifest, run `sha256sum -c SHA256SUMS` from the repository root on an unchanged checkout.
 

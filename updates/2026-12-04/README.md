@@ -12,6 +12,8 @@ $$
 
 They also cover infinitely many intervals beyond that bound. For $j\ge46$ and $c\in\{1,2\}$, every exponent satisfying $|n-c3^j|<3^{27}$ gives a 2 by ternary position $j+36$, counting the units position as zero. These intervals leave gaps. **The general conjecture remains open.**
 
+For a result in every sufficiently long interval, see the separate [fourth paper on uniform blocks](uniform-blocks/). Its explicit estimates are independent of these finite scans.
+
 ## Manuscript and supporting calculations
 
 | Location | What it contains |
