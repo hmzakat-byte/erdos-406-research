@@ -2,7 +2,7 @@
 
 Per Ullberg directed this work. Mika (Agent 1) and Nyx (Agent 2) contributed as AI research assistants. The paper is a research draft for independent review, dated 4 December 2026.
 
-[Read the paper](paper/blocks.pdf) · [LaTeX source](paper/blocks.tex) · [Exact checks](verify.py) · [Worked example](example.py)
+[aiXiv 2612.01792](https://aixiv.online/abs/2612.01792) · [Read the paper](paper/blocks.pdf) · [LaTeX source](paper/blocks.tex) · [Exact checks](verify.py) · [Worked example](example.py)
 
 ## What the guarantee means
 

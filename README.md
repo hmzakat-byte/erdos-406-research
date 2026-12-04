@@ -14,7 +14,7 @@ In base three, $1=1_3$, $4=11_3$ and $256=100111_3$. Are they the only powers of
 
 | Paper | Main result | Materials |
 |---|---|---|
-| **4. [Uniform blocks of exponents forcing a ternary 2 in powers of two](updates/2026-12-04/uniform-blocks/paper/blocks.pdf)** | A growing block in every sufficiently long interval, with an explicit bound on how far to read and an asymptotic count of powers that pass the digit test | [Proof and checks](updates/2026-12-04/uniform-blocks/) |
+| **4. [Uniform blocks of exponents forcing a ternary 2 in powers of two](updates/2026-12-04/uniform-blocks/paper/blocks.pdf)** | A growing block in every sufficiently long interval, with an explicit bound on how far to read and an asymptotic count of powers that pass the digit test | [aiXiv 2612.01792](https://aixiv.online/abs/2612.01792) · [Proof and checks](updates/2026-12-04/uniform-blocks/) |
 | **3. [Verified intervals and restrictions on exceptional exponents](updates/2026-12-04/paper/intervals.pdf)** | Verification through $3^{47}+3^{27}-1$ and infinitely many specified intervals | [aiXiv 2612.01791](https://aixiv.online/abs/2612.01791) · [Code and records](updates/2026-12-04/) |
 | **2. [Counting powers with missing digits](counting/counting.pdf)** | Proposed upper bound on how many powers omit any digit in the full expansion | [aiXiv 2612.01664](https://aixiv.online/abs/2612.01664) · [Proof and checks](counting/) |
 | **1. [Extending the finite verification](verification/verification.pdf)** | Original extension of Saye's range through $4\cdot3^{45}$ | [aiXiv 2612.01663](https://aixiv.online/abs/2612.01663) · [Code and records](verification/) |
