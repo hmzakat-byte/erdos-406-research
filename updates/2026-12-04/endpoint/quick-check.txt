@@ -1,0 +1,8 @@
+strong five witnesses passed
+ordinary11 five witnesses passed
+balanced11 five witnesses passed
+passed terminal.py
+passed six.py 1
+passed six.py 2 --direct
+passed six_full.py
+PASS

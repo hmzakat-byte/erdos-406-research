@@ -1,0 +1,715 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{amsmath,amssymb,booktabs,geometry,xcolor,hyperref,fancyvrb}
+\geometry{left=26mm,right=26mm,top=24mm,bottom=24mm,headheight=15pt}
+\definecolor{ink}{RGB}{21,73,92}
+\hypersetup{colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+  pdfauthor={Per Ullberg},
+  pdftitle={Verified intervals and restrictions on exceptional exponents for powers of two in base three},
+  pdfsubject={Erdos problem 406. Research draft of 4 December 2026.},
+  pdfkeywords={ternary digits, powers of two, balanced ternary, computational number theory}}
+\newcommand{\repository}{https://github.com/hmzakat-byte/erdos-406-research}
+\newcommand{\repo}{\href{\repository}{\texttt{hmzakat-byte/erdos-406-research}}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\ord}{\mathrm{o}}
+\newcommand{\bal}{\mathrm{b}}
+\newcommand{\fl}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\res}[2]{[#1]_{#2}}
+\newcommand{\head}[1]{\par\medskip\noindent\textbf{#1.}\enspace}
+\newcommand{\done}{\unskip\nobreak\hfill\(\square\)\par}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\setlength{\parindent}{1em}
+\setlength{\parskip}{2pt plus 1pt}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\tabcolsep}{6pt}
+\clubpenalty=8000
+\widowpenalty=8000
+\raggedbottom
+\pagestyle{myheadings}
+\markright{\small\itshape P. Ullberg\qquad Ternary digits of powers of two}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries Verified intervals and restrictions on exceptional\\[3pt]
+exponents for powers of two in base three\par}
+\vspace{11pt}
+{\large Per Ullberg}\quad(project lead)\\[4pt]
+AI research assistance by Mika (Agent 1) and Nyx (Agent 2)\\[4pt]
+4 December 2026\quad\textit{Research draft for independent review}
+\end{center}
+
+\begin{abstract}
+We study the conjecture that \(1,4,256\) are the only powers of two whose
+ordinary ternary expansions omit 2. For \(j\ge46\) and \(c\in\{1,2\}\),
+every exponent \(n\) with \(|n-c3^j|<3^{27}\) gives a 2 by position
+\(j+36\), counting from zero. The constant 36 is sharp and drops to 5 for
+\(j\ge76\). Together with two adjoining computations and earlier work,
+this verifies the conjecture through \(3^{47}+3^{27}-1\). Any further
+exception \(n=2s\) requires at least 14 signed powers of three to express
+\(n\), and at least 12 nonzero trits of \(s\) in both ordinary and
+balanced ternary. In any 50,001 consecutive exponents, at most three
+powers omit 2 from their lowest 165 trits. We give the exact finite
+reductions, extremal examples and instructions to reproduce the
+computations. The results allow isolated exceptions outside the verified
+intervals.
+\end{abstract}
+
+\section{The question and the extent of the verification}
+
+For \(n\ge0\), let \(b(n)\) be the least position occupied by a 2 in
+\(2^n\) written in base three, or \(+\infty\) if there is none. The units
+position is zero. We allow leading zeros. Call a word \emph{clean} if its
+trits belong to \(\{0,1\}\). The three known clean powers have ternary
+words \(1,11,100111\), at exponents \(0,2,8\). Erd\H os problem 406
+asks whether only finitely many powers of two omit 2 \cite{problem}.
+We investigate the stronger conjecture that these three exhaust them.
+
+\begin{theorem}\label{th:bound}
+For nonnegative exponents up to and including
+\[
+ B=3^{47}+3^{27}-1=26\,588\,814\,366\,583\,100\,772\,773,
+\]
+one has \(b(n)=+\infty\) exactly for \(n\in\{0,2,8\}\).
+In the added interval \(3^{47}<n\le B\), the maximum of \(b(n)\) is 77.
+\end{theorem}
+
+We use Saye's verification through \(2\cdot3^{45}\) \cite{saye} and the
+subsequent extension through \(4\cdot3^{45}\) \cite{previous} as inputs.
+Two computations in the accompanying repository \cite{code} reach
+\(2\cdot3^{46}\) and then \(3^{47}\). Section~\ref{sec:bands} gives
+their coverage argument and counts. The last \(3^{27}-1\) exponents
+follow from a calculation valid at every sufficiently large scale.
+That calculation and the weight and spacing results are independent of
+the earlier range checks.
+
+\section{An exact rule for lifting a ternary digit}\label{sec:lift}
+
+An odd exponent has \(b(n)=0\). For even exponents write \(g=-2\), so
+\(2^n=g^n\). For a rational \(y\) with denominator prime to 3, let
+\(\res{y}{q}\) denote its least nonnegative residue modulo a power \(q\)
+of 3. Statements about its low trits refer to these compatible residues.
+In particular negative exponents of \(g\) pose no difficulty.
+
+\begin{lemma}\label{lem:lift}
+For \(i\ge0\) set \(q_i=3^{i+1}\) and \(U_i=(g^{3^i}-1)/q_i\).
+Then \(U_i\) is integral and congruent to \(-1\bmod3\). There is a
+compatible limit \(U\) with \(U\equiv U_i\bmod q_i\) for every \(i\).
+For integers \(a,t\), set \(y=g^a\) and
+\(C_i(y)=(y-\res{y}{q_i})/q_i\). One has
+\begin{equation}\label{eq:lift}
+ \frac{g^{a+3^i t}-\res{y}{q_i}}{q_i}
+ \equiv C_i(y)+yUt \pmod {q_i}.
+\end{equation}
+In particular adding \(d3^i\) to the exponent of \(g\) fixes trits
+0 through \(i\) and subtracts \(d\) modulo 3 at position \(i+1\).
+For powers of 4 the same change of exponent adds \(d\) at that position.
+\end{lemma}
+
+\noindent\textit{Proof.}
+Starting with \(U_0=-1\), cubing gives
+\[
+ U_{i+1}=U_i+q_i U_i^2+(q_i^2/3)U_i^3 .
+\]
+Both additional terms are multiples of \(q_i\), proving compatibility.
+Only finite residues of \(U\) will be used. Modulo \(q_i^2\),
+\((1+q_iU_i)^t\equiv1+tq_iU_i\), including negative \(t\) by inversion.
+Multiplication by \(y\) gives \eqref{eq:lift}. The digit rules follow
+from \(y\equiv1\bmod3\) and \(4=g^2\).\done
+
+This lemma gives a complete binary search tree. Once the input trits
+below \(i\) have fixed a clean output through \(i\), trying the three
+residues for the next input trit gives all three values at output
+position \(i+1\). Exactly two choices keep it clean. The rule applies
+equally to ordinary trits \(0,1,2\) and to balanced trits \(-1,0,1\).
+
+\section{Intervals at unbounded scales}\label{sec:intervals}
+
+\begin{theorem}\label{th:interval}
+Let \(j\ge46\), \(c\in\{1,2\}\), and \(|h|<3^{27}\). Then
+\[
+ b(c3^j+h)\le
+ \begin{cases}
+ j+36,&46\le j<76,\\
+ j+5,&j\ge76.
+ \end{cases}
+\]
+Both additive constants are attained. Each interval contains
+\(2\cdot3^{27}-1=15\,251\,194\,969\,973\) consecutive exponents.
+\end{theorem}
+
+\head{Reduction to five offsets}
+Write \(R=3^{27}\). For even \(n=c3^j+h\), the first \(j+1\)
+trits agree with \(g^h\), independently of \(c\). We first determine
+which signed offsets \(-R<h<R\) have \(g^h\) clean through position 76.
+
+Start with the residue 0 of the exponent modulo 1. At depth \(i\), append
+one ordinary trit times \(3^i\), using Lemma~\ref{lem:lift} to retain
+the two children with a clean next trit. At depth 27 the \(2^{27}\)
+surviving residues represent all offsets clean through position 27.
+A residue \(a\in[0,R)\) contributes \(a\) and \(a-R\), omitting
+\(-R\) when \(a=0\). This gives \(268\,435\,455\) signed candidates.
+The program \texttt{radius.py} tests the remaining trits modulo
+\(3^{115}\). Its surviving set is
+\begin{equation}\label{eq:five}
+ \mathcal A=\{-3,-1,0,2,8\}.
+\end{equation}
+Among discarded candidates the latest first 2 is at 72 on the
+nonnegative side and 76 on the negative side. Attaining offsets are
+\(934\,517\,084\,028\) and \(-1\,365\,956\,390\,973\), respectively.
+Thus \(\mathcal A\) is already the exact set at position 76. Every
+other offset inherits a 2 by 76 whenever \(j\ge76\).
+
+\head{The five exact evaluations}
+For \(h\in\mathcal A\), the values of \(y=g^h\) are
+\(-1/8,-1/2,1,4,256\). They all have clean low trits at every
+precision. The two negative fractions have trits \(1,0,1,0,\ldots\)
+and \(1,1,1,1,\ldots\), respectively, by geometric summation from the
+units position. For \(j\ge46\), \(C_j(y)=0\) for the positive integers,
+and \(C_j(-1/2)=-1/2\). The remaining value \(C_j(-1/8)\) is
+\(-3/8\) for even \(j\) and \(-1/8\) for odd \(j\).
+The cubing recurrence gives \(U\equiv332\bmod729\).
+Taking \(i=j,a=h,t=c\) in \eqref{eq:lift}, read the next five trits of
+\(C_j(y)+332cy\). These give the exact first positions in the table.
+All omitted pairs give odd exponents.
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+\(c\)&\(h\)&\(b(c3^j+h)\), even \(j\)&\(b(c3^j+h)\), odd \(j\)\\
+\midrule
+1&\(-3\)&\(j+1\)&\(j+5\)\\
+1&\(-1\)&\(j+5\)&\(j+5\)\\
+2&0&\(j+2\)&\(j+2\)\\
+2&2&\(j+4\)&\(j+4\)\\
+2&8&\(j+3\)&\(j+3\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\head{The thirty smaller scales}
+The program \texttt{bridge.py} repeats the offset tree using balanced
+trits. Each centered representative \(a\ne0\) contributes the second
+offset \(a-\operatorname{sgn}(a)R\). Filtering both representatives
+through output position 46 leaves \(121\,354\) offsets, and again only
+\(\mathcal A\) survive through 76.
+
+For each retained \(h\), let \(k\) be the first position of a 2 in
+\(g^h\), with \(k=165\) if none is found among the first 165 trits.
+For \(j\ge k\) in the range 46 through 75 the hit is inherited.
+For every \(46\le j<\min(k,76)\), take the unique center \(c\) making
+\(n\) even and evaluate \(2^n\bmod3^{165}\). This gives \(362\,822\)
+direct tests. The largest difference \(b(n)-j\) is 36, attained at
+\[
+ (j,c,h)=(49,2,7\,602\,550\,645\,356),\qquad b(n)=85.
+\]
+Together with the table this proves Theorem~\ref{th:interval}.
+
+At \(j=47,c=1\) the maximum is 77. The witness \(h=3\,956\,794\,272\,231\)
+is positive, giving
+\[
+ n=26\,588\,814\,362\,914\,297\,560\,018.
+\]
+Thus the last interval in Theorem~\ref{th:bound} has the advertised
+maximum. Once the earlier coverage through \(3^{47}\) is established
+in Section~\ref{sec:bands}, the intervals join with no gap.
+
+\section{Restrictions on the exponent itself}\label{sec:weights}
+
+Let \(\wt_{\ord}\) and \(\wt_{\bal}\) count nonzero trits in ordinary
+and balanced ternary. A balanced expansion exists uniquely by repeated
+division with remainders \(-1,0,1\), also for negative integers.
+
+\begin{theorem}\label{th:weights}
+If \(n>8\) and \(b(n)=+\infty\), then \(n=2s\) and
+\[
+ \wt_{\bal}(n)\ge14,\qquad
+ \wt_{\ord}(s)\ge12,\qquad \wt_{\bal}(s)\ge12.
+\]
+In particular \(n\) cannot be expressed as the sum of at most 13 terms
+of the form \(\pm3^i\), even allowing repetitions and arbitrary \(i\ge0\).
+\end{theorem}
+
+To see the last implication, cancel opposite signs and process coefficients
+from low to high. If a coefficient \(z=3q+d\) has balanced remainder
+\(d\), then \(|q|+|d|\le |z|\). Carrying \(q\) therefore never increases
+the total term count. Above the original support the absolute quotient
+decreases to zero. Also \(\wt_{\bal}(n)\) has the parity of \(n\), so it
+suffices to rule out weight at most 12 for even \(n\).
+
+\subsection{Three local tests}
+
+Assume \(n>8\) is even. If \(b(n)>3\), reducing \(g^n\bmod81\)
+puts \(n\bmod27\) in one of the following rows. In that row choose
+the indicated \(a\), put \(r=v_3(n-a)\), and choose one of the last
+three columns. Its entry \(I\) is a relative output position. Here
+\(v_3\) denotes the exponent of 3 in a nonzero integer.
+\begin{center}
+\begin{tabular}{lrrccc}
+\toprule
+& & &\multicolumn{3}{c}{Maximum relative position \(I\)}\\
+\cmidrule(l){4-6}
+\(n\bmod27\)&\(a\)&Minimum \(r\)&Balanced \(n\)&Ordinary \(s\)&Balanced \(s\)\\
+\midrule
+\(0,9,18\)&0&2&102&109&88\\
+\(2,11,20\)&2&2&89&90&81\\
+\(8\)&8&3&85&74&79\\
+\(26\)&\(-1\)&3&104&73&70\\
+\(15,24\)&\(-3\)&2&90&78&82\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The precise implication is as follows. Count nonzero trits only in
+positions 0 through \(r+I\) of the indicated expansion. If this count is
+at most 12 for \(n\), or at most 11 for \(s\), then
+\begin{equation}\label{eq:local}
+ b(n)\le r+1+I .
+\end{equation}
+All higher input trits are unrestricted. In particular a common cutoff
+\(r+109\) on the input gives \(r+110\) on the output.
+This implies Theorem~\ref{th:weights}.
+
+\head{Decomposing the input}
+Write \(n=a+3^rt\). In every row \(2|a|<3^r\). Thus \(a\) represents
+exactly the lowest \(r\) balanced trits of \(n\), with weights
+\(0,2,2,1,1\) in table order. The remaining trits are those of \(t\),
+whose units trit is nonzero. Subtract the low weight from 12 to get the
+number of nonzero trits allowed in the tested part of \(t\).
+
+For either test on \(s\), let \(e\) be 1 if \(a<0\) and 0 otherwise. Set
+\[
+ h=(a+e3^r)/2,\qquad s=h+3^r v,\qquad t=e+2v .
+\]
+Here \(h\) is clean and \(0\le h<3^r/2\). It gives exactly the lowest
+\(r\) trits in both representations. Their weights in table order are
+\(0,1,2,r,r-1\). Subtract this cost from 11. A negative balance rules
+out the hypothesis immediately. At the units trit \(d\) of \(v\)
+one must have \(e+2d\not\equiv0\bmod3\) to ensure the exact valuation.
+
+\head{Exhaustion for fixed \(a,r\)}
+At relative index \(i\) read input position \(r+i\) and test output
+position \(r+1+i\). Set unchosen trits temporarily to zero and store the
+resulting power modulo \(3^{r+1+125}\). In the first test this power is
+\(g^{a+3^rt}\) for the current partial \(t\), with inverses allowed.
+In the other tests it is \(4^{h+3^rv}\) for the partial \(v\).
+
+After checking the bottom \(r+1\) output trits, consider every next
+input trit satisfying the weight budget and the initial unit condition.
+By Lemma~\ref{lem:lift}, appending \(d\) changes the next output trit
+by \(-d\) in the first test or \(+d\) in the other two. If the new output
+trit is 2, discard the branch permanently. Otherwise update the residue
+by the exact multiplier \(g^{d3^{r+i}}\) or \(4^{d3^{r+i}}\) and
+continue. Even with no budget left, zeros must be read until failure.
+The programs abort if a live branch reaches \(i=125\).
+
+For efficiency \texttt{signed.py} only records a failure when the
+appended input trit is zero. This preserves the maximum. At index zero
+at least one of the two nonzero choices survives. At a later index, a
+rejected nonzero choice implies that zero survives. Each such surviving
+branch fails strictly later in a completed search. The other program,
+\texttt{ordinary.py}, records both kinds of failure.
+
+The last failure index for a row gives precisely the local test stated
+above. Extend a proposed low input word by zeros to apply the search.
+Any actual higher trits cannot repair the failure. Conversely each
+logged maximum comes with an attaining word. To realize it at a positive
+even \(n\), add a suitable multiple of \(3^{r+I+1}\) to the partial
+\(n\), or to the partial \(s\) when testing \(s\). The modulus is odd,
+and this operation preserves the tested trits. The maxima are sharp for
+these local hypotheses.
+
+\head{Why finitely many valuations suffice}
+By \eqref{eq:lift}, the output from relative index 0 through \(r\) is
+\(C_r(g^a)+g^aUt\bmod3^{r+1}\). For \(r\ge5\) the first term depends
+only on \(a\) and possibly the parity of \(r\), as in the five-offset
+calculation. The allowed digits of \(t\) and their budget in the test
+on \(n\) are independent of \(r\). Run that test at \(r=125,126\).
+If the two last failure indices are \(D_1,D_2<125\), these runs prove
+the result for every \(r\ge\max(5,D_1,D_2)\), using the matching parity
+through the last needed trit. Check all smaller admissible \(r\) directly.
+
+For \(s\) and \(a<0\), the bottom cost already bounds \(r\) by 11 or
+12, so all cases are direct. For \(a\ge0\), the expression is simply
+\(2g^aUv\) for \(r\ge5\), and one test at \(r=125\) suffices above
+the analogous cutoff. The recorded large-\(r\) indices are given below.
+The two parities agreed in the first column of tests. The dashes mark
+the two bounded cases.
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+\(a\)&Balanced \(n\)&Ordinary \(s\)&Balanced \(s\)\\
+\midrule
+0&96&100&78\\
+2&69&67&77\\
+8&79&57&56\\
+\(-1\)&83&---&---\\
+\(-3\)&75&---&---\\
+\bottomrule
+\end{tabular}
+\end{center}
+All finite searches terminate below their precision limit. Their
+maxima, including the smaller valuations, are those in the first table.
+This proves \eqref{eq:local} and Theorem~\ref{th:weights}.
+
+\head{Examples}
+With \(s=3^{59}\cdot646515819865470783414411870449372722712626\), the
+ordinary weight of \(s\) is 11 and \(b(2s)=169\). This attains the
+common lag \(110\). A second example works at unbounded positions. Put
+\[
+ v=50063119636421703226584702732587881,\qquad s=3^rv.
+\]
+For every \(r\ge100\), one has \(\wt_{\ord}(s)=11\) and
+\(b(2s)=r+101\). A direct check at \(r=100\) suffices. For all larger
+\(r\), the lowest \(r+1\) trits represent 1 and the next 101 are the
+same by \eqref{eq:lift}.
+
+\subsection{Further consequences}
+
+If \(d_i\) are the ordinary trits of \(s\) with zeros appended on both
+ends, then \(n=(3-1)s=\sum_{i\ge0}(d_{i-1}-d_i)3^i\). An exception
+therefore needs \(\sum_{i\ge0}|d_{i-1}-d_i|\ge14\). Equivalently the
+number of maximal runs of nonzero trits plus the number of maximal runs
+of 2s is at least seven. Each run contributes two crossings of the
+corresponding threshold.
+
+The weight test also enlarges the family of centers in
+Theorem~\ref{th:interval}. Fix \(j\ge76\) and an arbitrary positive
+\(c\) prime to 3. In the interval \(|n-c3^j|<3^{27}\), the only
+offsets still requiring a test after position 76 belong to \(\mathcal A\).
+
+\begin{corollary}\label{cor:centers}
+If \(c\) is a sum of at most eleven signed powers of three, every
+exponent in this interval has \(b(n)\le j+105\).
+More generally, for \(1\le H\le j+1\), among the residue classes of
+\(c\bmod 2\cdot3^H\) prime to 3, the proportion that can fail to certify
+the entire interval by position \(j+H\) is at most
+\(\tfrac54(2/3)^{H-1}\).
+\end{corollary}
+
+\noindent\textit{Proof.}
+For an even exponent at a nonnegative exceptional offset \(a\), \(c\)
+is even and uses at most ten signed terms by parity. The offset costs at
+most two more. For a negative exceptional offset it costs just one.
+Thus \(\wt_{\bal}(n)\le12\). If the first four trits survive, the row
+is indeed \(a\) and \(r=j\), since \(3\nmid c\). The largest entry in
+the balanced \(n\) column is 104.
+
+For the proportion, \eqref{eq:lift} gives the next \(H\) trits above
+position \(j\) as \(C_j(y)+cyU\bmod3^H\), \(y=g^a\).
+This is a permutation in \(c\), since \(yU\) is a unit. Removing
+multiples of 3 removes precisely the outputs whose units trit equals
+the clean units trit of \(C_j(y)\). Hence exactly \(2^{H-1}\) clean
+outputs remain for each offset. Parity selects one lift of each class
+modulo \(2\cdot3^H\). Summing over five offsets and dividing by
+\(4\cdot3^{H-1}\) proves the bound.\done
+
+\section{Three survivors in a short interval}\label{sec:gaps}
+
+\begin{theorem}\label{th:gaps}
+Among any \(50\,001\) consecutive nonnegative exponents, at most three
+have \(b(n)\ge165\). If three do, exactly one of the two consecutive
+gaps between them is 2. The bound of three is attained arbitrarily far
+out. Width 165 is optimal for the combined assertion.
+\end{theorem}
+
+\noindent\textit{Proof.}
+Fix the smallest survivor \(n\) if any, and put \(X=2^n\). Its units
+trit is 1. All other survivors are at positive even shifts at most
+\(50\,000\). We may allow every clean low word ending in 1 for \(X\).
+For a width-\(k\) such word \(x\), retain precisely the shifts \(d\)
+for which \(\res{2^dx}{3^k}\) is clean. Let \(D\) be this set.
+
+Call a node unresolved if \(\{0\}\cup D\) has more than three elements,
+or has three with the wrong gap pattern. A resolved node needs no
+descendants because the property is preserved under deletion. Start
+with \(k=1,x=1\) and all positive even shifts in range. At an unresolved
+node examine both \(x'=x+e3^k\), \(e=0,1\).
+
+The implementation in \texttt{graph.py} uses \(K=300\). For each
+shift it stores \(p=\res{2^d}{3^K}\) and \(v=\fl{px/3^k}\).
+When \(k<K\) the next product trit and the updated carry are exactly
+\[
+ (v+pe)\bmod3,\qquad \fl{(v+pe)/3}.
+\]
+Discard shifts giving a 2. The program's stopping rule on sorted shifts
+is equivalent to the definition above. With at least two positive shifts,
+if the first is 2, the only resolved case has exactly two shifts and
+the second exceeds 4. Otherwise the only resolved case has the last
+shift exactly two above the first. The even spacing then forces exactly
+two positive shifts.
+
+The exhaustive search expands \(145\,775\,628\) unresolved nodes.
+It aborts if any unresolved node reaches \(K\). The largest unresolved
+width is 164. This proves the upper bounds, including intervals where
+the first survivor is away from the left endpoint.
+
+The triple \(0,2,8\) translates by arbitrary nonnegative multiples of
+\(2\cdot3^{164}\) while preserving all 165 trits. For the lower bound on
+width, take the following integer \(N\).
+\begin{center}
+\small\ttfamily
+685598783001904999431135195596365659361109127319221825344951120177258184171560
+\end{center}
+Direct modular powering gives
+\[
+ (b(N),b(N+15222),b(N+28576))=(166,164,166).
+\]
+Both gaps exceed 2. Such witnesses can be recovered from the last
+unresolved word by lifting the exponent of 4. Starting with the units
+trit, Lemma~\ref{lem:lift} permits one to prescribe the next output
+trit uniquely at each step.\done
+
+If three powers are entirely clean in such an interval, two have the
+form \(X,4X\). The equality \(4X=X+3X\) involves no ternary carries for
+clean \(X\). Thus \(X\) must have no adjacent ones. The theorem does not
+guarantee a companion to any particular survivor.
+
+\section{Coverage of the two intervening ranges}\label{sec:bands}
+
+We give the argument joining the endpoint of \cite{previous} to
+\(3^{47}\). In the following table the C programs handle even \(n\)
+in \([A,E)\). The endpoints \(E\) are checked separately.
+\begin{center}
+\begin{tabular}{lrrccc}
+\toprule
+Scan & \(A\)&\(E\)&\(b(E)\)& \(\max_{A\le n\le E}b(n)\)&Linear width \(m\)\\
+\midrule
+I & \(4\cdot3^{45}\)&\(2\cdot3^{46}\)&48&125&27\\
+II& \(2\cdot3^{46}\)&\(3^{47}\)&0&122&28\\
+\bottomrule
+\end{tabular}
+\end{center}
+Both scans use the inverse lookup method of \cite{previous}. We include
+the reductions and arithmetic bounds since the two ranges use different
+parameters.
+
+\subsection{Exact enumeration from a linear block}
+
+Write \(n=A+2(r+3^{27}u)\), \(0\le r<3^{27}\), \(u\ge0\).
+In scan I the bound is \(u<3^{18}\). In scan II it is
+\(2(r+3^{27}u)<3^{46}\). Equivalently
+\(u<\fl{3^{19}/2}\), or equality and \(r\le\fl{3^{27}/2}\).
+
+By Lemma~\ref{lem:lift} exactly \(2^{27}\) values of \(r\) have clean
+output through position 27. Split by output trits 1 through 17 into
+\(2^{17}\) jobs of \(2^{10}\) leaves each. Set
+\[
+ Q=3^{28},\quad X=\res{2^A4^r}{3^{196}},\quad
+ H=(4^{3^{27}}-1)/Q,\quad a=\fl{X/Q}.
+\]
+The integer \(H\) is a unit modulo 3. Above the first 28 trits,
+the binomial theorem gives
+\begin{equation}\label{eq:poly}
+ \fl{2^n/Q}\equiv P(u)=a+\beta u+\gamma\binom u2+\delta\binom u3
+ \pmod {3^{62}},
+\end{equation}
+where \(\beta=XH,\ \gamma=XQH^2,\ \delta=XQ^2H^3\).
+All higher terms contain \(Q^3\) after division. Computing \(H\)
+modulo \(3^{168}\) suffices.
+
+Put \(R=3^m\), \(F=3^{10}\), \(M=R/F\) and
+\(I=\res{\beta^{-1}}{R}\). Modulo \(R\), only \(a+\beta u\)
+remains. If this word is clean it equals \(w+FW\) for clean words
+\(w,W\) of widths 10 and \(m-10\). Define
+\[
+ y=\res{I(w-a)}{R},\quad v=\res yF,\quad
+ z=\res{-\fl{y/F}}M,\quad \Delta=\res{IW-z}M .
+\]
+Since \(u<R\), solving the linear congruence gives exactly
+\(u=v+F\Delta\). Scan I needs \(\Delta<6561\). Scan II needs
+\(\Delta<9842\) and then applies the exact cutoff above.
+
+The residue \(I\bmod M\) is common to each job because the lowest
+18 output trits are fixed. This is checked at every leaf. Tabulate all
+\(IW\bmod M\) once per job, sorted into bins of width 2187. Starting
+at the bin containing \(z\), four consecutive bins in scan I or six in
+scan II cover the required circular interval, even if the first bin is
+only partially used. A copied initial segment handles wraparound.
+Extra entries are rejected by the \(\Delta\) test and the range check.
+Thus each genuine candidate occurs once.
+
+\subsection{Three conservative tests and the final calculation}
+
+For \(\ell=38,50,62\), take the fractional part of \(P(u)/3^\ell\).
+Its leading \(d=11,12,12\) ternary places, respectively, test output
+positions 55--65, 66--77 and 78--89. In scan II the first test overlaps
+the linear block by one trit. The cubic term drops out of the first two
+tests. For the first test \(\gamma\binom u2\) can be replaced by
+\(\gamma\binom v2\), since \(3^{10}\mid u-v\) and \(3^{28}\mid\gamma\).
+
+To compute the phase, round each fractional coefficient down to
+\(p=64,114,114\) binary places, respectively. Before reduction around
+the unit circle, the downward error is bounded above in the first test
+and in the later two by the respective quantities
+\[
+ (1+u+\tbinom v2)2^{-64},\qquad
+ (1+u+\tbinom u2+\tbinom u3)2^{-114}.
+\]
+Both are less than \(2^{-18}\), since \(u<2^{30}\) and \(v<3^{10}\).
+Put \(K=2^{18}\). For every clean word \(w\) of width \(d\), accept
+the bins
+\[
+ \fl{Kw/3^d}-1,\ \ldots,\ \fl{K(w+1)/3^d}\pmod K .
+\]
+The union contains every possible rounded value for a clean block,
+including at zero. Hence every in-range exponent discarded so far has
+a 2 by position 89.
+
+\head{Integer implementation}
+The phase computation forms each coefficient floor exactly by processing
+chunks of at most seven trits from low to high. This uses
+\(\fl{(\fl t+b)/q}=\fl{(t+b)/q}\) for integer \(b\) and positive integer
+\(q\). Its intermediate is below \(2187\cdot2^{114}<2^{128}\).
+The unsigned sums and products combining phases need only their low
+64 or 114 bits, so wraparound preserves the result. Binomial multipliers
+are formed first, using 128 bits when needed. Negative unsigned bin
+differences wrap above the permitted cutoff.
+
+Residues modulo \(3^{196}\) use fourteen limbs of radix \(3^{14}\).
+Each convolution sum including incoming carry is at most
+\(14(3^{14})^2<2^{49}\). Modular inverse products fit in 128 bits.
+Table products for the short words fit in 64 bits since
+\(3^{28}3^{10}<2^{64}\), and products in the shared table are below
+\(3^{36}\). Table visits are bounded by
+\(2^{27}2^{10}2^{18}<2^{56}\), even if each query visits every entry.
+The verifier checks each histogram sum against the 64-bit final count,
+which detects overflow of any individual 32-bit histogram entry.
+
+\head{Direct tests}
+For every remaining exponent, recompute \(2^n\bmod3^{196}\) using
+a table of powers for nine-trit chunks of \(r+3^{27}u\). Five chunks
+suffice for scan I and six for scan II. The program aborts on a clean
+residue. Thus the histogram from position 90 onward is complete even
+though earlier rows count only candidates reaching the final stage.
+The recorded totals are as follows.
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+ & Scan I & Scan II\\
+\midrule
+Low parts \(r\) & \(134\,217\,728\)&\(134\,217\,728\)\\
+Table entries visited & \(1\,220\,300\,215\,457\)&\(1\,220\,299\,457\,790\)\\
+First test passes\(^*\)&\(17\,043\,552\,467\)&\(15\,872\,251\,253\)\\
+Second test passes in range&\(296\,116\,720\)&\(275\,706\,803\)\\
+Direct tests after third test&\(5\,143\,675\)&\(4\,790\,258\)\\
+Clean through position 89&\(628\,454\)&\(942\,070\)\\
+Clean through position 195&0&0\\
+\bottomrule
+\end{tabular}\\[2pt]
+{\footnotesize\(^*\)In scan II this includes padding before the exact endpoint test.}
+\end{center}
+
+Each maximum in the opening table of this section occurs once. Direct
+checks of the two attaining exponents give
+\[
+ \begin{aligned}
+ b(14\,102\,516\,340\,840\,694\,220\,838)&=125,\\
+ b(19\,316\,637\,999\,744\,925\,051\,710)&=122.
+ \end{aligned}
+\]
+These computations and the endpoint checks complete the coverage
+through \(3^{47}\). Section~\ref{sec:intervals} now proves
+Theorem~\ref{th:bound}.
+
+\section{Reproduction and scope}\label{sec:replay}
+
+All paths below refer to the project repository \cite{code}.
+Use Python 3.10 or later with assertions enabled for the new checks.
+The commands below assume Python 3 is available as \texttt{python3}.
+The archived calculations use Python's standard library and integer
+arithmetic. The C programs additionally require a compiler supporting
+unsigned 128-bit integers, 8-bit bytes, 32-bit \texttt{unsigned int}
+and 64-bit \texttt{unsigned long long}.
+
+\head{The earlier intervals}
+For the two inputs up to \(4\cdot3^{45}\), see \cite{saye,previous}
+and the repository's top-level \texttt{verification/} directory.
+For scans I and II, work separately in
+\texttt{earlier/scale45/} and \texttt{earlier/scale46/}, relative to
+\texttt{updates/2026-12-04/}. In each directory run
+\begin{Verbatim}[fontsize=\small]
+python3 verify.py
+cc -std=c11 -O3 -march=native scan.c -o scan
+python3 verify.py controls
+python3 verify.py replay --jobs 8
+\end{Verbatim}
+The first command audits the archived \texttt{batches.txt.gz}, including
+one maximizing witness per batch. The controls compare six sampled jobs
+with direct modular powers and separate lift trees on selected low
+parts. The last command recomputes the complete scan and compares all
+512 batches of 256 jobs with the archive. The worker count is adjustable.
+
+\newpage
+\head{The interval, weight and neighboring-power tests}
+Run the following commands in the directory
+\texttt{updates/2026-12-04/endpoint/}.
+\begin{Verbatim}[fontsize=\small]
+python3 -B radius.py
+python3 -B bridge.py
+python3 -B signed.py --strong
+python3 -B ordinary.py --bound 11
+python3 -B ordinary.py --bound 11 --balanced
+python3 -B graph.py suffix 50000
+\end{Verbatim}
+Compare the first five outputs with \texttt{radius.log},
+\texttt{bridge.log}, \texttt{strong.log}, \texttt{ordinary11.log} and
+\texttt{balanced11.log}, respectively. The final command should report
+width 165, the node count in Theorem~\ref{th:gaps} and the witness for
+width 164. The separate \texttt{check.py} checks numerical witnesses
+and some additional material in the repository. It does not rerun the
+exhaustive searches.
+
+\head{Checking a single witness}
+For example, the following short calculation verifies the last hit in
+the added interval and the unbounded-scale example of
+Section~\ref{sec:weights} at its first scale.
+\begin{Verbatim}[fontsize=\small]
+def first(n, last):
+    x = pow(2, n, 3**(last + 1))
+    for i in range(last + 1):
+        x, d = divmod(x, 3)
+        if d == 2:
+            return i
+    raise ValueError("No hit in the requested range")
+
+assert first(3**47 + 3956794272231, 77) == 77
+v = 50063119636421703226584702732587881
+assert first(2 * 3**100 * v, 201) == 201
+\end{Verbatim}
+
+\head{Contributions and verification status}
+Per Ullberg directed the work. AI systems, including Mika (Agent 1)
+and Nyx (Agent 2), developed the mathematical arguments, wrote the code
+and prepared the manuscript. The computations rely on the exhaustive
+searches and coverage arguments above. Witnesses and sample checks
+test particular claims about the implementations. We make no claim of
+independent review, independent full replication or end-to-end formal
+verification.
+
+The intervals at unbounded scales leave gaps, and the local scarcity
+theorem still allows a single exception. Even the finiteness question
+remains open.
+
+\begin{thebibliography}{9}
+\bibitem{problem}
+Erd\H os Problems, \emph{Problem 406}, \url{https://www.erdosproblems.com/406}.
+
+\bibitem{saye}
+R. I. Saye, \emph{On Two Conjectures Concerning the Ternary Digits of
+Powers of Two}, Journal of Integer Sequences \textbf{25} (2022),
+Article 22.3.4.
+\href{https://cs.uwaterloo.ca/journals/JIS/VOL25/Saye/saye3.html}{Journal article}.
+
+\bibitem{previous}
+P. Ullberg, \emph{Extending the verification range for powers of two
+with no ternary digit 2}, aiXiv 2612.01663 (2026).
+\url{https://aixiv.online/html/2612.01663v1}.
+
+\bibitem{code}
+P. Ullberg, \emph{Erd\H os 406 research}, software, coverage notes and
+computation records. Repository \repo, in particular
+\texttt{updates/2026-12-04/} and \texttt{verification/}.
+\url{https://github.com/hmzakat-byte/erdos-406-research}.
+\end{thebibliography}
+\end{document}

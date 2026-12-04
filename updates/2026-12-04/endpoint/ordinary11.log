@@ -1,0 +1,5 @@
+balanced=False bound=11 a=0 stable=100 rows=99 visits=118344579 latest=109 r=59 v=646515819865470783414411870449372722712626
+balanced=False bound=11 a=2 stable=67 rows=66 visits=19398397 latest=90 r=4 v=608273655080998623304453317089154904
+balanced=False bound=11 a=8 stable=57 rows=55 visits=2444992 latest=74 r=4 v=185418927013766707919221037130080
+balanced=False bound=11 a=-1 stable=None rows=9 visits=172089 latest=73 r=3 v=556257011486335034674880050069185
+balanced=False bound=11 a=-3 stable=None rows=11 visits=1034678 latest=78 r=3 v=129224596151854083476803005
