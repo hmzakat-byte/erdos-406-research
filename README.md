@@ -10,7 +10,7 @@ In base three, $1=1_3$, $4=11_3$ and $256=100111_3$. Are they the only powers of
 
 ## 4 December 2026 update
 
-[Read the paper](updates/2026-12-04/paper/intervals.pdf) · [LaTeX](updates/2026-12-04/paper/intervals.tex) · [Proofs, code and replay instructions](updates/2026-12-04/README.md)
+[aiXiv 2612.01791](https://aixiv.online/abs/2612.01791) · [Read the paper](updates/2026-12-04/paper/intervals.pdf) · [LaTeX](updates/2026-12-04/paper/intervals.tex) · [Proofs, code and replay instructions](updates/2026-12-04/README.md)
 
 The only exponents giving powers without a ternary 2 through **26,588,814,366,583,100,772,773** are $0,2,8$. The inclusive bound is $3^{47}+3^{27}-1$. The computation builds on the original finite verification below.
 
