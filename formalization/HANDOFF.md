@@ -1,40 +1,27 @@
 # Remaining proof obligations
 
-No theorem reached three failed targeted builds. The unresolved Paper 4
-theorems below are open work, with no compiler failure to report for
-their signatures. Their declarations are absent from the source build.
+## Paper 4. Primitive Fourier estimate and explicit intervals
 
-## Paper 4. Primitive Fourier estimate from the quartic weight
+Lemma 3 is proved in `Erdos406/Paper4Primitive.lean`. The theorem
+`primitive_weighted` works with the weights certified by Lemma 2.
+The specializations `quadratic_primitive`, `quartic_primitive`, and
+`quartic_primitive_star` instantiate the paper's three parameters.
 
-```lean
-theorem quartic_primitive (hWeight : weightBound) (r : ℕ) (t : ℤ)
-    (hr : 1 ≤ r) (ht : ¬ (3 : ℤ) ∣ t) :
-    ‖primitive r t‖ ≤ p4Beta*p4A^r
-```
+The proof works in exponent coordinates of the cyclic group generated
+by 4. `Paper4PrimitiveSplit.lean` checks the additive upper subgroup,
+its primitive phase, and the common cubing unit used in inverse
+slopes. `Paper4PrimitiveProduct.lean` and
+`Paper4PrimitiveReindex.lean` reindex the sum by clean ternary words
+and factor its high word into cosines. `Paper4PrimitiveChildren.lean`
+checks prefix congruence, distinct children, and the initial cosine
+factor of one half. `Paper4PrimitiveTree.lean` uses Lemma 2 to
+bound each pair and counts the equally weighted completions.
 
-The planned main goal in the context of these parameters is
-`⊢ ‖primitive r t‖ ≤ p4Beta*p4A^r`. No failing compiler diagnostic
-exists for this theorem because the full proof was not taken to a build.
-
-The unit order, unit residue bijection and affine exponent transport
-are checked in `Paper4Order.lean`, `Paper4Units.lean` and
-`Paper4Transport.lean`. The latter supplies the exact exponent slope
-for a fixed low word. Use that result to reindex the primitive sum by
-clean low and high words, factor the independent high digits, and apply
-`quartic_weight_tree` to the inverse images of the successive low
-prefixes. The remaining Lean work is the finite-sum reindexing, the
-cosine product identity with the initial $1/2$, and the proof that the
-inverse-prefix children are the two distinct labels required by the
-weighted tree. The algebraic transport alone does not establish that
-estimate.
-
-The checked `quartic_triangle_from_primitive` takes precisely the
-primitive bound as its premise. Applying it to the missing theorem
-would prove the locked `quartic_triangle`. Applying
-`quartic_uniform_count_and_block_from_primitive` would prove
-`quartic_uniform_count_and_block` with exactly the original constants
-and threshold. Neither dependent `hWeight` theorem was built with an
-extra premise under its original name.
+Applying `quartic_primitive` discharges the primitive estimate in
+`quartic_triangle` and `quartic_uniform_count_and_block`, which
+proves parts 1 and 2 of Theorem 1. See `AXIOMS.txt` for the
+fresh default-build audit. The finite converse and uniform
+asymptotics in parts 3 and 4 remain formalization targets.
 
 ## Paper 2. Scope of the conditional statement
 

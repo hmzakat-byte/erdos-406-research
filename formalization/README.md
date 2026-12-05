@@ -27,7 +27,7 @@ The main statements also print their dependencies at the end of their files.
 | 3 | Direct proof for the five exceptional offsets | `Erdos406/Paper3FiveOffsets.lean`, `Erdos406.five_offset_hits` |
 | 3 | Scan-II endpoint inequality and concatenation of ranges | `Erdos406/Paper3Coverage.lean`, `Erdos406.scanII_cutoff`, `Erdos406.paper3_coverage` |
 | 3 | Full coverage composition with the algebraic five-offset proof | `Erdos406/Paper3FromChecks.lean`, `Erdos406.paper3_coverage_from_checks` |
-| 4 | Lemma 2, quadratic and quartic weighted cosine inequality and the smaller quartic parameter | `UniformBlocks/Bernstein.lean`, `UniformBlocks.weightedCosine_f2`, `UniformBlocks.weightedCosine_f4`, `UniformBlocks.weightedCosine_f4_star` |
+| 4 | Lemma 2, both weights and the smaller quartic parameter | `UniformBlocks/Bernstein.lean`, `weightedCosine_f2`, `weightedCosine_f4`, `weightedCosine_f4_star` |
 | 4 | Quartic two-child iteration | `Erdos406/Paper4Tree.lean`, `Erdos406.quartic_weight_tree` |
 | 4 | Clean lifts and their indicator identity | `Paper4Lifts.lean` and `Paper4LiftIndicators.lean`, `Erdos406.quartic_digit_lift`, `Erdos406.quartic_clean_lifts`, `Erdos406.quartic_clean_lift` |
 | 4 | Unit residue bijection and half-split transport | `Paper4Order.lean`, `Paper4Units.lean`, `Paper4HalfSplit.lean`, `Paper4Transport.lean` with the `Erdos406.quartic_` theorems `order`, `unit_residue_bijection`, `half_split`, `exponent_transport` |
@@ -35,7 +35,8 @@ The main statements also print their dependencies at the end of their files.
 | 4 | Fourier inversion, triangle transform and \(0.794A^k\) bound | `Paper4Inversion.lean`, `Paper4TriangleTransform.lean`, `Paper4Geometric.lean`, `Paper4Triangle.lean` with `Erdos406.clean4_fourier`, `triangle_fourier`, `quartic_geometric`, `quartic_triangle_from_primitive` |
 | 4 | Triangle estimate implies the explicit unresolved bound | `Erdos406/Paper4Count.lean`, `Erdos406.quartic_count_from_triangle` |
 | 4 | Aligned block and strict length inequality | `Paper4Aligned.lean` and `Paper4Block.lean`, `Erdos406.aligned_block_from_loss` and `Erdos406.quartic_block_from_count` |
-| 4 | Joint explicit conclusion from the primitive Fourier estimate | `Erdos406/Paper4FromPrimitive.lean`, `Erdos406.quartic_uniform_count_and_block_from_primitive` |
+| 4 | Lemma 3, primitive Fourier estimate for all three parameter choices | `Erdos406/Paper4Primitive.lean`, `quadratic_primitive`, `quartic_primitive`, `quartic_primitive_star` |
+| 4 | Theorem 1, parts 1 and 2, explicit count and aligned block | `Erdos406/Paper4FromPrimitive.lean`, `quartic_triangle`, `quartic_uniform_count_and_block` |
 | 2 | Identity for the two branches of the moment cost | `Erdos406/Paper2Moment.lean`, `Erdos406.Paper2.moment_cost` |
 | 2 | Exact exponent balance and rational logarithm comparisons | `Paper2Balance.lean` and `Paper2Comparisons.lean` with `Erdos406.Paper2.balance`, `final_comparisons`, `suffix_comparisons` |
 | 2 | Count of exceptional-position sets | `Erdos406/Paper2Exceptional.lean`, `Erdos406.Paper2.exceptional_positions` |
@@ -47,15 +48,10 @@ The main statements also print their dependencies at the end of their files.
 - The Paper 1 and Paper 3 coverage theorems each take the indicated scan
   results as explicit arguments. They use no compiled C/GMP search and do
   not trust an external program inside the Lean kernel.
-- Lean proves Paper 4, Lemma 2, including both weights, the quartic
-  margin at $\rho_*=0.79704$, and $\beta<0.746$. The proof checks the
-  degree-10 and degree-16 Bernstein certificates over the rationals.
-  The Paper 4 count theorem takes `triBound` from equation (triangle).
-  The aligned-block theorem takes exactly the $2.60N^{1-\alpha}$
-  count and proves the largest-power and strict $N^\alpha/9$ statements.
-  The combined theorem takes the paper's primitive coefficient bound.
-  The implication from the verified quartic weight inequality to that
-  coefficient bound is still open in Lean. See [HANDOFF.md](HANDOFF.md).
+- Paper 4's Lemmas 2 and 3 are compiled for the three stated weight
+  parameters. The quartic primitive estimate discharges the Fourier
+  premise of the triangle bound and the combined theorem, which
+  proves the explicit count and aligned-block results of Theorem 1.
 - Paper 2's count theorem assumes the paper's uniform estimate (W) for the
   indicated count family and multiplier range. The constants for each fixed
   multiplier are allowed to depend on that multiplier. The theorem checks the

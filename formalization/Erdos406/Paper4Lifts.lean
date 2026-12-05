@@ -40,7 +40,7 @@ private theorem four_lift_congr (k s d : ℕ) :
   have hh'' := (hg.of_dvd hgd).add_left (4^s)
   simpa only [mul_add, mul_one, mul_comm (4^s) (q*d)] using hh''
 
-private theorem digit_congr {i x y : ℕ}
+theorem digit_congr {i x y : ℕ}
     (h : Nat.ModEq (3^(i+1)) x y) : ternaryDigit x i = ternaryDigit y i := by
   unfold Nat.ModEq at h
   unfold ternaryDigit

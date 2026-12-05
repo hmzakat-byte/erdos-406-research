@@ -60,9 +60,15 @@ The [finite verification and fixed centers paper](https://aixiv.online/abs/2612.
 
 ## Lean verification
 
-Lean 4 and Mathlib verify Lemma 2 for both weights, including the quartic
-margin at $\rho_*=0.79704$ and the bound $\beta<0.746$. The proof uses
-exact rational Bernstein certificates of degrees 10 and 16. The
-derivation of the primitive Fourier estimate from Lemma 2 remains open
-in Lean. [Lean proof](../../../formalization/UniformBlocks/Bernstein.lean)
-· [Axiom audit](../../../formalization/AXIOMS.txt)
+Lean 4 and Mathlib prove Lemmas 2 and 3 for the quadratic and quartic
+weights, including the smaller quartic parameter $\rho_*=0.79704$.
+The primitive Fourier estimate now supplies the bound used in the
+Lean proofs of Theorem 1 parts 1 and 2. These give the
+$2.60N^{1-\alpha}$ unresolved count and the strict aligned-block
+length $L>N^\alpha/9$ when $N^\alpha\ge3$. Parts 3 and 4 remain
+formalization targets.
+
+[Lemma 2](../../../formalization/UniformBlocks/Bernstein.lean) ·
+[Lemma 3](../../../formalization/Erdos406/Paper4Primitive.lean) ·
+[Theorem 1, parts 1 and 2](../../../formalization/Erdos406/Paper4FromPrimitive.lean) ·
+[Axiom audit](../../../formalization/AXIOMS.txt)
