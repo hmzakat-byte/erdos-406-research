@@ -1,0 +1,22 @@
+{
+  "title": "erdos-406-research: Computational Verification and Lean 4 Formalization for Erdős Problem #406",
+  "upload_type": "software",
+  "access_right": "open",
+  "license": "CC-BY-4.0",
+  "creators": [
+    {
+      "name": "Ullberg, Per",
+      "affiliation": "Independent researcher"
+    }
+  ],
+  "description": "<p>Reproducible computational verification scripts (C/GMP/OpenMP) and Lean 4 formalizations investigating Erdős Problem #406 (powers of 2 whose base-3 expansion uses only digits {0, 1}).</p><h3>Key Results</h3><ul><li><strong>Computational verification:</strong> Verified that 0, 2, and 8 are the only exponents producing entirely clean ternary powers of 2 through 3^47 + 2·3^37 (26,589,714,926,769,285,282,513), extending the previous bound (3^47 + 3^27 - 1) by 900,560,186,184,509,740 exponents.</li><li><strong>Formal verification (Paper 4):</strong> Unconditional Lean 4 formalization of the uniform-block theorem, including the Bernstein basis identity, alternating Taylor bound, and quadratic weight rational certificates, audited with zero <code>sorry</code>s and only standard axioms (<code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code>).</li></ul><h3>AI Assistance Disclosure</h3><p>Large language models and AI coding agents were used to assist with proof drafting, Lean 4 tactic generation, C/Python implementation, and exposition. All mathematical statements, formal proofs, axiom audits (<code>AXIOMS.txt</code>), and computational replay scripts were independently verified and compiled by the human author, who takes full responsibility for the accuracy and integrity of this record.</p>",
+  "keywords": [
+    "Erdős problem 406",
+    "Lean 4",
+    "formal verification",
+    "number theory",
+    "base-3 representations",
+    "GMP",
+    "computational mathematics"
+  ]
+}
