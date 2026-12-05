@@ -76,7 +76,15 @@ For a full replay of the interval added in paper 1, run the following command.
 bash verification/replay.sh
 ~~~
 
-Lean checks selected lemmas from earlier work. The four papers do not have complete formal proofs here. No claim of priority, peer review or independent full replication is made.
+## Lean 4 verification
+
+The [Lean 4 and Mathlib project](formalization/) builds with Lean 4.19.0 and Mathlib v4.19.0. Its [theorem map](formalization/README.md) and [axiom audit](formalization/AXIOMS.txt) document 66 checked theorems. The audit reports only standard Lean axioms.
+
+- **Papers 1 and 3.** Lean checks the periodicity and interval coverage arguments with the stated finite scan results as explicit premises. The five exceptional offsets in Paper 3 have a direct algebraic proof in Lean. The verified range is unchanged.
+- **Paper 4.** Lean checks the explicit count and aligned block bounds from the paper's primitive Fourier estimate. The step from the verified quartic weight inequality to that estimate remains open in Lean.
+- **Paper 2.** Lean checks the balance, numerical comparisons and conditional count. The count assumes Eq. (W).
+
+Run `lake exe cache get` and `lake build` from `formalization/`. The [handoff](formalization/HANDOFF.md) records the remaining proof obligations. The finite C/GMP searches remain external.
 
 To check the files against the published SHA-256 manifest, run `sha256sum -c SHA256SUMS` from the repository root on an unchanged checkout.
 
