@@ -52,7 +52,7 @@ theorem p4_reduceEvenBad (k s : ℕ) : bad k (2*s) ↔ bad k (2*(s % 3^k)) := by
   · rw [digit_congr_of_modEq (by omega : j ≤ k) h]
     exact H hj
 
-private theorem badEven {k n : ℕ} (h : bad k n) : n % 2 = 0 := by
+theorem badEven {k n : ℕ} (h : bad k n) : n % 2 = 0 := by
   have hz : (2^n : ℕ) % 3 ≠ 2 := by simpa using h 0 (by omega)
   by_contra hn
   have hn' : n % 2 = 1 := by omega

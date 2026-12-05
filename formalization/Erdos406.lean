@@ -9,3 +9,6 @@ import Erdos406.Paper4FromPrimitive
 import Erdos406.Paper4Geometric
 import Erdos406.Paper4Transport
 import Erdos406.Paper4Tree
+import Erdos406.Paper4Converse
+import Erdos406.Paper4Asymptotics
+import Erdos406.Paper4Quadratic

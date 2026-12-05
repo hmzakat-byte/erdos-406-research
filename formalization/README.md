@@ -6,15 +6,31 @@ This project formalizes selected argument steps at source commit
 It uses Lean 4.19.0 and Mathlib v4.19.0. The project's Lean configuration
 pins the toolchain and the Mathlib revision.
 
-With Elan installed, run the following from this directory.
+## Reproduce the Lean build
 
-~~~sh
-lake exe cache get
-lake build
+From a clean checkout, install Git, Elan, and Python 3.12. Run the
+following from the repository root in Bash. The version files pin
+Lean 4.19.0 and every Mathlib dependency.
+
+~~~bash
+(
+  set -euo pipefail
+  sha256sum -c SHA256SUMS
+  cd formalization
+  sha256sum -c SHA256SUMS
+  lean --version
+  MATHLIB_CACHE_DIR="$PWD/.lake/mathlib-cache" lake exe cache get
+  lake build 2>&1 | tee /tmp/erdos406-lean-build.log
+  python3 check_audit.py /tmp/erdos406-lean-build.log
+)
 ~~~
 
-`AXIOMS.txt` records the successful build, including the axiom audit.
-The main statements also print their dependencies at the end of their files.
+`lake exe cache get` fetches the compiled dependency cache for the
+committed revisions into the checkout's ignored cache directory. The build compiles the project's proof modules.
+The audit checker compares theorem names and axiom dependencies with
+[AXIOMS.txt](AXIOMS.txt), independent of build order and log paths.
+The expected result is 152 audited declarations. The six existing
+linter warnings are recorded in the build log.
 
 ## README mapping
 
@@ -36,7 +52,11 @@ The main statements also print their dependencies at the end of their files.
 | 4 | Triangle estimate implies the explicit unresolved bound | `Erdos406/Paper4Count.lean`, `Erdos406.quartic_count_from_triangle` |
 | 4 | Aligned block and strict length inequality | `Paper4Aligned.lean` and `Paper4Block.lean`, `Erdos406.aligned_block_from_loss` and `Erdos406.quartic_block_from_count` |
 | 4 | Lemma 3, primitive Fourier estimate for all three parameter choices | `Erdos406/Paper4Primitive.lean`, `quadratic_primitive`, `quartic_primitive`, `quartic_primitive_star` |
-| 4 | Theorem 1, parts 1 and 2, explicit count and aligned block | `Erdos406/Paper4FromPrimitive.lean`, `quartic_triangle`, `quartic_uniform_count_and_block` |
+| 4 | Theorem 1, parts 1 and 2, explicit count and aligned block in both rows | `Erdos406/Paper4FromPrimitive.lean` and `Erdos406/Paper4Quadratic.lean`, `quartic_uniform_count_and_block`, `quadratic_uniform_count_and_block` |
+| 4 | First-hit Fourier coefficients and Equation (6) | `Erdos406/Paper4HitFourier.lean`, `firstHit_fourier`, `quartic_triangle_hit` |
+| 4 | Theorem 1, part 3, finite converse in both rows | `Erdos406/Paper4Converse.lean`, `quartic_finite_converse`, `quadratic_finite_converse` |
+| 4 | Unsmoothed geometric sum, mass bound, and Equations (8) and (9) | `Erdos406/Paper4RawMass.lean` and `Erdos406/Paper4RawFourier.lean`, `raw_fourier_norm_le`, `raw_nonzero_mass`, `quartic_raw_count`, `quartic_raw_hit` |
+| 4 | Theorem 1, part 4, explicit depth error and uniform asymptotics | `Erdos406/Paper4DepthLimit.lean` and `Erdos406/Paper4Asymptotics.lean`, `p4_depth_error_bound`, `p4_depth_limit`, `quartic_uniform_asymptotics`, `quadratic_uniform_asymptotics` |
 | 2 | Identity for the two branches of the moment cost | `Erdos406/Paper2Moment.lean`, `Erdos406.Paper2.moment_cost` |
 | 2 | Exact exponent balance and rational logarithm comparisons | `Paper2Balance.lean` and `Paper2Comparisons.lean` with `Erdos406.Paper2.balance`, `final_comparisons`, `suffix_comparisons` |
 | 2 | Count of exceptional-position sets | `Erdos406/Paper2Exceptional.lean`, `Erdos406.Paper2.exceptional_positions` |
@@ -49,9 +69,8 @@ The main statements also print their dependencies at the end of their files.
   results as explicit arguments. They use no compiled C/GMP search and do
   not trust an external program inside the Lean kernel.
 - Paper 4's Lemmas 2 and 3 are compiled for the three stated weight
-  parameters. The quartic primitive estimate discharges the Fourier
-  premise of the triangle bound and the combined theorem, which
-  proves the explicit count and aligned-block results of Theorem 1.
+  parameters. Theorem 1 is compiled for both parameter rows, with
+  the original constants, thresholds, and uniformity in interval start.
 - Paper 2's count theorem assumes the paper's uniform estimate (W) for the
   indicated count family and multiplier range. The constants for each fixed
   multiplier are allowed to depend on that multiplier. The theorem checks the

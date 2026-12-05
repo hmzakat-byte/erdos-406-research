@@ -45,12 +45,19 @@ For a concrete example, start at $10^{100}$. The block runs from $10^{100}+13{,}
 
 Run these commands in this directory with Python 3.12 and assertions enabled. Both programs use the standard library.
 
-~~~sh
-python3 verify.py
-python3 example.py
+~~~bash
+(
+  set -euo pipefail
+  python3 verify.py | diff -u expected.txt -
+  python3 example.py | diff -u example-expected.txt -
+)
 ~~~
 
-Compare the first output with [expected.txt](expected.txt). The verifier checks the polynomial inequalities using exact rational arithmetic. The manuscript explains the Fourier argument that converts those inequalities into statements about all intervals. The worked example tests one interval separately.
+The verifier checks the polynomial inequalities using exact rational
+arithmetic. The worked example checks all 19,683 exponents in the
+specified block. Its last first hit is at position 24.
+The [Lean replay instructions](../../../formalization/README.md#reproduce-the-lean-build)
+cover the formalized theorem and the axiom audit.
 
 ## How this relates to the other papers
 
@@ -60,15 +67,16 @@ The [finite verification and fixed centers paper](https://aixiv.online/abs/2612.
 
 ## Lean verification
 
-Lean 4 and Mathlib prove Lemmas 2 and 3 for the quadratic and quartic
-weights, including the smaller quartic parameter $\rho_*=0.79704$.
-The primitive Fourier estimate now supplies the bound used in the
-Lean proofs of Theorem 1 parts 1 and 2. These give the
-$2.60N^{1-\alpha}$ unresolved count and the strict aligned-block
-length $L>N^\alpha/9$ when $N^\alpha\ge3$. Parts 3 and 4 remain
-formalization targets.
+Lean 4.19.0 and Mathlib prove Lemmas 2 and 3 and all four parts of
+Theorem 1 for both parameter rows. The formalization includes the
+exact constants in Equations (6), (8), and (9). The uniform asymptotics
+use the smaller quartic parameter $\rho_*=0.79704$ in the error term.
 
-[Lemma 2](../../../formalization/UniformBlocks/Bernstein.lean) ·
-[Lemma 3](../../../formalization/Erdos406/Paper4Primitive.lean) ·
-[Theorem 1, parts 1 and 2](../../../formalization/Erdos406/Paper4FromPrimitive.lean) ·
+| Theorem 1 | Lean source |
+|---|---|
+| Parts 1–2. Count and aligned block | [Quartic row](../../../formalization/Erdos406/Paper4FromPrimitive.lean) · [Quadratic row](../../../formalization/Erdos406/Paper4Quadratic.lean) |
+| Part 3. Finite converse | [Both rows](../../../formalization/Erdos406/Paper4Converse.lean) |
+| Part 4. Uniform asymptotics | [Both rows](../../../formalization/Erdos406/Paper4Asymptotics.lean) |
+
+[Proof map and replay instructions](../../../formalization/README.md) ·
 [Axiom audit](../../../formalization/AXIOMS.txt)

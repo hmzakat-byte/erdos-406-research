@@ -6,7 +6,7 @@ open scoped BigOperators
 namespace Erdos406
 
 open Classical in
-private theorem clean4Nat (k s : ℕ) :
+theorem clean4Nat (k s : ℕ) :
     clean4 k (s : ℤ) = if bad k (2*s) then 1 else 0 := by
   have hm : ((s : ℤ) % (3 : ℤ)^k).toNat = s % 3^k := by
     have hCast := Int.natCast_emod s ((3 : ℕ)^k)

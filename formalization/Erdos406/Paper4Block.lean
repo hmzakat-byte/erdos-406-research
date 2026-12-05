@@ -1,4 +1,4 @@
-import Erdos406.Definitions
+import Erdos406.Paper4Normalize
 import Erdos406.Paper4Aligned
 import Mathlib.Data.Nat.Log
 import Mathlib.Tactic
@@ -6,25 +6,26 @@ import Mathlib.Tactic
 namespace Erdos406
 
 /-- The largest admissible power of three gives the strict paper bound. -/
-theorem quartic_block_from_count (start N : ℕ) (hN : 1 ≤ N)
-    (hSmall : (unresolved (quarticDepth N) start N : ℝ) ≤
-      (260/100 : ℝ) * (N : ℝ) ^ (1 - quarticAlpha))
-    (hLarge : 3 ≤ (N : ℝ) ^ quarticAlpha) :
+theorem block_from_count (k start N : ℕ) (alpha : ℝ)
+    (hHalf : alpha < 1 / 2) (hN : 1 ≤ N)
+    (hSmall : (unresolved k start N : ℝ) ≤
+      (260/100 : ℝ) * (N : ℝ) ^ (1 - alpha))
+    (hLarge : 3 ≤ (N : ℝ) ^ alpha) :
     ∃ j c : ℕ, let L : ℕ := 3^j
-      (L : ℝ) ≤ (N : ℝ)^quarticAlpha/3 ∧
-      (N : ℝ)^quarticAlpha/3 < ((3*L : ℕ) : ℝ) ∧
-      (N : ℝ)^quarticAlpha/9 < (L : ℝ) ∧
+      (L : ℝ) ≤ (N : ℝ)^alpha/3 ∧
+      (N : ℝ)^alpha/3 < ((3*L : ℕ) : ℝ) ∧
+      (N : ℝ)^alpha/9 < (L : ℝ) ∧
       start ≤ c*L ∧ (c+1)*L ≤ start+N ∧
-      ∀ n : ℕ, c*L ≤ n → n < (c+1)*L → ¬ bad (quarticDepth N) n := by
+      ∀ n : ℕ, c*L ≤ n → n < (c+1)*L → ¬ bad k n := by
   classical
   have hn : (0 : ℝ) < N := by exact_mod_cast (show 0 < N by omega)
-  let x := (N : ℝ)^quarticAlpha
-  let y := (N : ℝ)^(1 - quarticAlpha)
+  let x := (N : ℝ)^alpha
+  let y := (N : ℝ)^(1 - alpha)
   have hy : 0 < y := Real.rpow_pos_of_pos hn _
   have hx : 3 ≤ x := hLarge
   have product_eq : x * y = N := by
     dsimp [x,y]
-    rw [← Real.rpow_add hn, show quarticAlpha + (1 - quarticAlpha) = 1 by ring,
+    rw [← Real.rpow_add hn, show alpha + (1 - alpha) = 1 by ring,
       Real.rpow_one]
   let z := ⌊x/3⌋₊
   have hdiv : 0 ≤ x/3 := by linarith
@@ -45,7 +46,7 @@ theorem quartic_block_from_count (start N : ℕ) (hN : 1 ≤ N)
   have L_len : x/9 < (L : ℝ) := by
     push_cast at L_next
     linarith
-  let B := unresolved (quarticDepth N) start N
+  let B := unresolved k start N
   have hSmall' : (B : ℝ) ≤ (260/100 : ℝ) * y := hSmall
   have late : (L : ℝ) * B ≤ (260/300 : ℝ)*N := calc
     _ ≤ (L : ℝ)*((260/100 : ℝ)*y) := mul_le_mul_of_nonneg_left hSmall' (by positivity)
@@ -70,24 +71,6 @@ theorem quartic_block_from_count (start N : ℕ) (hN : 1 ≤ N)
         have he' : (N : ℝ) = 1 := he.symm
         have hx₁ : x = 1 := by simp [x, he']
         linarith)
-      have d_sq : quarticD^2 = (9 : ℝ)*quadRho := by
-        unfold quarticD
-        rw [mul_pow, Real.sq_sqrt (by norm_num [quadRho])]
-        norm_num
-      have d_pos : 0 ≤ quarticD := mul_nonneg (by norm_num) (Real.sqrt_nonneg _)
-      have d_gt : (9/4 : ℝ) < quarticD := lt_of_not_ge (fun h => by
-        have hm : quarticD * quarticD ≤ (9/4 : ℝ)*(9/4) :=
-          mul_le_mul h h d_pos (by norm_num)
-        norm_num [quadRho] at d_sq
-        nlinarith)
-      have log_gt : Real.log ((3/2 : ℝ)^2) < Real.log quarticD :=
-        Real.log_lt_log (by norm_num) (by nlinarith)
-      have log_pos : 0 < Real.log quarticD := Real.log_pos (by linarith)
-      have half : quarticAlpha < 1/2 := by
-        rw [quarticAlpha, div_lt_iff₀ log_pos]
-        rw [Real.log_pow] at log_gt
-        push_cast at log_gt
-        linarith
       have greater : x < y := Real.rpow_lt_rpow_of_exponent_lt hn₁ (by linarith)
       have y₉ : 9 < y := hx₉.trans_lt greater
       have short : 2*(L : ℝ) < (2/27 : ℝ)*N := by
@@ -98,8 +81,22 @@ theorem quartic_block_from_count (start N : ℕ) (hN : 1 ≤ N)
       have h : (2 : ℝ)*((L-1 : ℕ) : ℝ) + (L : ℝ)*B < N := by linarith
       exact_mod_cast h
   obtain ⟨c, hstart, hend, hclear⟩ :=
-    aligned_block_from_loss (bad (quarticDepth N)) start N L hL loss
+    aligned_block_from_loss (bad k) start N L hL loss
   exact ⟨j, c, L_le, L_next, L_len, hstart, hend, hclear⟩
 
+/-- The aligned block bound at the paper's quartic depth. -/
+theorem quartic_block_from_count (start N : ℕ) (hN : 1 ≤ N)
+    (hSmall : (unresolved (quarticDepth N) start N : ℝ) ≤
+      (260/100 : ℝ) * (N : ℝ) ^ (1 - quarticAlpha))
+    (hLarge : 3 ≤ (N : ℝ) ^ quarticAlpha) :
+    ∃ j c : ℕ, let L : ℕ := 3^j
+      (L : ℝ) ≤ (N : ℝ)^quarticAlpha/3 ∧
+      (N : ℝ)^quarticAlpha/3 < ((3*L : ℕ) : ℝ) ∧
+      (N : ℝ)^quarticAlpha/9 < (L : ℝ) ∧
+      start ≤ c*L ∧ (c+1)*L ≤ start+N ∧
+      ∀ n : ℕ, c*L ≤ n → n < (c+1)*L → ¬ bad (quarticDepth N) n :=
+  block_from_count (quarticDepth N) start N quarticAlpha quarticAlpha_bounds.2 hN hSmall hLarge
+
+#print axioms block_from_count
 #print axioms quartic_block_from_count
 end Erdos406

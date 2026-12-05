@@ -1,4 +1,4 @@
-ℹ [1802/2100] Replayed Erdos406.Paper1Lookup
+ℹ [1802/2190] Replayed Erdos406.Paper1Lookup
 info: .\.\.\.\Erdos406\Paper1Lookup.lean:161:0: 'Band.lift' depends on axioms: [propext]
 info: .\.\.\.\Erdos406\Paper1Lookup.lean:162:0: 'Band.endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: .\.\.\.\Erdos406\Paper1Lookup.lean:163:0: 'Band.last_digit' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -8,72 +8,74 @@ info: .\.\.\.\Erdos406\Paper1Lookup.lean:166:0: 'Band.middle' depends on axioms:
 info: .\.\.\.\Erdos406\Paper1Lookup.lean:167:0: 'Band.bins' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: .\.\.\.\Erdos406\Paper1Lookup.lean:168:0: 'Band.guard' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: .\.\.\.\Erdos406\Paper1Lookup.lean:169:0: 'Band.precision' depends on axioms: [propext]
-ℹ [1803/2100] Replayed Erdos406.Paper1
+ℹ [1803/2190] Replayed Erdos406.Paper1
 info: .\.\.\.\Erdos406\Paper1.lean:62:0: 'Erdos406.band_decompose' depends on axioms: [propext, Quot.sound]
 info: .\.\.\.\Erdos406\Paper1.lean:63:0: 'Erdos406.paper1_coverage' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [1805/2100] Replayed Erdos406.Paper2Balance
+ℹ [1805/2190] Replayed Erdos406.Paper2Balance
 info: .\.\.\.\Erdos406\Paper2Balance.lean:22:0: 'Erdos406.Paper2.balance' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [1963/2100] Replayed Erdos406.Paper2Logs
+ℹ [1963/2190] Replayed Erdos406.Paper2Logs
 info: .\.\.\.\Erdos406\Paper2Logs.lean:115:0: 'Erdos406.Paper2.log_two_window' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: .\.\.\.\Erdos406\Paper2Logs.lean:116:0: 'Erdos406.Paper2.log_three_window' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: .\.\.\.\Erdos406\Paper2Logs.lean:117:0: 'Erdos406.Paper2.log_weight_window' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: .\.\.\.\Erdos406\Paper2Logs.lean:118:0: 'Erdos406.Paper2.log_crossing_num_window' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: .\.\.\.\Erdos406\Paper2Logs.lean:119:0: 'Erdos406.Paper2.log_crossing_den_window' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [1964/2100] Replayed Erdos406.Paper2Comparisons
+ℹ [1964/2190] Replayed Erdos406.Paper2Comparisons
 info: .\.\.\.\Erdos406\Paper2Comparisons.lean:68:0: 'Erdos406.Paper2.final_comparisons' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: .\.\.\.\Erdos406\Paper2Comparisons.lean:69:0: 'Erdos406.Paper2.suffix_comparisons' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [1965/2100] Replayed Erdos406.Paper2Count
+ℹ [1965/2190] Replayed Erdos406.Paper2Count
 info: .\.\.\.\Erdos406\Paper2Count.lean:33:0: 'Erdos406.Paper2.conditional_count' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [1966/2100] Replayed Erdos406.Paper2Exceptional
+ℹ [1966/2190] Replayed Erdos406.Paper2Exceptional
 info: .\.\.\.\Erdos406\Paper2Exceptional.lean:36:0: 'Erdos406.Paper2.exceptional_positions' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [1967/2100] Replayed Erdos406.Paper2Moment
+ℹ [1967/2190] Replayed Erdos406.Paper2Moment
 info: .\.\.\.\Erdos406\Paper2Moment.lean:78:0: 'Erdos406.Paper2.moment_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [1968/2100] Replayed Erdos406.Paper2ExtraLogs
+ℹ [1968/2190] Replayed Erdos406.Paper2ExtraLogs
 info: .\.\.\.\Erdos406\Paper2ExtraLogs.lean:78:0: 'Erdos406.Paper2.log_cost_small_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: .\.\.\.\Erdos406\Paper2ExtraLogs.lean:79:0: 'Erdos406.Paper2.log_135_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: .\.\.\.\Erdos406\Paper2ExtraLogs.lean:80:0: 'Erdos406.Paper2.log_10_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: .\.\.\.\Erdos406\Paper2ExtraLogs.lean:81:0: 'Erdos406.Paper2.alpha_lower_extra' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: .\.\.\.\Erdos406\Paper2ExtraLogs.lean:82:0: 'Erdos406.Paper2.u_upper_extra' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [1969/2100] Replayed Erdos406.Paper2Progression
+ℹ [1969/2190] Replayed Erdos406.Paper2Progression
 info: .\.\.\.\Erdos406\Paper2Progression.lean:26:0: 'Erdos406.Paper2.progression_spacing' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [1970/2100] Replayed Erdos406.Paper2Sparse
+ℹ [1970/2190] Replayed Erdos406.Paper2Sparse
 info: .\.\.\.\Erdos406\Paper2Sparse.lean:24:0: 'Erdos406.Paper2.sparse_exponent_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [2806/2862] Replayed Erdos406.Paper3Coverage
+ℹ [2806/2870] Replayed Erdos406.Paper3Coverage
 info: .\.\.\.\Erdos406\Paper3Coverage.lean:95:0: 'Erdos406.scanII_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: .\.\.\.\Erdos406\Paper3Coverage.lean:96:0: 'Erdos406.paper3_coverage' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [2807/2862] Replayed Erdos406.Paper3Periodicity
+ℹ [2807/2870] Replayed Erdos406.Paper3Periodicity
 info: .\.\.\.\Erdos406\Paper3Periodicity.lean:95:0: 'Erdos406.signed_cube' depends on axioms: [propext, Quot.sound]
 info: .\.\.\.\Erdos406\Paper3Periodicity.lean:96:0: 'Erdos406.signed_period' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: .\.\.\.\Erdos406\Paper3Periodicity.lean:97:0: 'Erdos406.interval_inherit' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [2808/2862] Replayed Erdos406.Paper3Intervals
+ℹ [2808/2870] Replayed Erdos406.Paper3Intervals
 info: .\.\.\.\Erdos406\Paper3Intervals.lean:45:0: 'Erdos406.paper3_intervals' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [2809/2862] Replayed Erdos406.Paper3FiveOffsets
+ℹ [2809/2870] Replayed Erdos406.Paper3FiveOffsets
 info: .\.\.\.\Erdos406\Paper3FiveOffsets.lean:201:0: 'Erdos406.five_offset_hits' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [2810/2862] Replayed Erdos406.Paper4MassOrthogonality
+ℹ [2810/2870] Replayed Erdos406.Paper3FromChecks
+info: .\.\.\.\Erdos406\Paper3FromChecks.lean:28:0: 'Erdos406.paper3_coverage_from_checks' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2811/2870] Replayed Erdos406.Paper4MassOrthogonality
 info: .\.\.\.\Erdos406\Paper4MassOrthogonality.lean:146:0: 'Erdos406.Paper4MassAux.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: .\.\.\.\Erdos406\Paper4MassOrthogonality.lean:147:0: 'Erdos406.Paper4MassAux.amplitude_reduce' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: .\.\.\.\Erdos406\Paper4MassOrthogonality.lean:148:0: 'Erdos406.Paper4MassAux.complete_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [2811/2862] Replayed Erdos406.Paper4Inversion
+ℹ [2812/2870] Replayed Erdos406.Paper4Inversion
 info: .\.\.\.\Erdos406\Paper4Inversion.lean:74:0: 'Erdos406.clean4_fourier' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [2812/2862] Replayed Erdos406.Paper4TriangleTransform
+ℹ [2813/2870] Replayed Erdos406.Paper4TriangleTransform
 info: .\.\.\.\Erdos406\Paper4TriangleTransform.lean:63:0: 'Erdos406.triangle_fourier' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [2813/2862] Replayed Erdos406.Paper4Lifts
+ℹ [2814/2870] Replayed Erdos406.Paper4Lifts
 info: .\.\.\.\Erdos406\Paper4Lifts.lean:105:0: 'Erdos406.quartic_digit_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: .\.\.\.\Erdos406\Paper4Lifts.lean:106:0: 'Erdos406.quartic_clean_lifts' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [2814/2862] Replayed Erdos406.Paper4Smoothing
+ℹ [2815/2870] Replayed Erdos406.Paper4Smoothing
 info: .\.\.\.\Erdos406\Paper4Smoothing.lean:249:0: 'Erdos406.quartic_smoothing_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: .\.\.\.\Erdos406\Paper4Smoothing.lean:250:0: 'Erdos406.p4_reduceEvenBad' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [2815/2862] Replayed Erdos406.Paper4LiftIndicators
+ℹ [2816/2870] Replayed Erdos406.Paper4LiftIndicators
 info: .\.\.\.\Erdos406\Paper4LiftIndicators.lean:38:0: 'Erdos406.quartic_clean_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
-⚠ [2816/2862] Replayed Erdos406.Paper4Mass
+⚠ [2817/2870] Replayed Erdos406.Paper4Mass
 warning: .\.\.\.\Erdos406\Paper4Mass.lean:12:36: unused variable `hm`
 note: this linter can be disabled with `set_option linter.unusedVariables false`
 info: .\.\.\.\Erdos406\Paper4Mass.lean:34:0: 'Erdos406.tri_nonzero_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
-⚠ [2817/2862] Replayed Erdos406.Paper4MassPrimitive
+⚠ [2818/2870] Replayed Erdos406.Paper4MassPrimitive
 warning: .\.\.\.\Erdos406\Paper4MassPrimitive.lean:21:4: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
 note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
 info: .\.\.\.\Erdos406\Paper4MassPrimitive.lean:110:0: 'Erdos406.tri_primitive_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
-⚠ [2818/2862] Replayed Erdos406.Paper4FourierLifts
+⚠ [2819/2870] Replayed Erdos406.Paper4FourierLifts
 warning: .\.\.\.\Erdos406\Paper4FourierLifts.lean:20:2: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
 note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
 warning: .\.\.\.\Erdos406\Paper4FourierLifts.lean:30:2: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
@@ -81,18 +83,24 @@ note: this linter can be disabled with `set_option linter.unnecessarySeqFocus fa
 info: .\.\.\.\Erdos406\Paper4FourierLifts.lean:100:0: 'Erdos406.Paper4TriangleAux.primitive_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: .\.\.\.\Erdos406\Paper4FourierLifts.lean:101:0: 'Erdos406.Paper4TriangleAux.primitive_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: .\.\.\.\Erdos406\Paper4FourierLifts.lean:102:0: 'Erdos406.Paper4TriangleAux.tri_norm_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
-⚠ [2819/2862] Replayed Erdos406.Paper4HalfSplit
+⚠ [2820/2870] Replayed Erdos406.Paper4TriangleError
+warning: .\.\.\.\Erdos406\Paper4TriangleError.lean:110:6: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+info: .\.\.\.\Erdos406\Paper4TriangleError.lean:143:0: 'Erdos406.Paper4TriangleAux.err_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2821/2870] Replayed Erdos406.Paper4Triangle
+info: .\.\.\.\Erdos406\Paper4Triangle.lean:48:0: 'Erdos406.quartic_triangle_from_primitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [2822/2870] Replayed Erdos406.Paper4HalfSplit
 warning: .\.\.\.\Erdos406\Paper4HalfSplit.lean:9:5: unused variable `hhi`
 note: this linter can be disabled with `set_option linter.unusedVariables false`
 info: .\.\.\.\Erdos406\Paper4HalfSplit.lean:37:0: 'Erdos406.quartic_half_split' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [2820/2862] Replayed Erdos406.Paper4Order
+ℹ [2823/2870] Replayed Erdos406.Paper4Order
 info: .\.\.\.\Erdos406\Paper4Order.lean:37:0: 'Erdos406.quartic_order' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [2821/2862] Replayed Erdos406.Paper4Units
+ℹ [2824/2870] Replayed Erdos406.Paper4Units
 info: .\.\.\.\Erdos406\Paper4Units.lean:61:0: 'Erdos406.quartic_unit_residue_bijection' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [2822/2862] Replayed Erdos406.Paper4Transport
+ℹ [2825/2870] Replayed Erdos406.Paper4Transport
 info: .\.\.\.\Erdos406\Paper4Transport.lean:76:0: 'Erdos406.quartic_exponent_transport_of_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: .\.\.\.\Erdos406\Paper4Transport.lean:77:0: 'Erdos406.quartic_exponent_transport' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [2824/2862] Replayed Erdos406.Paper4PrimitiveSplit
+ℹ [2827/2870] Replayed Erdos406.Paper4PrimitiveSplit
 info: .\.\.\.\Erdos406\Paper4PrimitiveSplit.lean:204:0: 'Erdos406.quartic_upper_add' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: .\.\.\.\Erdos406\Paper4PrimitiveSplit.lean:205:0: 'Erdos406.quartic_upper_congr' depends on axioms: [propext, Quot.sound]
 info: .\.\.\.\Erdos406\Paper4PrimitiveSplit.lean:206:0: 'Erdos406.cExp_eq_one_iff_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -105,19 +113,19 @@ info: .\.\.\.\Erdos406\Paper4PrimitiveSplit.lean:212:0: 'Erdos406.quarticUpperHo
 info: .\.\.\.\Erdos406\Paper4PrimitiveSplit.lean:213:0: 'Erdos406.quartic_pow_modEq_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: .\.\.\.\Erdos406\Paper4PrimitiveSplit.lean:214:0: 'Erdos406.quartic_character_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: .\.\.\.\Erdos406\Paper4PrimitiveSplit.lean:215:0: 'Erdos406.quartic_upper_character' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [2825/2862] Replayed Erdos406.Paper4PrimitiveProduct
+ℹ [2828/2870] Replayed Erdos406.Paper4PrimitiveProduct
 info: .\.\.\.\Erdos406\Paper4PrimitiveProduct.lean:154:0: 'Erdos406.mem_cleanWords' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: .\.\.\.\Erdos406\Paper4PrimitiveProduct.lean:155:0: 'Erdos406.sum_cleanWords_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: .\.\.\.\Erdos406\Paper4PrimitiveProduct.lean:156:0: 'Erdos406.card_cleanWords' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: .\.\.\.\Erdos406\Paper4PrimitiveProduct.lean:157:0: 'Erdos406.norm_cleanWords_cExp' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: .\.\.\.\Erdos406\Paper4PrimitiveProduct.lean:158:0: 'Erdos406.norm_cleanWords_cExp_normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [2826/2862] Replayed Erdos406.Paper4PrimitiveReindex
+ℹ [2829/2870] Replayed Erdos406.Paper4PrimitiveReindex
 info: .\.\.\.\Erdos406\Paper4PrimitiveReindex.lean:225:0: 'Erdos406.cleanWords_join' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: .\.\.\.\Erdos406\Paper4PrimitiveReindex.lean:226:0: 'Erdos406.cleanWords_prefix_one' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: .\.\.\.\Erdos406\Paper4PrimitiveReindex.lean:227:0: 'Erdos406.primitive_join' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: .\.\.\.\Erdos406\Paper4PrimitiveReindex.lean:228:0: 'Erdos406.primitive_split' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: .\.\.\.\Erdos406\Paper4PrimitiveReindex.lean:229:0: 'Erdos406.primitive_norm_split' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [2827/2862] Replayed Erdos406.Paper4PrimitiveChildren
+ℹ [2830/2870] Replayed Erdos406.Paper4PrimitiveChildren
 info: .\.\.\.\Erdos406\Paper4PrimitiveChildren.lean:176:0: 'Erdos406.phasePrefix_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: .\.\.\.\Erdos406\Paper4PrimitiveChildren.lean:177:0: 'Erdos406.phasePrefix_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: .\.\.\.\Erdos406\Paper4PrimitiveChildren.lean:178:0: 'Erdos406.phasePrefix_eq_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -126,7 +134,7 @@ info: .\.\.\.\Erdos406\Paper4PrimitiveChildren.lean:180:0: 'Erdos406.phasePrefix
 info: .\.\.\.\Erdos406\Paper4PrimitiveChildren.lean:181:0: 'Erdos406.phasePrefix_one' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: .\.\.\.\Erdos406\Paper4PrimitiveChildren.lean:182:0: 'Erdos406.phasePrefix_one_of_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: .\.\.\.\Erdos406\Paper4PrimitiveChildren.lean:183:0: 'Erdos406.phasePrefix_one_cos' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [2847/2862] Replayed UniformBlocks.Bernstein
+ℹ [2850/2870] Replayed UniformBlocks.Bernstein
 info: .\.\.\.\UniformBlocks\Bernstein.lean:687:0: 'UniformBlocks.bernstein_basis_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: .\.\.\.\UniformBlocks\Bernstein.lean:688:0: 'UniformBlocks.bernstein_nonnegative' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: .\.\.\.\UniformBlocks\Bernstein.lean:689:0: 'UniformBlocks.cosine_le_taylor' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -135,38 +143,77 @@ info: .\.\.\.\UniformBlocks\Bernstein.lean:691:0: 'UniformBlocks.weightedCosine_
 info: .\.\.\.\UniformBlocks\Bernstein.lean:692:0: 'UniformBlocks.quartic_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: .\.\.\.\UniformBlocks\Bernstein.lean:693:0: 'UniformBlocks.weightedCosine_f4' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: .\.\.\.\UniformBlocks\Bernstein.lean:694:0: 'UniformBlocks.weightedCosine_f4_star' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [2848/2862] Replayed Erdos406.Paper4Normalize
-info: .\.\.\.\Erdos406\Paper4Normalize.lean:147:0: 'Erdos406.quarticAlpha_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: .\.\.\.\Erdos406\Paper4Normalize.lean:148:0: 'Erdos406.quartic_normalize_count' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [2849/2862] Replayed Erdos406.Paper4Count
-info: .\.\.\.\Erdos406\Paper4Count.lean:21:0: 'Erdos406.quartic_count_from_triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [2850/2862] Replayed Erdos406.Paper4Aligned
-info: .\.\.\.\Erdos406\Paper4Aligned.lean:81:0: 'Erdos406.aligned_block_from_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [2851/2862] Replayed Erdos406.Paper4Block
-info: .\.\.\.\Erdos406\Paper4Block.lean:104:0: 'Erdos406.quartic_block_from_count' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [2852/2862] Replayed Erdos406.Paper4Geometric
-info: .\.\.\.\Erdos406\Paper4Geometric.lean:55:0: 'Erdos406.quartic_geometric' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [2853/2862] Replayed Erdos406.Paper4Tree
-info: .\.\.\.\Erdos406\Paper4Tree.lean:62:0: 'Erdos406.quartic_weight_tree' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [2855/2862] Replayed Erdos406.Paper3FromChecks
-info: .\.\.\.\Erdos406\Paper3FromChecks.lean:28:0: 'Erdos406.paper3_coverage_from_checks' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [2856/2862] Replayed Erdos406.Paper4PrimitiveTree
+ℹ [2851/2870] Replayed Erdos406.Paper4PrimitiveTree
 info: .\.\.\.\Erdos406\Paper4PrimitiveTree.lean:132:0: 'Erdos406.sum_cleanWords_succ_high' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: .\.\.\.\Erdos406\Paper4PrimitiveTree.lean:133:0: 'Erdos406.cleanWords_weighted_product' depends on axioms: [propext, Classical.choice, Quot.sound]
-⚠ [2857/2862] Built Erdos406.Paper4TriangleError
-warning: .\.\.\.\Erdos406\Paper4TriangleError.lean:110:6: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
-note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-info: .\.\.\.\Erdos406\Paper4TriangleError.lean:143:0: 'Erdos406.Paper4TriangleAux.err_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [2858/2862] Built Erdos406.Paper4Primitive
+ℹ [2852/2870] Replayed Erdos406.Paper4Primitive
 info: .\.\.\.\Erdos406\Paper4Primitive.lean:164:0: 'Erdos406.primitive_weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: .\.\.\.\Erdos406\Paper4Primitive.lean:165:0: 'Erdos406.quartic_primitive' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: .\.\.\.\Erdos406\Paper4Primitive.lean:166:0: 'Erdos406.quadratic_primitive' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: .\.\.\.\Erdos406\Paper4Primitive.lean:167:0: 'Erdos406.quartic_primitive_star' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [2859/2862] Built Erdos406.Paper4Triangle
-info: .\.\.\.\Erdos406\Paper4Triangle.lean:48:0: 'Erdos406.quartic_triangle_from_primitive' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [2860/2862] Built Erdos406.Paper4FromPrimitive
+ℹ [2853/2870] Replayed Erdos406.Paper4DepthLimit
+info: .\.\.\.\Erdos406\Paper4DepthLimit.lean:133:0: 'Erdos406.depthAt_quarticD' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: .\.\.\.\Erdos406\Paper4DepthLimit.lean:134:0: 'Erdos406.p4DStar_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: .\.\.\.\Erdos406\Paper4DepthLimit.lean:135:0: 'Erdos406.one_lt_p4DStar' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: .\.\.\.\Erdos406\Paper4DepthLimit.lean:136:0: 'Erdos406.p4DStar_lt_quarticD' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: .\.\.\.\Erdos406\Paper4DepthLimit.lean:137:0: 'Erdos406.p4DStar_lt_quadraticD' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: .\.\.\.\Erdos406\Paper4DepthLimit.lean:138:0: 'Erdos406.p4_depth_error_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: .\.\.\.\Erdos406\Paper4DepthLimit.lean:139:0: 'Erdos406.p4_depth_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2854/2870] Replayed Erdos406.Paper4Normalize
+info: .\.\.\.\Erdos406\Paper4Normalize.lean:173:0: 'Erdos406.alphaAt_quarticD' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: .\.\.\.\Erdos406\Paper4Normalize.lean:174:0: 'Erdos406.quarticD_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: .\.\.\.\Erdos406\Paper4Normalize.lean:175:0: 'Erdos406.quadraticD_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: .\.\.\.\Erdos406\Paper4Normalize.lean:176:0: 'Erdos406.alphaAt_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: .\.\.\.\Erdos406\Paper4Normalize.lean:177:0: 'Erdos406.normalize_count_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: .\.\.\.\Erdos406\Paper4Normalize.lean:178:0: 'Erdos406.quarticAlpha_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: .\.\.\.\Erdos406\Paper4Normalize.lean:179:0: 'Erdos406.quartic_normalize_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2855/2870] Replayed Erdos406.Paper4Aligned
+info: .\.\.\.\Erdos406\Paper4Aligned.lean:81:0: 'Erdos406.aligned_block_from_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2856/2870] Replayed Erdos406.Paper4Block
+info: .\.\.\.\Erdos406\Paper4Block.lean:100:0: 'Erdos406.block_from_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: .\.\.\.\Erdos406\Paper4Block.lean:101:0: 'Erdos406.quartic_block_from_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2857/2870] Replayed Erdos406.Paper4Geometric
+info: .\.\.\.\Erdos406\Paper4Geometric.lean:55:0: 'Erdos406.quartic_geometric' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2858/2870] Replayed Erdos406.Paper4Tree
+info: .\.\.\.\Erdos406\Paper4Tree.lean:62:0: 'Erdos406.quartic_weight_tree' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2859/2870] Replayed Erdos406.Paper4HitCounts
+info: .\.\.\.\Erdos406\Paper4HitCounts.lean:157:0: 'Erdos406.even_interval_mem_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: .\.\.\.\Erdos406\Paper4HitCounts.lean:158:0: 'Erdos406.evenCount_ge' depends on axioms: [propext, Quot.sound]
+info: .\.\.\.\Erdos406\Paper4HitCounts.lean:159:0: 'Erdos406.evenCount_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: .\.\.\.\Erdos406\Paper4HitCounts.lean:160:0: 'Erdos406.bad_succ_iff' depends on axioms: [propext, Quot.sound]
+info: .\.\.\.\Erdos406\Paper4HitCounts.lean:161:0: 'Erdos406.first_hit_iff' depends on axioms: [propext, Quot.sound]
+info: .\.\.\.\Erdos406\Paper4HitCounts.lean:162:0: 'Erdos406.firstHitCount_pos_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: .\.\.\.\Erdos406\Paper4HitCounts.lean:163:0: 'Erdos406.clean4_sub_succ_nat' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: .\.\.\.\Erdos406\Paper4HitCounts.lean:164:0: 'Erdos406.unresolved_eq_even_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: .\.\.\.\Erdos406\Paper4HitCounts.lean:165:0: 'Erdos406.firstHitCount_eq_even_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2860/2870] Replayed Erdos406.Paper4RawMass
+info: .\.\.\.\Erdos406\Paper4RawMass.lean:214:0: 'Erdos406.raw_fourier_norm_at_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: .\.\.\.\Erdos406\Paper4RawMass.lean:215:0: 'Erdos406.raw_fourier_norm_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: .\.\.\.\Erdos406\Paper4RawMass.lean:216:0: 'Erdos406.raw_fourier_norm_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: .\.\.\.\Erdos406\Paper4RawMass.lean:217:0: 'Erdos406.raw_nonzero_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2862/2870] Built Erdos406.Paper4Count
+info: .\.\.\.\Erdos406\Paper4Count.lean:32:0: 'Erdos406.count_at_from_triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: .\.\.\.\Erdos406\Paper4Count.lean:33:0: 'Erdos406.quartic_count_from_triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2863/2870] Built Erdos406.Paper4FromPrimitive
 info: .\.\.\.\Erdos406\Paper4FromPrimitive.lean:43:0: 'Erdos406.quartic_triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: .\.\.\.\Erdos406\Paper4FromPrimitive.lean:44:0: 'Erdos406.quartic_uniform_count_and_block' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: .\.\.\.\Erdos406\Paper4FromPrimitive.lean:45:0: 'Erdos406.quartic_uniform_count_and_block_from_primitive' depends on axioms: [propext, Classical.choice, Quot.sound]
-✔ [2861/2862] Built Erdos406
+ℹ [2864/2870] Built Erdos406.Paper4Quadratic
+info: .\.\.\.\Erdos406\Paper4Quadratic.lean:30:0: 'Erdos406.quadratic_uniform_count_and_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2865/2870] Built Erdos406.Paper4HitFourier
+info: .\.\.\.\Erdos406\Paper4HitFourier.lean:181:0: 'Erdos406.triangleHitTotal_eq_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: .\.\.\.\Erdos406\Paper4HitFourier.lean:182:0: 'Erdos406.sum_frequency_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: .\.\.\.\Erdos406\Paper4HitFourier.lean:183:0: 'Erdos406.firstHit_fourier' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: .\.\.\.\Erdos406\Paper4HitFourier.lean:184:0: 'Erdos406.quartic_triangle_hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2866/2870] Built Erdos406.Paper4Converse
+info: .\.\.\.\Erdos406\Paper4Converse.lean:86:0: 'Erdos406.quartic_finite_converse' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: .\.\.\.\Erdos406\Paper4Converse.lean:87:0: 'Erdos406.quadratic_finite_converse' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2867/2870] Built Erdos406.Paper4RawFourier
+info: .\.\.\.\Erdos406\Paper4RawFourier.lean:235:0: 'Erdos406.quartic_raw_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: .\.\.\.\Erdos406\Paper4RawFourier.lean:236:0: 'Erdos406.quartic_raw_hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2868/2870] Built Erdos406.Paper4Asymptotics
+info: .\.\.\.\Erdos406\Paper4Asymptotics.lean:131:0: 'Erdos406.p4_uniform_asymptotics' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: .\.\.\.\Erdos406\Paper4Asymptotics.lean:132:0: 'Erdos406.quartic_uniform_asymptotics' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: .\.\.\.\Erdos406\Paper4Asymptotics.lean:133:0: 'Erdos406.quadratic_uniform_asymptotics' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [2869/2870] Built Erdos406
 Build completed successfully.
