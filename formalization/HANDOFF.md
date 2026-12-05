@@ -1,5 +1,11 @@
 # Remaining proof obligations
 
+## Paper 3 revision of 5 December
+
+`prescribe_ends` proves simultaneous prescription for arbitrarily large widths with the full constant 40. It uses no scan premise. `folded_reconstruct` proves sufficiency of compatible sum and difference digits with the units condition. `twoEnds_middle_unique` proves uniqueness at the stated full precision.
+
+For the enlarged range, apply `twoEnds_coverage` to the old range and the low-102 check. The same check gives `twoEnds_translate`. For the sharp bound, `sharp_from_scan` requires a statement only for even candidates clean through 46 low and 24 leading digits, plus the witness's membership in that filter. See the [replay guide](../updates/2026-12-05/two-ends/). These finite inputs and the enumeration implementations are external. The matching order lower bound, the uniform estimate across cuts and the Fourier count of completions remain paper proofs.
+
 ## Paper 4. All four parts of Theorem 1
 
 Lean proves Theorem 1 for both parameter rows in `blocks.tex`.

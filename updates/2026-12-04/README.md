@@ -4,7 +4,9 @@
 
 [Erdős problem 406](https://www.erdosproblems.com/406) asks whether only finitely many powers of two omit the digit 2 in base three. This work investigates the stronger conjecture that the only such powers for nonnegative exponents are $2^0=1$, $2^2=11_3$ and $2^8=100111_3$.
 
-The calculations here exclude any further exception through the inclusive exponent
+**Revision of 5 December.** The [current manuscript](paper/intervals.pdf) extends the inclusive bound to $3^{47}+2\cdot3^{37}$. See [Scans III and IV](../2026-12-05/two-ends/) for the new code and records, and the [Lean theorem map](../../formalization/) for the exact proof scope.
+
+The original calculations in this directory exclude any further exception through the inclusive exponent
 
 $$
 3^{47}+3^{27}-1=26{,}588{,}814{,}366{,}583{,}100{,}772{,}773.

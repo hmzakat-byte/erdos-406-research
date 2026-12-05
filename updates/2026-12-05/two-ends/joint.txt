@@ -1,0 +1,18 @@
+Separate completions and incompatible digit checked for 4^180.
+Expected intersection 7
+Leaves, 46-low survivors, reported [4194304, 5362655450, 531356]
+Confirmed clean through 46 low and 24 high 354349
+Sharp symmetric width 56 attained by 1 exponent(s)
+Extrema (n,left,right), one-based [(26589545242573859173826, 56, 57)]
+For each trailing width below, this leading width suffices. Each row applies until the next. Leading widths >24 are sharp. The row with witness 0 gives only an upper bound. See ends.md from width 72 onward.
+46 59 26588964356871652294238
+47 56 26589545242573859173826
+57 48 26588916061066151259248
+65 35 26589572381464917213834
+67 34 26588947606407081824030
+68 33 26589187567663676078130
+69 30 26588846269205786278482
+72 27 26589502199279911842080
+77 25 26589672529371161791722
+79 24 0
+The intersection matched. Last exponent including the next odd integer 26589714926769285282513

@@ -12,3 +12,7 @@ import Erdos406.Paper4Tree
 import Erdos406.Paper4Converse
 import Erdos406.Paper4Asymptotics
 import Erdos406.Paper4Quadratic
+import Erdos406.TwoEnds
+import Erdos406.TwoEndsCoverage
+import Erdos406.TwoEndsSharp
+import Erdos406.TwoEndsFold

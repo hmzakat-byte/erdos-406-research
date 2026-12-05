@@ -8,14 +8,18 @@ Research drafts and reproducible checks. Lean verification updated 5 December 20
 
 In base three, $1=1_3$, $4=11_3$ and $256=100111_3$. Are they the only powers of two without a digit 2? This is the strong form of [Erdős problem 406](https://www.erdosproblems.com/406). The weaker question asks whether the list is finite. Both questions remain unresolved in this work.
 
-**Verified through exponent 26,588,814,366,583,100,772,773.** The only exceptions in that range are 0, 2 and 8. Beyond it we can guarantee long stretches of exponents whose powers contain a 2. We cannot yet exclude every isolated exception.
+**Verified through exponent 26,589,714,926,769,285,282,513.** The only exceptions in that range are 0, 2 and 8. Beyond it we can guarantee long stretches of exponents whose powers contain a 2. We cannot yet exclude every isolated exception.
+
+**Paper 3, revised 5 December.** For every $3^{47}<n\le 3^{47}+2\cdot3^{37}$, reading the first and last 56 ternary digits of $2^n$ finds a 2. Exactly one exponent needs all 56. The [revised paper](updates/2026-12-04/paper/intervals.pdf) gives the proof and the [replay guide](updates/2026-12-05/two-ends/) includes both searches, raw logs and a short check of that exponent.
+
+There is also a limit to testing just the ends. For infinitely many widths $h$, **every** admissible pair of leading and trailing words occurs on $4^s$ in every sufficiently late interval of $40\cdot3^{2h-2}$ indices. The [Lean proof](formalization/Erdos406/TwoEnds.lean) of this assertion uses no scan assumptions.
 
 ## Four research papers
 
 | Paper | Main result | Materials |
 |---|---|---|
 | **4. [Uniform blocks of exponents forcing a ternary 2 in powers of two](updates/2026-12-04/uniform-blocks/paper/blocks.pdf)** | A growing block in every sufficiently long interval, with an explicit bound on how far to read and an asymptotic count of powers that pass the digit test | [aiXiv 2612.01792](https://aixiv.online/abs/2612.01792) · [Proof and checks](updates/2026-12-04/uniform-blocks/) |
-| **3. [Verified intervals and restrictions on exceptional exponents](updates/2026-12-04/paper/intervals.pdf)** | Verification through $3^{47}+3^{27}-1$ and infinitely many specified intervals | [aiXiv 2612.01791](https://aixiv.online/abs/2612.01791) · [Code and records](updates/2026-12-04/) |
+| **3. [Verified intervals and restrictions on exceptional exponents](updates/2026-12-04/paper/intervals.pdf)** | Verification through $3^{47}+2\cdot3^{37}$ and infinitely many specified intervals | [aiXiv 2612.01791](https://aixiv.online/abs/2612.01791) · [Code and records](updates/2026-12-04/) |
 | **2. [Counting powers with missing digits](counting/counting.pdf)** | Proposed upper bound on how many powers omit any digit in the full expansion | [aiXiv 2612.01664](https://aixiv.online/abs/2612.01664) · [Proof and checks](counting/) |
 | **1. [Extending the finite verification](verification/verification.pdf)** | Original extension of Saye's range through $4\cdot3^{45}$ | [aiXiv 2612.01663](https://aixiv.online/abs/2612.01663) · [Code and records](verification/) |
 
@@ -54,7 +58,7 @@ The explicit estimates in paper 4 have a separate proof. All these bounds still 
 
 ## The verified range starting at zero
 
-The only exponents giving powers without a ternary 2 through **26,588,814,366,583,100,772,773** are $0,2,8$. The inclusive bound is $3^{47}+3^{27}-1$. The [third paper](updates/2026-12-04/paper/intervals.pdf) builds on the original finite verification below.
+The only exponents giving powers without a ternary 2 through **26,589,714,926,769,285,282,513** are $0,2,8$. The inclusive bound is $3^{47}+2\cdot3^{37}$. The [third paper](updates/2026-12-04/paper/intervals.pdf) builds on the original finite verification below.
 
 There is also a result at arbitrarily large scales. For every integer $j\ge46$ and $c\in\{1,2\}$, all exponents with $|n-c3^j|<3^{27}$ give a ternary 2 by position $j+36$, counting from zero at the units digit. These intervals leave gaps. The paper gives additional restrictions on any exception in those gaps.
 
@@ -64,7 +68,7 @@ The [supporting notes](updates/2026-12-04/endpoint/README.md) include further re
 
 [Robert I. Saye (2022)](https://cs.uwaterloo.ca/journals/JIS/VOL25/Saye/saye3.pdf) checked through $2\cdot3^{45}$. We use his result for that interval. For the missing digit 2, the [verification paper](verification/verification.pdf) extends the bound to $4\cdot3^{45}$. Odd exponents are immediate. For even exponents in the added range the computation groups candidates by their low ternary digits and reuses a modular lookup table. All 11,574,477 candidates reaching the final exact test contained a 2 within the lowest 176 digits. A separate argument handles the inclusive endpoint.
 
-For the subsequent extensions, see the [full replay guide](updates/2026-12-04/README.md). Run the short check for paper 1 from the repository root on Linux with Python 3, GCC, OpenMP and GMP development headers.
+For the subsequent extensions, see the [earlier computations](updates/2026-12-04/README.md) and [Scans III and IV](updates/2026-12-05/two-ends/). Run the short check for paper 1 from the repository root on Linux with Python 3, GCC, OpenMP and GMP development headers.
 
 ~~~bash
 bash verification/smoke.sh
@@ -78,9 +82,9 @@ bash verification/replay.sh
 
 ## Lean 4 verification
 
-The [Lean 4 and Mathlib project](formalization/) builds with Lean 4.19.0 and Mathlib v4.19.0. Its [theorem map](formalization/README.md) and [axiom audit](formalization/AXIOMS.txt) document 152 checked declarations. The audit reports only standard Lean axioms.
+The [Lean 4 and Mathlib project](formalization/) builds with Lean 4.19.0 and Mathlib v4.19.0. Its [theorem map](formalization/README.md) and [axiom audit](formalization/AXIOMS.txt) document 167 checked declarations. The audit reports only standard Lean axioms.
 
-- **Papers 1 and 3.** Lean checks the periodicity and interval coverage arguments with the stated finite scan results as explicit premises. The five exceptional offsets in Paper 3 have a direct algebraic proof in Lean. The verified range is unchanged.
+- **Papers 1 and 3.** Lean checks the periodicity and interval coverage arguments with the stated finite scan results as explicit premises. The five exceptional offsets in Paper 3 have a direct algebraic proof in Lean. The revised Paper 3 adds the simultaneous prescription proof, reconstruction from paired residues and the reduction of sharpness to explicit scan and witness checks.
 - **Paper 4.** Lean proves all four parts of Theorem 1 for both parameter rows. This includes the explicit interval count and aligned block, the finite converse for the first ternary 2, and both uniform asymptotics. [Theorem map and build instructions](formalization/README.md)
 - **Paper 2.** Lean checks the balance, numerical comparisons and conditional count. The count assumes Eq. (W).
 

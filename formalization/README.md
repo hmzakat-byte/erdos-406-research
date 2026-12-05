@@ -1,8 +1,6 @@
 # Lean checks for Erdős problem 406
 
-This project formalizes selected argument steps at source commit
-`1184ef6e6a5e5657f5884a5b31c4165d9909d4f5` of
-[erdos-406-research](https://github.com/hmzakat-byte/erdos-406-research).
+This project checks selected arguments in the accompanying papers.
 It uses Lean 4.19.0 and Mathlib v4.19.0. The project's Lean configuration
 pins the toolchain and the Mathlib revision.
 
@@ -29,7 +27,7 @@ Lean 4.19.0 and every Mathlib dependency.
 committed revisions into the checkout's ignored cache directory. The build compiles the project's proof modules.
 The audit checker compares theorem names and axiom dependencies with
 [AXIOMS.txt](AXIOMS.txt), independent of build order and log paths.
-The expected result is 152 audited declarations. The six existing
+The expected result is 167 audited declarations. The six existing
 linter warnings are recorded in the build log.
 
 ## README mapping
@@ -38,6 +36,10 @@ linter warnings are recorded in the build log.
 |---|---|---|
 | 1 | Cubing, endpoint, affine lookup, cubic remainder, buckets and rounding | `Erdos406/Paper1Lookup.lean`, `Band.lift`, `Band.endpoint`, `Band.last_digit`, `Band.cubic`, `Band.lookup`, `Band.middle`, `Band.bins`, `Band.guard`, `Band.precision` |
 | 1 | Half-open band coordinates and inclusive coverage | `Erdos406/Paper1.lean`, `Erdos406.band_decompose`, `Erdos406.paper1_coverage` |
+| 3, revision | Simultaneous prescription, upper bound with no scan premise | [TwoEnds.lean](Erdos406/TwoEnds.lean), `Erdos406.prescribe_ends`. Supporting files are `JointScales`, `TwoEndsGrid`, `TwoEndsHead` and `TwoEndsTail`. |
+| 3, revision | Extended coverage, translates, full middle precision, quadratic congruence | [TwoEndsCoverage.lean](Erdos406/TwoEndsCoverage.lean), `twoEnds_coverage`, `twoEnds_translate`, `twoEnds_middle_unique`, `twoEnds_quadratic` |
+| 3, revision | Sharp width 56 and unique extremal exponent from finite inputs | [TwoEndsSharp.lean](Erdos406/TwoEndsSharp.lean), `sharp_from_scan` |
+| 3, revision | Reconstruction from both folded residues and the units trit | [TwoEndsFold.lean](Erdos406/TwoEndsFold.lean), `folded_unique`, `paired_digits_iff`, `folded_reconstruct` |
 | 3 | Signed cube congruence, period and inheritance of low trits | `Erdos406/Paper3Periodicity.lean`, `Erdos406.signed_cube`, `Erdos406.signed_period`, `Erdos406.interval_inherit` |
 | 3 | Scale split and propagation of the radius and bridge checks | `Erdos406/Paper3Intervals.lean`, `Erdos406.paper3_intervals` |
 | 3 | Direct proof for the five exceptional offsets | `Erdos406/Paper3FiveOffsets.lean`, `Erdos406.five_offset_hits` |
@@ -64,6 +66,9 @@ linter warnings are recorded in the build log.
 | 2 | Sparse-digit and progression numerical margins | `Paper2Sparse.lean` and `Paper2Progression.lean`, `Erdos406.Paper2.sparse_exponent_comparison` and `Erdos406.Paper2.progression_spacing` |
 
 ## Proof boundaries
+
+- In `prescribe_ends`, the paper's width is the Lean index plus one. The upper bound is unconditional. The matching order lower bound, the Subspace Theorem argument and the Fourier completion estimate are paper proofs.
+- [Scans III and IV](../updates/2026-12-05/two-ends/) supply the low-102 test and the filtered two-end test. The latter also needs membership of the explicit witness, checked by `witness.py`. The uniqueness of the latest trailing hit is recorded computationally.
 
 - The Paper 1 and Paper 3 coverage theorems each take the indicated scan
   results as explicit arguments. They use no compiled C/GMP search and do
