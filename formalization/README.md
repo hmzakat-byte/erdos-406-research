@@ -27,6 +27,7 @@ The main statements also print their dependencies at the end of their files.
 | 3 | Direct proof for the five exceptional offsets | `Erdos406/Paper3FiveOffsets.lean`, `Erdos406.five_offset_hits` |
 | 3 | Scan-II endpoint inequality and concatenation of ranges | `Erdos406/Paper3Coverage.lean`, `Erdos406.scanII_cutoff`, `Erdos406.paper3_coverage` |
 | 3 | Full coverage composition with the algebraic five-offset proof | `Erdos406/Paper3FromChecks.lean`, `Erdos406.paper3_coverage_from_checks` |
+| 4 | Lemma 2, quadratic and quartic weighted cosine inequality and the smaller quartic parameter | `UniformBlocks/Bernstein.lean`, `UniformBlocks.weightedCosine_f2`, `UniformBlocks.weightedCosine_f4`, `UniformBlocks.weightedCosine_f4_star` |
 | 4 | Quartic two-child iteration | `Erdos406/Paper4Tree.lean`, `Erdos406.quartic_weight_tree` |
 | 4 | Clean lifts and their indicator identity | `Paper4Lifts.lean` and `Paper4LiftIndicators.lean`, `Erdos406.quartic_digit_lift`, `Erdos406.quartic_clean_lifts`, `Erdos406.quartic_clean_lift` |
 | 4 | Unit residue bijection and half-split transport | `Paper4Order.lean`, `Paper4Units.lean`, `Paper4HalfSplit.lean`, `Paper4Transport.lean` with the `Erdos406.quartic_` theorems `order`, `unit_residue_bijection`, `half_split`, `exponent_transport` |
@@ -46,7 +47,10 @@ The main statements also print their dependencies at the end of their files.
 - The Paper 1 and Paper 3 coverage theorems each take the indicated scan
   results as explicit arguments. They use no compiled C/GMP search and do
   not trust an external program inside the Lean kernel.
-- The Paper 4 count theorem takes `triBound` from equation (triangle).
+- Lean proves Paper 4, Lemma 2, including both weights, the quartic
+  margin at $\rho_*=0.79704$, and $\beta<0.746$. The proof checks the
+  degree-10 and degree-16 Bernstein certificates over the rationals.
+  The Paper 4 count theorem takes `triBound` from equation (triangle).
   The aligned-block theorem takes exactly the $2.60N^{1-\alpha}$
   count and proves the largest-power and strict $N^\alpha/9$ statements.
   The combined theorem takes the paper's primitive coefficient bound.

@@ -57,3 +57,12 @@ Compare the first output with [expected.txt](expected.txt). The verifier checks 
 The [earlier counting paper](https://aixiv.online/abs/2612.01664) proposes an upper bound $C N^{0.547722972}$ on the number of powers missing any digit in the full expansion. If that argument is confirmed, dividing the remaining exponents into consecutive runs gives a run of length at least a constant times $N^{0.452277028}$ for all sufficiently large $N$. Its separate estimate using a deeper trailing digit test has count exponent $0.548731256$ and would give block exponent $0.451268744$. Both implications have unspecified constants. The explicit estimates here stand independently and specify how far to read.
 
 The [finite verification and fixed centers paper](https://aixiv.online/abs/2612.01791) treats a contiguous initial range and explicit intervals around powers of three and twice powers of three. The present theorem finds a block somewhere in **every** sufficiently long interval. Its location can vary. A single exceptional exponent can still lie outside the block, so the finiteness question remains open.
+
+## Lean verification
+
+Lean 4 and Mathlib verify Lemma 2 for both weights, including the quartic
+margin at $\rho_*=0.79704$ and the bound $\beta<0.746$. The proof uses
+exact rational Bernstein certificates of degrees 10 and 16. The
+derivation of the primitive Fourier estimate from Lemma 2 remains open
+in Lean. [Lean proof](../../../formalization/UniformBlocks/Bernstein.lean)
+· [Axiom audit](../../../formalization/AXIOMS.txt)

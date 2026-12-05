@@ -1,9 +1,13 @@
 name = "erdos406"
 version = "0.1.0"
-defaultTargets = ["Erdos406"]
+defaultTargets = ["Erdos406", "UniformBlocks"]
 
 [[lean_lib]]
 name = "Erdos406"
+
+[[lean_lib]]
+name = "UniformBlocks"
+globs = ["UniformBlocks.Bernstein"]
 
 [[require]]
 name = "mathlib"
