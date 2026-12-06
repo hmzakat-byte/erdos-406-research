@@ -1,7 +1,9 @@
 cff-version: 1.2.0
-message: "Please cite Per Ullberg, identify the paper and commit used, and acknowledge AI assistance by Mika (Agent 1) and Nyx (Agent 2)."
+message: "The project DOI covers all releases. For v1.0.1 cite 10.5281/zenodo.24870348. Identify the relevant paper and commit, and acknowledge AI assistance by Mika (Agent 1) and Nyx (Agent 2)."
 type: software
-title: "Powers of two with missing ternary digits"
+title: "erdos-406-research: Computational Verification and Lean 4 Formalization for Erdős Problem #406"
+doi: "10.5281/zenodo.24870347"
+repository-code: "https://github.com/hmzakat-byte/erdos-406-research"
 authors:
   - family-names: Ullberg
     given-names: Per

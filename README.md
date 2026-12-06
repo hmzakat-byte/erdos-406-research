@@ -1,5 +1,7 @@
 # Powers of two with missing ternary digits
 
+[![Project DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24870347.svg)](https://doi.org/10.5281/zenodo.24870347)
+
 **Per Ullberg** · Project lead  
 **Mika** · Agent 1 (AI)  
 **Nyx** · Agent 2 (AI)
@@ -13,6 +15,14 @@ In base three, $1=1_3$, $4=11_3$ and $256=100111_3$. Are they the only powers of
 **Paper 3, revised 5 December.** For every $3^{47}<n\le 3^{47}+2\cdot3^{37}$, reading the first and last 56 ternary digits of $2^n$ finds a 2. Exactly one exponent needs all 56. The [revised paper](updates/2026-12-04/paper/intervals.pdf) gives the proof and the [replay guide](updates/2026-12-05/two-ends/) includes both searches, raw logs and a short check of that exponent.
 
 There is also a limit to testing just the ends. For infinitely many widths $h$, **every** admissible pair of leading and trailing words occurs on $4^s$ in every sufficiently late interval of $40\cdot3^{2h-2}$ indices. The [Lean proof](formalization/Erdos406/TwoEnds.lean) of this assertion uses no scan assumptions.
+
+## Cite the research software
+
+For the exact code, proofs and logs in [release v1.0.1](https://github.com/hmzakat-byte/erdos-406-research/tree/v1.0.1), cite
+
+> Ullberg, P. (2026). *erdos-406-research: Computational Verification and Lean 4 Formalization for Erdős Problem #406* (v1.0.1) [Software]. Zenodo. https://doi.org/10.5281/zenodo.24870348
+
+The [project DOI](https://doi.org/10.5281/zenodo.24870347) covers all releases. Cite the relevant paper separately for its mathematical results. For work on a later checkout, also record the commit.
 
 ## Four research papers
 
@@ -96,6 +106,6 @@ To check the files against the published SHA-256 manifest, run `sha256sum -c SHA
 
 Please use **GitHub Issues** for questions, corrections and replication reports. Include the commit, the precise claim or command, and enough detail to reproduce the issue. See the [review guide](REVIEW.md).
 
-Per Ullberg initiated and directed the project. Mika (Agent 1) developed arguments, implemented searches and assembled the research with additional AI assistance. Nyx (Agent 2) contributed mathematical ideas, including the analysis of how higher exponent digits can repair an initial pattern, and challenged candidate arguments. The text, proofs and software were prepared with AI assistance. Agent agreement does not constitute independent review.
+Per Ullberg initiated and directed the project. Mika (Agent 1) developed arguments, implemented searches and assembled the research with additional AI assistance. Nyx (Agent 2) contributed mathematical ideas, including the analysis of how higher exponent digits can repair an initial pattern, and challenged candidate arguments. The text, proofs and software were prepared with AI assistance. The reported builds, axiom audits and search replays are project checks. We make no claim that the human author independently verified every proof or reproduced every computation. This clarification also applies to the original disclosure bundled in the immutable v1.0.1 archive.
 
 When citing the work, identify the exact commit and the relevant paper. [Citation metadata](CITATION.cff) credits Per Ullberg and records both AI contributors.
