@@ -38,4 +38,6 @@ The first checker rewrites [ends.md](ends.md). Compare the second checker's outp
 
 The [simultaneous prescription theorem](../../../formalization/Erdos406/TwoEnds.lean) explains why fixed end tests cannot work indefinitely. It has no scan assumptions. Lean also verifies the [paired residue reconstruction](../../../formalization/Erdos406/TwoEndsFold.lean), [coverage and translation deductions](../../../formalization/Erdos406/TwoEndsCoverage.lean) and [sharp-width reduction](../../../formalization/Erdos406/TwoEndsSharp.lean). The latter reductions explicitly take the relevant finite results as inputs. Running the searches remains a separate verification step.
 
+**12 December.** Lean now checks the [leading hit](../../../formalization/Erdos406/LeadingWitnesses.lean) at digit 56 and the [trailing hit](../../../formalization/Erdos406/SharpTail.lean) at digit 57 of the extremal witness. The [new reduction](../../../formalization/Erdos406/SharpVerified.lean) needs only the width-55 scan for the other survivors.
+
 To typeset the paper, run `tectonic intervals.tex` in `updates/2026-12-04/paper/`. PDF metadata and font versions may vary. The repository SHA-256 manifest identifies the distributed files.

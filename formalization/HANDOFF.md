@@ -1,10 +1,16 @@
 # Remaining proof obligations
 
+## Leading digits and binary carries, 12 December
+
+The [replay guide](../updates/2026-12-12/leading/) states the two rational inequalities for each relevant clean prefix. `Leading.four_coverage` recovers the exponent from the four modular visits under those inequalities. `Leading.leading_from_scan` takes the existence of the corresponding table row and column, the window bounds and the results of testing the four visits as premises. This covers $400\le n<83{,}130{,}157{,}078{,}217$. The analytic window proof, the tables, the C++ scan and the direct tests below 400 remain external.
+
+`Leading.first_79` and `Leading.first_76` check the sharp witnesses without these premises. `Carry.same_path_iff` and `Carry.collision` apply at every bit. For $n\ge400$, `Carry.midpoint_hit_preserved` transfers a leading hit within 79 digits to all integers sharing the power's midpoint path. The existence of that hit is a hypothesis.
+
 ## Paper 3 revision of 5 December
 
 `prescribe_ends` proves simultaneous prescription for arbitrarily large widths with the full constant 40. It uses no scan premise. `folded_reconstruct` proves sufficiency of compatible sum and difference digits with the units condition. `twoEnds_middle_unique` proves uniqueness at the stated full precision.
 
-For the enlarged range, apply `twoEnds_coverage` to the old range and the low-102 check. The same check gives `twoEnds_translate`. For the sharp bound, `sharp_from_scan` requires a statement only for even candidates clean through 46 low and 24 leading digits, plus the witness's membership in that filter. See the [replay guide](../updates/2026-12-05/two-ends/). These finite inputs and the enumeration implementations are external. The matching order lower bound, the uniform estimate across cuts and the Fourier count of completions remain paper proofs.
+For the enlarged range, apply `twoEnds_coverage` to the old range and the low-102 check. The same check gives `twoEnds_translate`. For the sharp bound, `sharp_from_other_survivors` needs only a hit within width 55 on the other even candidates clean through 46 low and 24 leading digits. `Leading.first_56`, `sharp_tail` and `sharp_tail_hit` establish the first hits at positions 56 from the left and 57 from the right for the witness. This removes the witness premise of `sharp_from_scan`. See the [replay guide](../updates/2026-12-05/two-ends/). These finite inputs and the enumeration implementations are external. The matching order lower bound, the uniform estimate across cuts and the Fourier count of completions remain paper proofs.
 
 ## Paper 4. All four parts of Theorem 1
 

@@ -16,3 +16,6 @@ import Erdos406.TwoEnds
 import Erdos406.TwoEndsCoverage
 import Erdos406.TwoEndsSharp
 import Erdos406.TwoEndsFold
+import Erdos406.CarryHead
+import Erdos406.LeadingScan
+import Erdos406.SharpVerified

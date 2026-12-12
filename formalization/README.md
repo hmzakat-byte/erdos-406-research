@@ -27,13 +27,18 @@ Lean 4.19.0 and every Mathlib dependency.
 committed revisions into the checkout's ignored cache directory. The build compiles the project's proof modules.
 The audit checker compares theorem names and axiom dependencies with
 [AXIOMS.txt](AXIOMS.txt), independent of build order and log paths.
-The expected result is 167 audited declarations. The six existing
+The expected result is 199 audited declarations. The six existing
 linter warnings are recorded in the build log.
 
 ## README mapping
 
 | Paper | Lemma or step | Lean file and theorem |
 |---|---|---|
+| 12 December | Exact carries, equality of paths and an example of different outputs | [ExactCarries.lean](Erdos406/ExactCarries.lean), `Carry.transition`, `Carry.same_path_iff`, `Carry.collision`, `Carry.collision_digits` |
+| 12 December | Preservation of digits above the ternary cut | [CarryHead.lean](Erdos406/CarryHead.lean), `Carry.digit_above_cut`, `Carry.midpoint_hit_preserved` |
+| 12 December | Four modular candidates and conditional coverage for exponents from 400 | [LeadingRotation.lean](Erdos406/LeadingRotation.lean), `Leading.four_coverage` and [LeadingScan.lean](Erdos406/LeadingScan.lean), `Leading.leading_from_scan` |
+| 12 December | Interval certificates and first leading hits at positions 79, 76 and 56 | [LeadingBounds.lean](Erdos406/LeadingBounds.lean), [LeadingPrefix.lean](Erdos406/LeadingPrefix.lean) and [LeadingWitnesses.lean](Erdos406/LeadingWitnesses.lean), `Leading.first_79`, `Leading.first_76`, `Leading.first_56` |
+| 3, 12 December | First trailing hit at position 57 and exact two-ended width of the witness | [SharpTail.lean](Erdos406/SharpTail.lean), `sharp_tail`, `sharp_tail_hit` and [SharpVerified.lean](Erdos406/SharpVerified.lean), `sharp_witness_exact`, `sharp_from_other_survivors` |
 | 1 | Cubing, endpoint, affine lookup, cubic remainder, buckets and rounding | `Erdos406/Paper1Lookup.lean`, `Band.lift`, `Band.endpoint`, `Band.last_digit`, `Band.cubic`, `Band.lookup`, `Band.middle`, `Band.bins`, `Band.guard`, `Band.precision` |
 | 1 | Half-open band coordinates and inclusive coverage | `Erdos406/Paper1.lean`, `Erdos406.band_decompose`, `Erdos406.paper1_coverage` |
 | 3, revision | Simultaneous prescription, upper bound with no scan premise | [TwoEnds.lean](Erdos406/TwoEnds.lean), `Erdos406.prescribe_ends`. Supporting files are `JointScales`, `TwoEndsGrid`, `TwoEndsHead` and `TwoEndsTail`. |
@@ -67,8 +72,9 @@ linter warnings are recorded in the build log.
 
 ## Proof boundaries
 
+- The [leading-digit replay](../updates/2026-12-12/leading/) supplies the logarithm bounds, the exhaustive candidate tests and the small cases. `leading_from_scan` takes the window and scan premises explicitly. The exact witnesses, the carry characterization and its collision are unconditional. `midpoint_hit_preserved` assumes a leading 2 within 79 digits for the given exponent.
 - In `prescribe_ends`, the paper's width is the Lean index plus one. The upper bound is unconditional. The matching order lower bound, the Subspace Theorem argument and the Fourier completion estimate are paper proofs.
-- [Scans III and IV](../updates/2026-12-05/two-ends/) supply the low-102 test and the filtered two-end test. The latter also needs membership of the explicit witness, checked by `witness.py`. The uniqueness of the latest trailing hit is recorded computationally.
+- [Scans III and IV](../updates/2026-12-05/two-ends/) supply the low-102 test and the filtered two-end test. The new `sharp_from_other_survivors` discharges the witness check in Lean. The original `witness.py` remains an independent calculation. The uniqueness of the latest trailing hit is recorded computationally.
 
 - The Paper 1 and Paper 3 coverage theorems each take the indicated scan
   results as explicit arguments. They use no compiled C/GMP search and do

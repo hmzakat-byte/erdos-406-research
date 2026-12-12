@@ -2,6 +2,12 @@
 
 We welcome error reports as much as confirmations. Open an issue for each mathematical objection or reproducibility problem. Identify the commit you reviewed. Omit private details from logs.
 
+## Leading digits and binary carries
+
+1. Follow the [replay guide](updates/2026-12-12/leading/). Check the sign of the rotation error, the floor in the linear approximation and wraparound in the four modular visits.
+2. Check both outward rounding bounds. Confirm that near a normalization boundary the filters retain the candidate. Compare the independently computed prefixes with the Lean witnesses.
+3. Test the carry characterization at every bit, including above the power's leading binary bit. Distinguish the example at a fixed cut from the midpoint consequence.
+
 ## Uniform blocks and first occurrences
 
 1. Run `python3 updates/2026-12-04/uniform-blocks/verify.py` and compare with the saved output. Check the folded cosine inequalities, including the strict margin used for the asymptotics.
