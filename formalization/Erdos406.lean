@@ -19,3 +19,6 @@ import Erdos406.TwoEndsFold
 import Erdos406.CarryHead
 import Erdos406.LeadingScan
 import Erdos406.SharpVerified
+import Erdos406.ZeroCenters
+import Erdos406.ZeroTail
+import Erdos406.ZeroCosts

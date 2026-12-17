@@ -107,7 +107,7 @@ private lemma err_step
       push_cast
       dsimp [K]
       field_simp [hqr.ne']
-      <;> ring
+      ring
 
 private lemma step_constant :
     (2/3 : ℝ)*(794/1000) + (2/3 : ℝ)*p4Beta*p4A ≤ (794/1000 : ℝ)*p4A := by

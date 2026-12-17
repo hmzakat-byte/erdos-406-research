@@ -6,7 +6,7 @@ namespace Erdos406
 
 /-- At the half split, the square of the multiplier increment vanishes. -/
 theorem quartic_half_split (r ell v : ℕ) (hlo : 1 ≤ ell)
-    (hhi : ell ≤ r+1) (hs : r+1 ≤ 2*ell) :
+    (_hhi : ell ≤ r+1) (hs : r+1 ≤ 2*ell) :
     Nat.ModEq (3^(r+1)) (4^(3^(ell-1)*v))
       (1+(4^(3^(ell-1))-1)*v) := by
   obtain ⟨z, hz⟩ := Band.lift (ell-1)

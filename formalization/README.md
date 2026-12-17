@@ -20,6 +20,7 @@ Lean 4.19.0 and every Mathlib dependency.
   MATHLIB_CACHE_DIR="$PWD/.lake/mathlib-cache" lake exe cache get
   lake build 2>&1 | tee /tmp/erdos406-lean-build.log
   python3 check_audit.py /tmp/erdos406-lean-build.log
+  lake env lean AllLocalAxioms.lean
 )
 ~~~
 
@@ -27,13 +28,22 @@ Lean 4.19.0 and every Mathlib dependency.
 committed revisions into the checkout's ignored cache directory. The build compiles the project's proof modules.
 The audit checker compares theorem names and axiom dependencies with
 [AXIOMS.txt](AXIOMS.txt), independent of build order and log paths.
-The expected result is 199 audited declarations. The six existing
-linter warnings are recorded in the build log.
+The expected result is 208 named declarations. A second check,
+[AllLocalAxioms.lean](AllLocalAxioms.lean), collects the dependencies
+of every theorem declaration in the imported project modules. It fails
+on any axiom outside `propext`, `Quot.sound` and `Classical.choice`.
+The [recorded run](THEOREMS.txt) covered 939 theorem declarations
+(including generated ones) across 76 project modules. This is a separate
+count from the 208 explicitly selected for the per-declaration audit.
+Both checks allow explicit theorem hypotheses, including scan bounds.
 
 ## README mapping
 
 | Paper | Lemma or step | Lean file and theorem |
 |---|---|---|
+| 17 December | Exact characterization of a clean four-trit suffix for every exponent | [ZeroCenters.lean](Erdos406/ZeroCenters.lean), `Erdos406.ZeroTail.four_clean_iff` |
+| 17 December | Exponent lengths and first occurrences at positions 189, 104 and 98, plus conditional restrictions on survivors | [ZeroTail.lean](Erdos406/ZeroTail.lean), `witness_parameters`, `witness_first_two`, `paired_first_two`, `three_lengths_fail`, `survivor_from_scans` |
+| 17 December | Lengths, clean quotient block, both balanced weights and minimum over all nine recodings for the 104 example | [ZeroCosts.lean](Erdos406/ZeroCosts.lean), `paired_parameters`, `paired_block`, `paired_costs` |
 | 12 December | Exact carries, equality of paths and an example of different outputs | [ExactCarries.lean](Erdos406/ExactCarries.lean), `Carry.transition`, `Carry.same_path_iff`, `Carry.collision`, `Carry.collision_digits` |
 | 12 December | Preservation of digits above the ternary cut | [CarryHead.lean](Erdos406/CarryHead.lean), `Carry.digit_above_cut`, `Carry.midpoint_hit_preserved` |
 | 12 December | Four modular candidates and conditional coverage for exponents from 400 | [LeadingRotation.lean](Erdos406/LeadingRotation.lean), `Leading.four_coverage` and [LeadingScan.lean](Erdos406/LeadingScan.lean), `Leading.leading_from_scan` |
@@ -71,6 +81,8 @@ linter warnings are recorded in the build log.
 | 2 | Sparse-digit and progression numerical margins | `Paper2Sparse.lean` and `Paper2Progression.lean`, `Erdos406.Paper2.sparse_exponent_comparison` and `Erdos406.Paper2.progression_spacing` |
 
 ## Proof boundaries
+
+- The [stopping searches](../updates/2026-12-17/stopping/) establish upper bounds by external computation. The first-hit and cost witnesses use kernel computation. In `survivor_from_scans`, the length, two weights and recoding cost are parameters. Applications must supply their intended values and the three bounds for those values. Lean does not prove that the enumerators cover all inputs.
 
 - The [leading-digit replay](../updates/2026-12-12/leading/) supplies the logarithm bounds, the exhaustive candidate tests and the small cases. `leading_from_scan` takes the window and scan premises explicitly. The exact witnesses, the carry characterization and its collision are unconditional. `midpoint_hit_preserved` assumes a leading 2 within 79 digits for the given exponent.
 - In `prescribe_ends`, the paper's width is the Lean index plus one. The upper bound is unconditional. The matching order lower bound, the Subspace Theorem argument and the Fourier completion estimate are paper proofs.

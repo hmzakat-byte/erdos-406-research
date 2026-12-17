@@ -18,7 +18,7 @@ private lemma tri_scale (m u t : ℕ) (hu : 0 < u) :
     push_cast
     have hu' : (u : ℂ) ≠ 0 := by exact_mod_cast hu.ne'
     field_simp
-    <;> ring
+    ring
   change ‖amplitude (3*u) m (3*t)‖^2 / (m : ℝ) =
     ‖amplitude u m t‖^2 / (m : ℝ)
   rw [hs]

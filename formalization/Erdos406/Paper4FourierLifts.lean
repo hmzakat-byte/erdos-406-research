@@ -17,7 +17,7 @@ lemma exp_scale (q : ℕ) (x : ℤ) (hq : 0 < q) :
   push_cast
   have hqc : (q : ℂ) ≠ 0 := by exact_mod_cast hq.ne'
   field_simp
-  <;> ring
+  ring
 
 lemma exp_period (q : ℕ) (x : ℤ) (hq : 0 < q) :
     cExp q ((q : ℤ)*x) = 1 := by
@@ -27,7 +27,7 @@ lemma exp_period (q : ℕ) (x : ℤ) (hq : 0 < q) :
   congr 1
   push_cast
   field_simp
-  <;> ring
+  ring
 
 lemma exp_norm (q : ℕ) (x : ℤ) : ‖cExp q x‖ = 1 := by
   rw [cExp, Complex.norm_exp]

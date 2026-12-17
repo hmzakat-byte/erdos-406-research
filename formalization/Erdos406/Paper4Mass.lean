@@ -9,7 +9,7 @@ namespace Erdos406
 
 open Paper4MassAux
 
-theorem tri_nonzero_mass (m q : ℕ) (hm : 1 ≤ m) (hq : 1 ≤ q) :
+theorem tri_nonzero_mass (m q : ℕ) (_hm : 1 ≤ m) (hq : 1 ≤ q) :
     (∑ t ∈ (Finset.range q).erase 0, triFourierNorm m q t) =
       ((m % q : ℕ) : ℝ) * ((q - m % q : ℕ) : ℝ) / (m : ℝ) := by
   let d := m % q

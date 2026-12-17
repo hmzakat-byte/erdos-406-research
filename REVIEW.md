@@ -2,6 +2,13 @@
 
 We welcome error reports as much as confirmations. Open an issue for each mathematical objection or reproducibility problem. Identify the commit you reviewed. Omit private details from logs.
 
+## Stopping and paired tests
+
+1. Run the [stopping replay](updates/2026-12-17/stopping/) with `--full`. Compare the split of the signed interval at the sign change, the inverse lookup at a bin boundary, and the quadratic coefficient modulo the last block.
+2. Check both phases for the negative reference with denominator eight. In the fractional table the additive distance uses the numerator length. The corresponding lifted integer can have many more digits.
+3. For each eligible input test the exact power after ending the input, even when the branch can still continue. Compare digitwise recoding with balanced subtraction including the carry. The examples test attainment. The upper bounds require complete traversal.
+4. Test the axiom audit and examine the three explicit hypotheses of `survivor_from_scans`. Reports using independent enumeration are particularly valuable.
+
 ## Leading digits and binary carries
 
 1. Follow the [replay guide](updates/2026-12-12/leading/). Check the sign of the rotation error, the floor in the linear approximation and wraparound in the four modular visits.

@@ -1,0 +1,25 @@
+rows.txt 1186 rows 4255101913 nodes 1482323680 stops 3558 records
+mode, maximum clean depth, maximum relative, maximum additive 1 102 111 53
+Attainment a, r, u, n, m, f 2 12 596900600750 317217452163180752 37 90
+mode, maximum clean depth, maximum relative, maximum additive 2 104 108 53
+Attainment a, r, u, n, m, f 8 30 7332976262 1509794784206367454222046 51 104
+recode.txt 5337 rows 2269062745 nodes 798874314 stops 16011 records
+mode, maximum clean depth, maximum relative, maximum additive 0 77 78 40
+Attainment a, r, u, n, m, f -1 45 1167563269 3449347001308729107862981943966 65 105
+mode, maximum clean depth, maximum relative, maximum additive 1 83 83 46
+Attainment a, r, u, n, m, f -3 20 978684945149 3412463400239073820746 46 92
+mode, maximum clean depth, maximum relative, maximum additive 2 86 93 53
+Attainment a, r, u, n, m, f 8 30 7332976262 1509794784206367454222046 51 104
+mode, maximum clean depth, maximum relative, maximum additive 3 78 93 43
+Attainment a, r, u, n, m, f 0 36 25789221569912 3870823806129444759658104047352 65 108
+mode, maximum clean depth, maximum relative, maximum additive 4 84 94 47
+Attainment a, r, u, n, m, f 0 68 2801560951157030 779193635273646855344833937011357129006384429830 101 148
+mode, maximum clean depth, maximum relative, maximum additive 5 92 99 50
+Attainment a, r, u, n, m, f -3 16 838277332955 36085090472337990552 41 91
+mode, maximum clean depth, maximum relative, maximum additive 6 83 84 41
+Attainment a, r, u, n, m, f 2 14 88441478 423012847588184 31 72
+mode, maximum clean depth, maximum relative, maximum additive 7 74 89 44
+Attainment a, r, u, n, m, f 8 16 4661581876339400 200665814449438653107408 49 93
+mode, maximum clean depth, maximum relative, maximum additive 8 92 96 51
+Attainment a, r, u, n, m, f -3 16 74032073 3186837991482630 33 84
+Both examples verified.

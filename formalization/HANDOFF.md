@@ -1,5 +1,11 @@
 # Remaining proof obligations
 
+## Stopping and paired tests, 17 December
+
+`ZeroTail.four_clean_iff` gives the precise first-four-trit test. The sharp first positions at 189 and 104 and the failure of the three-length variant at 98 are unconditional. For the 104 example the check also extracts the relevant quotient block and verifies the costs.
+
+To remove the three premises of `ZeroTail.survivor_from_scans`, formalize the normalization and small-length coverage, the signed interval lookup with its carry term, and the two paired searches including the decision to end at every eligible depth. The finite computations and their completeness proofs are outside Lean. Even those three bounds together would only restrict a hypothetical survivor of the four-length test.
+
 ## Leading digits and binary carries, 12 December
 
 The [replay guide](../updates/2026-12-12/leading/) states the two rational inequalities for each relevant clean prefix. `Leading.four_coverage` recovers the exponent from the four modular visits under those inequalities. `Leading.leading_from_scan` takes the existence of the corresponding table row and column, the window bounds and the results of testing the four visits as premises. This covers $400\le n<83{,}130{,}157{,}078{,}217$. The analytic window proof, the tables, the C++ scan and the direct tests below 400 remain external.
