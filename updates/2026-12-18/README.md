@@ -4,7 +4,7 @@ A collision is a pair of different positions with equal ternary blocks of the sa
 
 ## Read and reproduce
 
-* Read [Paper 5](paper/collisions.pdf) or download the [LaTeX source](paper/collisions.tex). The paper identifies the commit containing the underlying checks.
+* Read [Paper 5 on aiXiv](https://aixiv.online/abs/2612.07003), the [PDF](paper/collisions.pdf) or the [LaTeX source](paper/collisions.tex). The paper identifies the commit containing the underlying checks.
 
 * Start with the [overview](collisions/intro.md). Download [Erdos406-collisions.html](Erdos406-collisions.html) and open it locally for the interactive calculator and all twelve chapters. It works offline.
 * Follow the [replay instructions](collisions/README.md) to check the logs, rerun the searches, and regenerate the HTML. The calculator accepts exponents from 2 through 100,000. The C++ replay also checks three larger examples.
