@@ -1,0 +1,579 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{amsmath,amssymb,booktabs,geometry,xcolor,hyperref}
+\geometry{left=25mm,right=25mm,top=24mm,bottom=25mm,headheight=15pt}
+\definecolor{ink}{RGB}{21,73,92}
+\definecolor{teal}{RGB}{4,103,87}
+\hypersetup{colorlinks=true,linkcolor=ink,citecolor=teal,urlcolor=teal,
+  pdfauthor={Per Ullberg},
+  pdftitle={Block collisions, carry rigidity and neighboring powers of two in base three},
+  pdfsubject={Erdos problem 406. Research draft for independent review.},
+  pdfkeywords={ternary digits, powers of two, carries, block frequencies}}
+\renewcommand{\labelitemi}{\(\bullet\)}
+\providecommand{\tightlist}{\setlength{\itemsep}{1pt}\setlength{\parskip}{1pt}}
+\newcommand{\repository}{https://github.com/hmzakat-byte/erdos-406-research}
+\newcommand{\files}{\href{\repository/tree/f027e9e6d6d81c5c6a84fa8638c27dc626d58e8e/updates/2026-12-18}{research supplement}}
+\setlength{\parindent}{1em}
+\setlength{\parskip}{2pt plus 1pt}
+\setlength{\emergencystretch}{2em}
+\clubpenalty=9000
+\widowpenalty=9000
+\allowdisplaybreaks[1]
+\raggedbottom
+\pagestyle{myheadings}
+\markright{\small\itshape P. Ullberg\qquad Block collisions and ternary carries}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\small\color{teal}\sffamily\bfseries NUMBER THEORY\qquad ERD\H OS PROBLEM 406\qquad PAPER 5\par}
+\vspace{11pt}
+{\LARGE\bfseries\color{ink} Block collisions, carry rigidity and\\[3pt]
+neighboring powers of two in base three\par}
+\vspace{12pt}
+{\large Per Ullberg}\quad(project lead)\\[4pt]
+AI research assistance by Mika (Agent 1) and Nyx (Agent 2)\\[4pt]
+18 December 2026\quad\textit{Research draft for independent review}
+\end{center}
+\begin{abstract}
+We study repeated blocks in the ternary expansion of a single power of two.
+For a positive integer $X$ with no ternary 2, we prove that a common
+block of length $h$ in $2^sX$ can arise from at most three incoming carries
+whenever $h+1$ covers a full period of 3 modulo $2^s$. Three is sharp.
+We give shorter asymptotic and exact finite thresholds.
+For arbitrary $X$ we compare its equal-block count with a count of
+constant blocks in the multiples $(3^d-1)X/2$ and derive lower bounds
+for the frequency of each digit. Suppose along an unbounded sequence of
+powers $2^n$ of ternary length $m$ that the number of twos is $o(m)$ and
+the number of equal pairs at width $\lfloor\log_3 m\rfloor$ is at most
+$m^{2-\log_3 2+o(1)}$. Then, for every fixed nonzero integer $k$,
+at least $(1/4-o(1))m$ digits of $2^{n+k}$ are twos. We also obtain a joint
+limit law for separated growing shifts. The collision hypothesis is unproved
+for a hypothetical exceptional sequence. The finiteness question in
+Erd\H os problem 406 remains open.
+\end{abstract}
+\section{A question about one expansion}
+A \emph{trit} is a base-three digit. Call an integer \emph{clean} when
+its ordinary ternary expansion has no 2. Erd\H os asked whether there
+are only finitely many clean powers of two \cite{problem,lag}.
+The stronger conjecture leaves just $1$, $4$ and $256$.
+While Lagarias \cite{lag} studied the frequency of clean iterates and
+Abram and Lagarias \cite{al} analyzed intersections of multiplicative
+translates of the 3-adic Cantor set, our first statistic counts pairs of
+positions \emph{within one integer}.
+
+For an $m$-trit number we count the unordered pairs of different starts
+at which the same word of $h$ consecutive trits occurs. Write $C$ for
+this collision count. Include overlapping occurrences and number
+positions from zero at the units end. A clean number has at most $2^h$
+distinct words, so at $h=\lfloor\log_3 m\rfloor$ it has
+$C\gg m^{2-\log_3 2}$ as $m$ tends to infinity. We ask how the arithmetic
+of $2^n$ could constrain these repetitions.
+
+\textbf{Organization.} Sections 2 and 3 give digit certificates and
+a comparison with constant runs. Sections 4 and 5 control the information
+lost on multiplication by $2^s$. Section 6 gives a finite inequality
+for two powers. Section 7 proves the conditional limit laws.
+All asymptotics concern increasing length unless otherwise stated.
+We use natural logarithms except when a base is indicated. In Section 2, the calculator and replay refer to the \files{} described in Section 8.
+\section{How many times must each digit occur?}\label{how-many-times-must-each-digit-occur}
+
+Use the ordinary ternary expansion, with no leading zeros. There are \(N=m-h+1\) starts and \(c_w\) occurrences of each possible \(h\)-word \(w\). Put \[
+ E=\sum_w c_w^2=N+2C,\qquad C=\sum_w \binom{c_w}{2}.
+\] A single count \(C\) can give a simultaneous lower bound for each of the three digit frequencies, without knowing which words collided.
+
+\subsection{The exact cutoff for a missing digit}\label{the-exact-cutoff-for-a-missing-digit}
+
+If any one digit is missing, there are at most \(K=2^h\) possible words. Write \(N=qK+r\) with \(0\le r<K\). Then \[
+ C\ \ge\ F(N,K)=K\binom q2+qr .
+\] Moving one occurrence from a larger cell to a smaller one decreases the pair count if their counts differ by at least two. This yields the minimum among arbitrary counts, which is enough here. The counting inequalities are checked in Lean. If \(t\) windows avoid a chosen digit, the weaker inequality \(t(t-K)\le 2KC\) follows by Cauchy--Schwarz even if the remaining windows contain that digit. With \(t_*\) the largest such integer up to \(N\), at least \(\lceil (N-t_*)/h\rceil\) occurrences are required, since each occurrence belongs to at most \(h\) windows.
+
+\subsection{A stronger finite certificate}\label{a-stronger-finite-certificate}
+
+Choose the digit of interest and let \(T\) count its occurrences in the number. Write \(j(w)\) for its multiplicity in a word \(w\). There are \(M_j=\binom hj2^{h-j}\) words with multiplicity \(j\). For any integers \(a\ge0\), \(b>0\), we have \[
+ \boxed{T\ \ge\
+ \left\lceil\frac{aN-E-\displaystyle\sum_{j=0}^h M_j
+    \left\lfloor \max(0,a-bj)^2/4\right\rfloor}{bh}\right\rceil.}
+\] Indeed \((a-bj)c-c^2\) on nonnegative integers \(c\) is maximized at an integer nearest to \(\max(0,a-bj)/2\). Sum the maxima and use \(\sum_w j(w)c_w\le hT\). The formula is independent of the chosen digit.
+
+The calculator takes \(1\le b\le64\) and maximizes over \(a\). The numerator has forward difference \[
+ N-\sum_{j=0}^h M_j\left\lfloor\max(0,a-bj+1)/2\right\rfloor .
+\] It is nonincreasing and becomes nonpositive by \(a=2N+bh\). This makes a binary search exact for each \(b\). Each pair \((a,b)\) certifies its own bound. No claim of optimality over possible ternary expansions is needed. The calculator also uses the exact missing-digit cutoff above.
+
+\subsection{What a power saving would imply}\label{what-a-power-saving-would-imply}
+
+Now set \(h=\lfloor\log_3 m\rfloor\) and let \(m\) tend to infinity. Pick a start uniformly and let \(W\) be its word. Let \(p\) be the fraction of occurrences of one chosen digit in the \(Nh\) positions counted with multiplicity. Using natural logarithms and entropy \(H\), we have \[
+ 2\log N-\log E\ \le\ H(W)\ \le\ h f(p),
+ \qquad f(p)=-p\log p-(1-p)\log((1-p)/2).
+\] The left inequality is Jensen's inequality for the negative logarithm of the word probability. For the right inequality use subadditivity, maximize each coordinate entropy by splitting the other two frequencies equally, then use concavity of \(f\). As \(T\ge pN\), any lower limit for \(p\) also holds for \(T/m\).
+
+\textbf{Consequence.} A bound \(C=O(m^{4/3})\) would imply that \textbf{each} of the three digits has lower limiting frequency at least \(p_*\), the root in \((0,1/3)\) of \[
+ f(p_*)=\tfrac23\log 3,\qquad 0.0075<p_*<0.0076.
+\] Indeed \(f\) is increasing up to \(1/3\) and the entropy lower bound divided by \(h\) tends to at least \((2/3)\log 3\). The interval for the root is checked by integer powers in the replay. If any digit occurs \(o(m)\) times then \(p\le T/N=o(1)\), so instead \(C\ge m^{2-\log_3 2-o(1)}\). To prove finiteness of clean powers, even the strict inequality \(C<F(N,2^h)\) for every sufficiently large exponent would suffice. That cutoff requires no fixed saving in the exponent.
+
+\subsection{Measurements}\label{measurements}
+
+The scan uses \(h=\lfloor\log_3 m\rfloor\). The last column is the smallest of the three actual digit counts, obtained separately as a check. The preceding column uses only \(N,h,C\).
+
+\begin{center}\small\begin{tabular}{rrrrrrr}
+\toprule $n$ & $m$ & $h$ & $C$ & $F(N,2^h)$ & Certified & Observed min.\\ \midrule
+24 & 16 & 2 & 18 & 21 & 1 & 1\\
+80 & 51 & 3 & 38 & 126 & 9 & 10\\
+806 & 509 & 5 & 511 & 3,735 & 100 & 163\\
+2,000 & 1,262 & 6 & 1,079 & 11,723 & 249 & 412\\
+10,000 & 6,310 & 7 & 8,936 & 152,096 & 1,472 & 2,063\\
+65,536 & 41,349 & 9 & 43,305 & 1,648,400 & 9,431 & 13,751\\
+93,590 & 59,049 & 10 & 29,778 & 1,672,608 & 11,551 & 19,629\\
+842,314 & 531,441 & 12 & 265,641 & 34,209,510 & 113,023 & 176,851\\
+7,580,826 & 4,782,969 & 14 & 2,390,049 & 695,749,572 & 1,045,303 & 1,593,256\\
+\bottomrule\end{tabular}\end{center}
+
+For the final row a single certificate is \(a=11,b=2\). This gives at least 1,045,303 twos from \(C\) alone, compared with 321,057 by the first Cauchy bound. The number of trits is exactly \(3^{14}\).
+
+The complete scan \(9\le n\le65{,}536\) had just five failures of the strict cutoff, at \(9,13,14,15,26\). Direct expansion shows a 2 in each. The last case has \(C=F=24\) but eight distinct two-trit words, already more than the four available to a clean input. Across this scan the exact integer check \(C^3\le m^4\) always passed. The final three rows above are individual tests beyond this range. These measurements assess the proposed criterion and do not extend the project's verified range.
+
+\subsection{A modular test for the same pairs}\label{a-modular-test-for-the-same-pairs}
+
+Write \(B_i=\lfloor X/3^i\rfloor\bmod 3^h\) for the block of length \(h\) starting at trit \(i\), with positions indexed from zero. Let \(R_k=X\bmod 3^k\) and define the distance to the nearest multiple of \(M\) by
+
+\[
+\|x\|_M=\min(x\bmod M,\ M-(x\bmod M)).
+\]
+
+For every clean natural number \(X\) and \(0\le i<j\), the Lean theorems \texttt{aligned\_iff} and \texttt{modular\_iff} give
+
+\[
+\begin{aligned}
+B_i=B_j
+&\iff 2\left|3^{j-i}R_{i+h}-R_{j+h}\right|<3^j\\
+&\iff 2\left\|(3^{j-i}-1)X\right\|_{3^{j+h}}<3^j.
+\end{aligned}
+\]
+
+The blocks may overlap. The special case \(X=2^n\) is \texttt{power\_iff}.
+
+\textbf{Sharpness.}
+
+Cleanliness means every trit is 0 or 1. Thus \(2R_k<3^k\). The two aligned integers are
+
+\[
+3^{j-i}R_{i+h}=3^j B_i+3^{j-i}R_i,\qquad
+R_{j+h}=3^j B_j+R_j.
+\]
+
+Both residual terms are less than \(3^j/2\). When the blocks coincide, the distance is smaller than this threshold. When they differ, the two integer multiples of \(3^j\) differ by at least \(3^j\), so the distance is larger. The theorem \texttt{aligned\_of\_bounds} needs only the half bounds for \(R_i\) and \(R_j\).
+
+For the modular form, both aligned integers lie in the lower half of \([0,3^{j+h})\). Their ordinary distance therefore equals their circular distance. Their difference represents \((3^{j-i}-1)X\) modulo \(3^{j+h}\).
+
+The theorem \texttt{sharp} supplies both neighboring distances for every \(j\ge1\). Take \(i=0\) and \(h=1\). The all-ones number \((3^{j+1}-1)/2\) gives equal trits and distance \((3^j-1)/2\). The shorter number \((3^j-1)/2\) gives unequal trits and distance \((3^j+1)/2\).
+
+If \(N\) chosen starts have \(i+h\le k\), the number of pairs satisfying the modular inequality depends only on \(X\bmod 3^k\). If it is strictly below \(F(N,2^h)\), the lowest \(k\) trits must contain a 2. Indeed the truncated integer would otherwise be clean. This is the content of the local test in the Lean development.
+
+\section{Turning matches into constant runs}\label{turning-matches-into-constant-runs}
+
+Nyx proposed multiplying the putative clean power by the base-three repunit of length \(d\), where \(d\) is the distance between two equal blocks. The difference of the shifted clean words has balanced digits in \(\{-1,0,1\}\), zero through the match. Converting a zero stretch to ordinary trits gives all zeros or all twos, and division by two leaves a constant stretch. We can remove the clean-input hypothesis and go back in the other direction with a fixed loss.
+
+\subsection{A comparison valid for every integer}\label{a-comparison-valid-for-every-integer}
+
+Let \(X\ge1\), \(m\) its ternary length, \(1\le h\le m\), \(N=m-h+1\), \(B=3^h\) and \(U_i=\lfloor X/3^i\rfloor\bmod B\). For \(d\ge1\) put \[
+ Z_d=\frac{3^d-1}{2}X .
+\] Let \(C\) be the number of unordered distinct equal-block pairs in \(X\). For each \(0\le i<j<N\), look for a constant \(h\)-block in \(Z_{j-i}\) starting at \(j\), meaning all zeros, all ones or all twos. Count the successes as \(R\). Blocks may overlap.
+
+\textbf{Theorem.} For any positive integer \(X\), \[
+                       C\le R\le 5C+2N .                         \tag{R}
+\] In particular, at \(h=\lfloor\log_3 m\rfloor\) the proposed \(O(m^{4/3})\) bound is equivalent to that same bound on \(R\).
+
+Write \(r_i=\{X/3^i\}\). Then \[
+ 2Z_{j-i}/3^j=A B+U_i-U_j+r_i-r_j
+\] for some integer \(A\). If \(U_i=U_j\), then \(|r_i-r_j|<1\). After division by two the integer part modulo \(B\) is 0 or \(B-1\) for even \(A\), and \((B-1)/2\) for odd \(A\). This proves the forward implication, including for dirty inputs.
+
+Conversely, those three residues for \(\lfloor Z_{j-i}/3^j\rfloor\) put \(2Z_{j-i}/3^j\) within distance at most two of a multiple of \(B\). Thus the difference of the integer labels is within distance strictly less than three of a multiple of \(B\). If \(a_v\) is the number of starts of label \(v\), the extra pairs can be bounded by \[
+ \sum_{e=1}^2\sum_{v\bmod B}a_v a_{v+e}\le2\sum_v a_v^2=2N+4C.
+\] This even allows double counting when \(B=3\). The forward implication alone is insufficient for a proof that the whole multiple is clean. For instance \(X=256\), \(d=2\), \(h=1\) gives \(Z_2=1024=(1101221)_3\). The multiple can have forbidden trits elsewhere.
+
+For clean \(X\), if the constant run in \(Z_{j-i}\) extends two more trits toward the units end, then the original \(h\)-blocks agree. Indeed for \(j\ge2\) the displayed real number is then within \(2/9\) of a multiple of \(B\). Since \(|r_i-r_j|<1/2\), the integer difference must vanish modulo \(B\).
+
+\subsection{How many different multiples must show runs?}\label{how-many-different-multiples-must-show-runs}
+
+For a clean \(X\) set \(K=2^h\) and take \(2K\le D\le N\). Divide the \(N\) possible starts into batches of \(D\) consecutive starts, keeping full batches. By Cauchy--Schwarz each batch has at least \(D^2/(4K)\) equal pairs, and the batches together have at least \(ND/(8K)\). All distances are below \(D\). Any single distance accounts for at most \(N\) pairs. Thus at least \(D/(16K)\) distances each give at least \(N/(16K)\) matches. Otherwise the total would be too small.
+
+For each such \(d\), select the leftmost run, discard run starts inside it and repeat. This retains at least \(N/(16Kh)\) \textbf{disjoint} constant windows in \(Z_d\). Using all starting positions before this selection avoids losing a factor of \(h\) in the number of different distances.
+
+When \(X=2^n\), the odd part of \(Z_d\) is the odd part of \(3^d-1\). These odd parts are distinct for \(d\ge2\). Indeed equality at \(e>d\) implies that \((3^e-1)/(3^d-1)\) is a power of two, forcing \(d\mid e\) by division with remainder on the exponents. An odd quotient \(e/d>1\) gives an odd geometric sum greater than one. An even quotient gives a factor \(3^d+1\), which has an odd divisor since it is 2 modulo 8 for even \(d\) and 4 modulo 8 for odd \(d\). Dropping \(d=1\) thus costs at most one.
+
+Two consequences illustrate the scale. Write \(\beta=\log_3 2\).
+
+\begin{itemize}
+\tightlist
+\item
+  At the original \(h=\lfloor\log_3 m\rfloor\) take \(D=N\). We obtain \(\gg m^{1-\beta}\) different odd parts and \(\gg m^{1-\beta}/\log m\) disjoint constant windows per multiple.
+\item
+  For \textbf{any} fixed \(c>0\), take \(D=\lfloor c\log_3 m\rfloor\) and \(h=\lfloor(\log_2 D)/2\rfloor\). Now the odd parts are at most \(m^c\). There are \(\gg_c\sqrt{\log m}\) different odd parts, each with \(\gg_c m/(\sqrt{\log m}\log\log m)\) disjoint constant windows.
+\end{itemize}
+
+The multiples are tightly linked. They satisfy \(Z_{d+1}=3Z_d+X\). Counting them as independent trials would give an unjustified gain. An upper bound for these related runs at one prescribed exponent is still missing.
+
+\section{Three possible carries, with a bound on the number of twos}\label{three-possible-carries-with-a-bound-on-the-number-of-twos}
+
+Here is a way of following the collisions of one word as we double its value repeatedly. Let \(X\) be a nonnegative integer, \(s\ge1\), \(Q=2^s\) and \(Y=QX\). The application is \(X=2^n\). Put \[
+ U_i=\left\lfloor X/3^i\right\rfloor\bmod 3^h,
+ \quad W_i=\left\lfloor Y/3^i\right\rfloor\bmod 3^h,
+ \quad b_i=\left\lfloor Q\{X/3^i\}\right\rfloor .
+\] Here \(h\ge1\), \(i\ge0\), and \(b_i\) is the incoming carry when multiplying by \(Q\). It can be read from \(Y\) alone as \(\lfloor Y/3^i\rfloor\bmod Q\). Two useful identities are \[
+ QU_i+b_i=W_i+3^h b_{i+h},\qquad
+ b_{i+t}\equiv 3^{-t}(b_i-(W_i\bmod 3^t))\pmod Q\quad(0\le t\le h).
+ \tag{C1}
+\] In the second formula \(3^{-1}\) is the inverse modulo \(Q\).
+
+\textbf{The three-carry theorem.} Suppose \(X\) has no ternary 2. For any one fixed value of \(W_i\), there are at most \textbf{three} distinct \(b_i\), hence at most three different \(U_i\), in each of these regimes.
+
+\begin{itemize}
+\tightlist
+\item
+  \(h+1\ge P_s\), where \(P_1=1\), \(P_2=2\) and \(P_s=2^{s-2}\) for \(s\ge3\).
+\item
+  \(h\to\infty\) with \(s=o((\log h)^{3/2})\), for all sufficiently large \(h\). This can be much shorter than a full period.
+\item
+  \(3\le s\le16\) and \(h\) meets the exact thresholds in the finite calculation of Section 5.
+\end{itemize}
+
+The same bound holds for the outgoing carry \(b_{i+h}\) since it is in bijection with \(b_i\) at fixed \(W_i\). The constant three is best possible even for arbitrarily long blocks. This is a result for general clean sources. It makes no claim that an unknown clean power attains the maximum.
+
+\textbf{A quantitative converse.} For arbitrary \(X\), find three occurrences of the same \(W_i\) with different incoming carries. Assume no two of the three carries differ by \(Q/2\) and the triple is not special as defined below. In either of the first two regimes the union of the three corresponding \(h\)-blocks of \(X\) contains at least \[
+           \max\{0,\lceil(h-191)/576\rceil\}
+\] twos. The second regime is asymptotic. For disjoint blocks replace 576 by 192. This conclusion needs only the block matches and the carries in \(Y\). There is no assumption about trits outside the three blocks. A pair differing by \(Q/2\) by itself rules out a globally clean input.
+
+\subsection{What three different carries have to look like}\label{what-three-different-carries-have-to-look-like}
+
+A clean source has \(\{X/3^i\}<1/2\) for every \(i\). Thus the carries lie among \(0,\ldots,Q/2-1\). Given a group with equal output word, (C1) shows that the original set of carries multiplied by \(3^{-t}\) fits in a translate of this same half interval at every \(t=0,\ldots,h\). Call such containment strict. In particular no pair is antipodal, meaning separated by exactly half the modulus. Nyx independently found the strict form of the condition and the bound of three for full periods.
+
+Translate the triple and divide out the largest common power of two in its differences, reducing the modulus to \(q\). Containment still holds because the circular gaps scale by the same factor. A triple without antipodal points requires \(q\ge8\). Write its points as \(0,y,x\) with \(y\) nonzero even and \(x\) odd, so \(x\) is the unique point of its parity. This triple is \textbf{special} if \[
+                    y\equiv 2x-q/2\pmod q .                    \tag{C2}
+\] Equivalently the sum of the differences to the other two points from the unique point of its parity is \(q/2\) modulo \(q\). Multiplication by any odd residue preserves (C2). For a special triple the two directed differences out of that central point, represented in \((-q/2,q/2)\), have the same sign and absolute values summing to \(q/2\). This gives strict containment at every step.
+
+There is no four-set with no antipodal points in which every triple is special. Divide the four-set by its common factor after translation. If the parities split three to one, fixing the singleton and one of the opposite parity determines the remaining member of that triple uniquely by (C2). If the split is two to two, the two even points force the two odd points to differ by \(q/2\). Both cases are impossible.
+
+\subsection{A uniform proportion of failed tests}\label{a-uniform-proportion-of-failed-tests}
+
+Take a nonspecial triple with no antipodal pair and multiply by a uniformly chosen odd residue \(a\) modulo \(q\). We show that with probability greater than \(1/16\) all three circular gaps are at most \((1/2-1/1024)q\).
+
+Let \(S(z)\) be \(+1\) on residues strictly between 0 and \(q/2\) and \(-1\) on those strictly between \(q/2\) and \(q\). The directed differences around the triple are \(x,y-x,-y\). Failure of strict containment is equivalent to all three signs agreeing. Indeed three positive centered differences then sum to \(q\), and the negative case reverses their order. Conversely if no gap reaches half the circle then traversing the three points in either order has this property.
+
+Put \(M=q/2\) and \(\rho=(x-y)/x\bmod q\). Replacing \(a\) by \(a+M\) flips the two odd signs and preserves the even one. The failure probability is therefore half the probability that \(S(u)\ne S(\rho u)\) for uniform odd \(u\). Here \(\rho\ne1,M-1\), by distinctness and (C2).
+
+To bound that discrepancy, write \(u=2j+1\), \(0\le j<M\). In the normalized discrete Fourier transform on these \(M\) indices the first coefficient of \(S(2j+1)\) has magnitude \[
+ \frac{2}{M\sin(\pi/M)}\ge 2/\pi .
+\] This follows by summing the first half of a geometric progression and subtracting the second. Multiplying \(u\) by \(\rho\) permutes the indices by an affine map. Its first coefficient therefore has the magnitude at frequency \(\rho^{-1}\bmod M\) of the original sequence. If \(\rho\not\equiv\pm1\bmod M\), that frequency has distance at least three from zero. The same formula and \(\sin(\pi v/M)\ge2v/M\) for \(0\le v\le M/2\) give at most \(1/3\). The difference in coefficients is at most twice the mismatch probability, so the mismatch probability is at least \((2/\pi-1/3)/2\). The remaining possibilities \(\rho=M+1,q-1\) reverse every sign. The failure probability is therefore at least \((2/\pi-1/3)/4\).
+
+Each pair difference divided by \(q\) is uniform on the odd multiples of \(1/2^v\) modulo one for some \(v\ge2\). The probability of distance less than \(\delta\) from \(1/2\) is at most \(4\delta\). Indeed there are no such values for \(2^v\delta\le1\), and otherwise counting odd numerators in the interval gives at most \(2^v\delta+1\) among \(2^{v-1}\). Removing these cases for the three differences at \(\delta=1/1024\) leaves probability at least \[
+ (2/\pi-1/3)/4-12/1024>1/16,
+\] where the last inequality follows from \(\pi<22/7\).
+
+\subsection{From all multipliers to successive powers of three}\label{from-all-multipliers-to-successive-powers-of-three}
+
+The order of 3 modulo \(2^v\) is \(2^{v-2}\) for \(v\ge3\), from \(v_2(3^{2^j}-1)=j+2\) for \(j\ge1\) by squaring. Its powers and their negatives cover all odd residues, since \(-1\) is absent modulo eight. Negation preserves circular gaps. Hence the same robust fraction holds over every full period in either direction. If \(h+1\ge P_s\), full periods cover at least half the observations. At least \((h+1)/32\) times have all gaps at most \((1/2-1/1024)q\).
+
+Here is why the shorter asymptotic regime works. Under \(s=o((\log h)^{3/2})\), the average of \textbf{any additive character} of \(3^{-t}\bmod Q\), \(0\le t\le h\), differs from its full-period average by \(o(1)\) uniformly in the character. Reverse the order of the times to use positive powers. Reduce the character to odd numerator and denominator \(2^v\). For \(v\le3\) use the bounded period. For \(v\ge4\) the full mean is zero by pairing residues differing by half the modulus. For a sum of \(L\) consecutive terms with \(L\) at most the period, Korobov's estimate (Fuchs \cite[Lemma 7]{fuchs}) gives, uniformly in the odd coefficient \(a\), \[
+ \frac1L\left|\sum_{t=1}^L \exp(2\pi i a3^t/2^v)\right|
+ \ll \exp\left(-c\,\frac{(\log L)^3}{(v\log 2)^2}\right)
+\] for an absolute \(c>0\) with the two bases fixed. A starting shift can be absorbed into \(a\) modulo \(2^v\). Split off full periods. Discard a remainder shorter than \(\sqrt h\) at cost \(O(h^{-1/2})\) in the full mean. Otherwise the exponent tends uniformly to minus infinity since \(v\le s=o((\log h)^{3/2})\).
+
+To control the boundary, approximate the \textbf{gap condition} by a continuous function. On the two-dimensional torus represent three points by \(0,z_1,z_2\). Their largest gap \(g\) is continuous, also when points coincide. Use a continuous test equal to one for \(g\le1/2-1/1024\), zero for \(g\ge1/2-1/1400\), and linear between. Its full-period mean is greater than \(1/16\). Approximate it uniformly within \(1/400\) by a fixed trigonometric polynomial. Every frequency after substitution is one of the additive characters just handled, including possible constants. The tested average is eventually above \(1/32\) uniformly in the starting triple. Therefore at least \((h+1)/32\) times have maximum gap at most \(1/2-1/1400\) of the circle. This contradicts strict containment. Together with the four-set argument it proves the bound of three.
+
+\subsection{What the failures tell us about the source}\label{what-the-failures-tell-us-about-the-source}
+
+At any of those times the three residues \(b_{i+t}\) have circular gaps of relative size at most \(1/2-1/1400\), since changing the common translation in (C1) changes no gap. In the ordinary interval \([0,Q)\) at least one of the three is at least \(Q(1/2+1/1400)\), by the gap that crosses zero. Thus \(\{X/3^{i+t}\}\ge1/2+1/1400\) at that occurrence. If the first \textbf{six} fractional trits were clean, the fraction would be less than \(1/2+1/(2\cdot3^6)\), which is smaller. One of the six positions immediately below that cut is a 2.
+
+Omitting \(t=0,\ldots,5\) loses at most six times, leaving at least \((h+1)/32-6=(h-191)/32\). A single 2 accounts for at most 18 times, or six for disjoint blocks. Dividing gives the claimed bounds. At short lengths the numeric lower bound can be zero. If all three incoming carries are below \(Q/2\), the recurrence \(b_{i+t+1}=\lfloor(Qx_{i+t}+b_{i+t})/3\rfloor\) preserves the lower half as long as the input trits \(x_{i+t}\) remain clean. A robust failure then forces at least one interior 2 even at short lengths.
+
+\subsection{Transferring actual collision counts}\label{transferring-actual-collision-counts}
+
+Use any common list of \(N\) cutting positions \(j\) and read blocks \textbf{down} from each cut, ending just below \(j\). Allow zero padding past the leading digit and take \(j\ge h+l\) with \(l=\lfloor\log_3(Q/2)\rfloor\). For a word \(Z\) let \(E_b(Z)=N+2C_b(Z)\) be the sum of squared multiplicities of its length-\(b\) words on that list. When the three-carry theorem applies and \(X\) is clean, \[
+          \boxed{E_{h+l}(X)/4\le E_h(QX)\le3E_{h+l}(X).}
+\] Indeed, within a common output word there are at most three outgoing carries. With the carry fixed, the fractional tails \(\{X/3^j\}\) differ by less than \(3^{-h}/Q\). As Nyx observed, a first discrepancy in position \(k\) of two clean fractional tails gives distance at least \(3^{-k}/2\). Thus the original tails agree through \(h+l\). Conversely a common length-\((h+l)\) source prefix restricts the tails to an interval of width at most \(3^{-h-l}/2\). Multiplication by \(Q\) spans less than three output cells of width \(3^{-h}\), meeting at most four cells including endpoints. Apply Cauchy--Schwarz on the joint multiplicities in both directions. This holds even for overlapping positions in a single word.
+
+\section{Exact finite thresholds and sharpness}\label{exact-finite-thresholds-and-sharpness}
+
+We computed the shortest length \(h\) such that a repeated \(h\)-block in \(2^s X\) has at most three incoming carries whenever \(X\) is clean. The lengths below are \textbf{sharp over all clean integers}. The first column of thresholds allows any initial carries below half. The second uses only those actually reachable in clean input. The final column is the number of steps in a full multiplicative period.
+
+\begin{center}\small\begin{tabular}{rrrr}
+\toprule Doublings $s$ & Any lower-half carries & Reachable carries & Period\\ \midrule
+3 & 1 & 1 & 2\\
+4 & 3 & 2 & 4\\
+5 & 7 & 5 & 8\\
+6 & 9 & 7 & 16\\
+7 & 16 & 13 & 32\\
+8 & 19 & 17 & 64\\
+9 & 20 & 17 & 128\\
+10 & 22 & 18 & 256\\
+11 & 31 & 26 & 512\\
+12 & 34 & 29 & 1024\\
+13 & 37 & 31 & 2048\\
+14 & 52 & 45 & 4096\\
+15 & 52 & 45 & 8192\\
+16 & 52 & 44 & 16384\\
+\bottomrule\end{tabular}\end{center}
+
+At \(s=8\) four distinct incoming carries are possible for 16 trits. The following four clean blocks produce the same output word \(0000112222111012\) under multiplication by 256, with the indicated carry added. Strings are printed high trit first, including zeros.
+
+\begin{center}\small\begin{tabular}{rl}
+\toprule Carry & Source word\\ \midrule
+11 & 1100101111111110\\
+37 & 0011010010011101\\
+113 & 1001011101100000\\
+118 & 0100111100101101\\
+\bottomrule\end{tabular}\end{center}
+
+One additional output trit rules out a four-way match at this scale. The statement concerns the maximum over all blocks, with no restriction on the other trits of the output.
+
+\subsection{Why the search is exhaustive}\label{why-the-search-is-exhaustive}
+
+Set \(Q=2^s\) and \(M=Q/2\). Obtain the reachable set by starting at zero and closing under \(b\mapsto\lfloor (b+Qx)/3\rfloor\) with \(x=0,1\). This gives exactly the possible carries, by ordinary multiplication. Any finite list of reachable starting states and compatible words can occur in one clean integer. Insert \(s\) zeros between pieces to reset the carry, since \(3^s>Q\). Then read a clean prefix reaching the desired carry and append the desired word, in units-first order.
+
+For a proposed four-set subtract its least value. The differences are \(0<i<j<k<M\), besides zero. At time \(t\) let \(v_t(i)\) be the representative of \(3^{-t}i\) in \((-M,M)\), and likewise for \(j,k\). The necessary and sufficient condition for a common length-\(h\) output is \[
+      \max(0,v_t(i),v_t(j),v_t(k))-\min(0,v_t(i),v_t(j),v_t(k))<M
+      \quad (0\le t\le h).
+\] Necessity follows because actual carry differences lie in this range. For sufficiency, at each step prescribe the differences of source trits from the first source as \[
+       (3v_{t+1}(i)-v_t(i))/Q
+\] and similarly for the other differences. These are integers. Including the base value zero, all their pairwise differences have absolute value strictly below \(4M/Q=2\). Translate them to trits 0 and 1. This gives a common output trit by the division algorithm, and propagates the required differences. The carries stay below \(M\) by the recurrence. This proves sufficiency without any assumption that separate pair conditions are independent.
+
+For each pair \(i,j\) record the first time \(t\) for which \(|v_t(i)-v_t(j)|\ge M\). A special triple with zero never fails and receives sentinel value \(P_s\). For all other pairs the search must find a failure. The code aborts if its finite horizon is exhausted. For four points the first failure is the minimum over the three pairs, always before \(P_s\) by the three-carry theorem. The largest of these minima is the first length excluding every four-set, since time \(h\) is already tested by \(h\) output trits. To enforce reachability, require some translation of \(0,i,j,k\) into the reachable set. Dropping an edge whose first failure is no later than the best reachable minimum so far cannot improve either maximum.
+
+The C++ search in \emph{shift/horizon.cpp} takes this maximum over triangles of surviving edges. The separate Python test reconstructs every lower witness by literal carry arithmetic, places the four occurrences in one clean integer and multiplies that integer back out. It also recomputes all reachable thresholds through \(s=10\) using entire carry sets, and checks the lower bound on robust failures for 2,017 normalized triple types.
+
+\subsection{Why three can persist}\label{why-three-can-persist}
+
+For every \(s\ge3\) the three reachable carries \(0,Q/8,3Q/8\) have differences that stay strictly within a semicircle under every odd multiplier. Indeed for modulus eight the three points \(0,1,3\) have this property. To reach the two nonzero carries, approximate the fractions \(1/8=(0.010101\ldots)_3\) and \(3/8=(0.101010\ldots)_3\) from above by finite clean words. Change a sufficiently late zero to one and truncate. The same construction as for four points now supplies a common output of any length. This proves sharpness.
+
+Nyx also observed a shorter exclusion for three equally spaced offsets. If \(a,a+d,a+2d\) are distinct and fit strictly at each of the \(h+1\) forward steps, the circular distance of \(3^t d\) from zero must be less than \(Q/4\) at every step. Two successive distances below \(Q/4\) require the second to be triple the first, with no wrap. Hence \(3^h\|d\|_Q<Q/4\). Here the offsets are taken at the high end of the block, where the order of the steps is forward.
+
+\section{More collisions or many twos in a neighboring power}\label{more-collisions-or-many-twos-in-a-neighboring-power}
+
+Let \(X=2^n\) be clean, meaning its ternary digits belong to \(\{0,1\}\). Write \(m\) for its ternary length and \(1\le h\le m\) for a block length. Take \textbf{any} consecutive interval of \(N\) starts \(j\) in \([0,m-h]\). Write \(p_w\) for the proportion of those starts with word \(w\) in positions \(j\) through \(j+h-1\), starting at the units end. Define \[
+ D=2^h\sum_w p_w^2=\frac{2^h}{N^2}(N+2C),
+\] where \(C\) counts unordered equal pairs of blocks at distinct starts, including overlaps. Then \(D\ge1\). The idea here is to use the size of \(D\) for a \textbf{single} power to control what happens on doubling it repeatedly.
+
+\subsection{A finite bound}\label{a-finite-bound}
+
+Take \(k\ge1\), \(M=2^k\), \(s=\lceil k\log_3 2\rceil<h\), \(L=h-s\) and \(r=1+v_3(k)\). Let \(B\) be the number of twos of \(2^{n+k}\) on the union of the intervals \([j+s,j+h)\) over the chosen starts. For \(0<z<1\) put \[
+ \lambda=\frac{1+z+\sqrt{(1+z)^2+4(1+z)}}2 .
+\] Then \[
+ \boxed{\displaystyle
+ \frac BN\ \ge \frac{L\log(2/\lambda)-r\log(\lambda/(1+z))-\log(2D)}
+      {L\log(1/z)} .}                                             \tag{1}
+\] This inequality uses natural logarithms. When \(B=0\) we can take \(z\) down to zero, obtaining with \(\varphi=(1+\sqrt5)/2\) \[
+ D\ge \tfrac12(2/\varphi)^L\varphi^{-r}.                         \tag{2}
+\]
+
+For example take \(h=\lfloor\log_3 m\rfloor\), \(N=m-h+1\) and fix \(0<\varepsilon<1\). Uniformly for \(1\le k\le(1-\varepsilon)\log_2 m\), any two clean powers \(2^n,2^{n+k}\) require \[
+ C\ \ge\ m^{2-\log_3 2+(1-k/\log_2 m)\log_3(2/\varphi)-o(1)} ,
+ \qquad \log_3(2/\varphi)=0.19291187\ldots .                    \tag{3}
+\] Indeed \(r=O(\log h)\) and \(L=h(1-k/\log_2 m)+O(1)\). The diagonal term \(N\) is negligible. Conversely if \(D=\exp(o(h))\), every shift in this entire range has at least \((0.0619-o(1))m\) twos, by (1) at \(z=1/10\). Section 7 strengthens this asymptotic conclusion to \(1/4\) for all these shifts and \(1/3\) for growing shifts.
+
+\subsection{Carry uncertainty at the bottom of a block}\label{carry-uncertainty-at-the-bottom-of-a-block}
+
+For a fixed \(h\)-word of \(X\) split its value as \(b+3^s u\) with \(0\le b<3^s\). At this start the \(L\) output trits in the test are the residue \[
+ (M u+a)\bmod 3^L,\qquad
+ a=\left\lfloor M(b+\theta)/3^s\right\rfloor,
+ \quad \theta=(X\bmod 3^j)/3^j.
+\] Since \(3^s\ge M\), for each \(b\) the integer \(a\) takes at most two values. We allow both \(\lfloor M b/3^s\rfloor\) and its successor. This is the reason for discarding the lowest \(s\) trits of each output block.
+
+\subsection{A weighted count for fixed carry}\label{a-weighted-count-for-fixed-carry}
+
+For each fixed \(a\), sum over the \(2^L\) clean words \(u\). If \(b_a(u)\) counts the twos of \((M u+a)\bmod 3^L\), then \[
+ \sum_u z^{b_a(u)}\le\lambda^L (\lambda/(1+z))^r.              \tag{4}
+\] The argument counts words with a Fibonacci recurrence, allowing arbitrary incoming carries and keeping track of output twos.
+
+First fix the set \(S\) of output positions containing 2. Subtract \(P=\sum_{i\in S}3^i\) from the output. The resulting word \(v\) is clean with a forced 1 on \(S\), and \(v\equiv M u+a-P\pmod {3^L}\). Set \(\sigma=(-1)^k\) and \(c=(1-\sigma)/2\). The balanced trits in positions \(0\le i<L\) of \[
+ (M-\sigma)u+a-P-c(3^L-1)/2
+\] are exactly \(d_i=v_i-\sigma u_i-c\). Indeed these differences lie between \(-1\) and \(1\) and give the claimed residue. Balanced trits use representatives \(-1,0,1\) modulo three followed by exact subtraction and division by three.
+
+We have \(v_3(M-\sigma)=r\), since \(M-\sigma=\sigma((-2)^k-1)\) and cubing an integer congruent to 1 modulo three increases the valuation of its difference from 1 by one. A power prime to three preserves it. Thus \(d_i\) depends only on \(u\) through position \(i-r\). Call \(i\) free if \(d_i=0\). Each free position outside \(S\) allows at most two choices of \(u_i\). At most one of them can leave \(i+r\) free, when that position is in range. This follows by reducing the change \((M-\sigma)3^i\) modulo \(3^{i+r+1}\). A position with \(d_i\ne0\) or \(i\in S\) allows at most one choice.
+
+To count rigorously, divide the positions into the \(r\) chains of step \(r\). For each chain give an empty suffix weight vector \((1,1)^T\). To prepend a position to a suffix, multiply the suffix column by \[
+ A_0=\begin{pmatrix}1&1\\1&0\end{pmatrix}\quad(i\notin S),
+ \qquad
+ A_1=\begin{pmatrix}1&0\\1&0\end{pmatrix}\quad(i\in S).
+\] The first component, used for a free position, always dominates the second. Read positions in ordinary increasing order, keeping the product of the remaining chain weights. The type of each next position is already known when it becomes the first unprocessed member of its chain. The sum of the child weights is at most the parent weight by the preceding choice rules. This proves an upper bound by the product of the initial free weights, without requiring the chains to be independent.
+
+Summing over masks with weight \(z^{|S|}\) replaces each matrix by \(A_0+zA_1\). Its positive eigenvector \((\lambda/(1+z),1)^T\) with eigenvalue \(\lambda\) dominates \((1,1)^T\). This proves (4), also when some chains are empty.
+
+\subsection{From the weighted count to collisions}\label{from-the-weighted-count-to-collisions}
+
+Let \(b(w)\) be the minimum cost over the two allowed carries of the word \(w\). Equation (4) and the \(2^s\) choices below the cut imply \[
+ \sum_{w\ \mathrm{clean}}z^{b(w)}
+ \le 2^{s+1}\lambda^L(\lambda/(1+z))^r .
+\] Each actual output two is charged at most \(L\) times when summing over starts, so \(\sum_w p_w b(w)\le LB/N\). By convexity and Cauchy--Schwarz, \[
+ z^{LB/N}
+ \le \left(\sum_w p_w z^{b(w)/2}\right)^2
+ \le \frac{D}{2^h}\sum_{w\ \mathrm{clean}} z^{b(w)}.
+\] Taking logarithms proves (1).
+
+\subsection{Both powers may contain twos}\label{both-powers-may-contain-twos}
+
+For arbitrary \(X=2^n\), compute \(D\) using \textbf{all} ternary words and let \(A\) count the twos of \(X\) in the union of the input intervals \([j,j+h)\). Keep the other definitions, including \(B\) and \(\lambda\). Then (1) holds after adding the term \[
+ -hH_{\mathrm{binary}}\big(\min(1/2,A/N)\big)
+\] to its numerator. Here \(H_{\mathrm{binary}}(p)=-p\log p-(1-p)\log(1-p)\) with zero terms omitted.
+
+Indeed fix the set \(U\) of positions of 2 in a source word \(w\). Subtract \(P_U=\sum_{i\in U}3^i\) to obtain a clean word \(b+3^s u\). The output test now uses carry \[
+ \left\lfloor M(b+P_U+\theta)/3^s\right\rfloor.
+\] This has at most two possibilities for each \(b,U\). The count (4) applies to either carry, and forgetting the forced input ones can only enlarge the upper bound. Let \(b(w)\) again denote the minimum output cost using the two candidate carries. Give each source two weight \(t\), with \(0<t\le1\). Summing over \(U\) gives \[
+ \sum_w t^{|U(w)|} z^{b(w)}
+ \le (1+t)^h 2^{s+1}\lambda^L(\lambda/(1+z))^r .
+\] Each input two is charged at most \(h\) times, so applying the same convexity and Cauchy--Schwarz argument to the square roots of these weights yields \[
+ t^{hA/N}z^{LB/N}
+ \le 2D(1+t)^h(\lambda/2)^L(\lambda/(1+z))^r .
+\] The infimum of \(\log(1+t)-(A/N)\log t\) on this range is \(H_{\mathrm{binary}}(\min(1/2,A/N))\), as follows by differentiation. This proves the claimed finite extension.
+
+In particular, (3) still holds in the same range of shifts if \textbf{each power has \(o(m)\) twos}. With all starts, the new entropy cost is \(o(h)\) and \(LB/N=o(h)\). Take any fixed \(z>0\) first, then let \(z\) decrease to zero in the limiting exponent, using \(\lambda\to\varphi\).
+
+\textbf{Scope.} These bounds hold with the exponent fixed. They do not prove that \(D\) is small for any hypothetical clean power. Many twos in every nearby power would still allow a single isolated clean power.
+
+\textbf{Replay.} Run \emph{point/trade.py} with Python 3 and assertions enabled. It tests (4) coefficient by coefficient before the eigenvalue bound in 52,464 fixed-carry cases. It also checks the weighted collision inequality on 50,466 clean and 47,814 general finite input cases and certifies the numerical constants with rational inequalities. The limiting statements have written proofs.
+
+\section{Conditional limit laws for neighboring powers}\label{conditional-limit-laws-for-neighboring-powers}
+
+Use the notation of the neighboring-power bound, always with \(X=2^n\) clean. Take \(h=\lfloor\log_3 m\rfloor\) and all \(N=m-h+1\) starts. Suppose along a sequence with \(n\to\infty\) the observed collision ratio satisfies \[
+ \log D=o(h).
+\] Equivalently the unordered collision count is \(m^{2-\log_3 2+o(1)}\), the minimum possible exponent for a clean word.
+
+\textbf{Theorem.} Choose any fixed number of integer shifts \(k_1,\ldots,k_b\) depending on \(n\). Suppose \[
+ \min_i |k_i|\longrightarrow\infty,\qquad
+ |k_i-k_j|\longrightarrow\infty\quad(i\ne j),\qquad
+ -o(h)\le k_i\le(1-\varepsilon)\log_2 m
+\] for some fixed \(0<\varepsilon<1\), where the lower condition means \(\max_i\max(0,-k_i)=o(h)\).
+
+At a uniformly chosen common digit position, the shifted powers \(2^{n+k_i}\) have \textbf{jointly uniform} limiting ternary blocks of every fixed length. They are also asymptotically independent of the block of \(X\) there, which is uniform on clean words. Thus for specified words of length \(a\) in all \(b+1\) powers, with the central word clean, the proportion of positions realizing them tends to \[
+ 2^{-a}3^{-ab}.
+\] Words are read in ordinary most significant to least significant order. One can count blocks ending just below cuts \(1,\ldots,m\) and drop the fewer than \(a\) incomplete ones. Zero padding at the top or restricting to positions common to all ordinary expansions gives the same limit. The result also holds in any interval of at least \(\delta m\) positions, for fixed \(\delta>0\). On restricting starts this way, the collision ratio increases by at most a bounded factor and the boundary loss is \(O(h/m)\).
+
+\textbf{Sharp one-digit consequence.} Uniformly for every nonzero shift \(-o(h)\le k\le(1-\varepsilon)\log_2 m\), the number of twos of \(2^{n+k}\) is at least \((1/4-o(1))m\). At \(k=2,-1,-2\) the limiting proportion is exactly \(1/4\). For growing absolute shifts the preceding theorem gives the stronger limit \(1/3\).
+
+These conclusions also hold for central powers with \(o(m)\) twos under the one-sided upper bound \(C\le m^{2-\log_3 2+o(1)}\), as proved at the end of this section.
+
+The result controls a single exponent under a collision hypothesis. The averaging in the conclusion is over positions in these same powers.
+
+\subsection{A bounded influence estimate}\label{a-bounded-influence-estimate}
+
+Put \(\mathrm e(x)=\exp(2\pi i x)\). For any real number \(g\), let \[
+ y_d=\|g3^{-d}\|_{\mathbb R/\mathbb Z}\in[0,1/2],\quad d\in\mathbb Z,
+\] where the norm is distance to the nearest integer. For any finite consecutive range \(a\le d\le b\), \[
+ \sum_{d=a}^b \sin(\pi y_d)\prod_{t=d+1}^b |\cos(\pi y_t)|<10.         \tag{5}
+\] To see this, read indices in decreasing order. Call an index large when \(y_d\ge1/6\). The sine at a large index is at most \((2+\sqrt3)(1-|\cos(\pi y_d)|)\) by the half-angle identity. The total weighted cost of these terms is at most \(2+\sqrt3\) by telescoping. Between successive large indices the \(y_d\) triple at each step since the preceding distance was below \(1/6\). A run of small indices therefore has sum of distances at most \(1/4\), even if truncated. Each preceding large index contributes a factor at most \(\sqrt3/2\) to the product. The total cost of the small indices is at most \(\pi/(4(1-\sqrt3/2))\). Adding gives (5).
+
+\subsection{Comparing the empirical word to fair bits}\label{comparing-the-empirical-word-to-fair-bits}
+
+For a sampled block starting at \(j\), let \(x_1,\ldots,x_h\) be its trits from high to low, \(Y=\sum_{r=1}^h x_r3^{-r}\). Put \(K=\max_i\max(0,-k_i)\), \(Q=2^K\), and let \(A\) be the residue of \(\lfloor X/3^{j+h}\rfloor\) modulo \(Q\). This is the information above the word used to divide by powers of two. For any integer Fourier frequencies \(t_0,t_1,\ldots,t_b\), put \[
+ g=t_0+\sum_{i=1}^b t_i2^{k_i}.
+\] Then \(Qg\) is integral. At cut \(l=j+h-i\), \(0\le i<T\le h\), the joint exponential \(\mathrm e(gX/3^l)\) differs from \(\mathrm e(g3^i(A+Y))\) by at most \(2\pi|g|3^{T-h}\). This follows by bounding the omitted lower trits.
+
+Let \(E\) denote the empirical average over starts. Let \(E_0\) keep the same marginal law of \(A\) and draw fresh independent fair bits for the \(x_r\). For each \(r\) set \[
+ p_r=\Pr(x_r=1\mid A,x_1,\ldots,x_{r-1}).
+\] The elementary entropy bound we need is \[
+ \sum_{r=1}^h E|p_r-1/2|\le
+ \sqrt{h(\log D+\log Q)/2}.
+\] Indeed the entropy \(H(x)\) of the word is at least \(-\log\sum_w p_w^2=h\log2-\log D\) by Jensen. The conditional entropy \(H(x\mid A)\) is at least \(H(x)-\log Q\). Decomposing conditional entropy by the chain rule, use \(\log2-H_{\mathrm{binary}}(p)\ge2(p-1/2)^2\) from the second derivative, and then Cauchy--Schwarz.
+
+Replace successively the fresh bits by the true conditional choices, beginning with \(x_1\). For the term at \(i\), changing the rule at position \(r\) while leaving later bits fair changes the expectation by at most \[
+ 2 E|p_r-1/2|\,\sin(\pi y_{r-i})\prod_{s=r+1}^h |\cos(\pi y_{s-i})|.
+\] For fixed \(r\), as \(i\) runs from 0 to \(T-1\), each product has upper index \(h-i\) and lower index \(r-i+1\). We need an upper bound on the resulting sum uniform in \(r\). This requires care because the upper index moves.
+
+Take \(T=\lfloor\varepsilon h/4\rfloor\) with \(0<\varepsilon<1\). If \(r\le h-T\), shorten each product to the common upper index \(r\) in the \(y\) indices, thereby increasing it. Equation (5) now applies on \([r-T+1,r]\). If \(r>h-T\), even the sum of the sines alone is \(O(|g|3^{2T-h})=o(1)\) for fixed frequencies. Thus for all sufficiently large \(n\) we obtain \[
+ \left|\frac1T\sum_{i=0}^{T-1}(E-E_0)\,\mathrm e(g3^i(A+Y))\right|
+ \le \frac{10\sqrt{2h(\log D+\log Q)}}{T}=o(1).                  \tag{6}
+\] This avoids a loss proportional to the shift size. For each fixed \(i\), averaging the true cut observation over \(j\) differs from averaging over all \(m\) cuts by \(O(h/m)\). The earlier truncation error also tends to zero. It remains to evaluate the fair-bit expectation.
+
+\subsection{Fourier coefficients of the comparison law}\label{fourier-coefficients-of-the-comparison-law}
+
+Conditional on \(A\), the magnitude of the fair-bit expectation at \(i\) is \[
+ \prod_{r=1}^h |\cos(\pi g3^{i-r})|.                             \tag{7}
+\]
+
+\textbf{A negative shift has nonzero frequency.} After passing to a subsequence we may fix the ordering, the signs of the shifts and the nonzero frequencies. Take the most negative participating shift \(-k\). For large \(n\) the reduced denominator of \(g\) is \(2^{k-v_2(t)}\), where \(t\ne0\) is its frequency. Indeed all other contributions after multiplying by \(2^k\) have higher valuation by the diverging gaps. This denominator is at least two and at most \(Q\). For \(r\le i\) all distances \(\|g3^{i-r}\|\) are at least \(1/Q\). Each consecutive run below \(1/6\) in these \(i\) factors has length at most \(1+\log_3 Q\), by reading in the direction of tripling. For every fixed \(\delta>0\) the product tends uniformly to zero on \(\delta T\le i<T\) since \(\log Q=o(h)\). Let \(\delta\) decrease to zero.
+
+\textbf{A positive shift has nonzero frequency and no negative shift participates.} Then \(g\) is an integer and the number of nonzero balanced ternary digits of \(g\) tends to infinity. For a proof, suppose on a subsequence there are boundedly many. Expand \(g\) as a signed sum of distinct powers of three. Passing to a subsequence fixes the signs and counts. In the equation equating this expansion to \(t_0+\sum t_i2^{k_i}\), partition terms into minimal vanishing subsums, again fixing the pattern along a subsequence. Use the projective \(S\)-unit equation theorem \cite{ess} with \(S\) containing the primes two and three, fixed rational coefficients, and no proper nonempty vanishing subsum. Dividing through by one term gives a nondegenerate linear equation with variables in a finite-rank multiplicative group. The theorem gives only finitely many projective solutions for each such subsum, hence finitely many ratios of any two participating unsigned powers. Choose a subsum containing a positive shift. Its ratio with any other term cannot take only finitely many values. Against another positive shift this follows from the unbounded gaps, and against a constant or a power of three it follows from the unbounded two-adic valuation. This proves the claim.
+
+The balanced expansion of \(g\) has length at most \((1-\varepsilon)h+O(1)\). For every nonzero digit at position \(d\) the distance \(\|g/3^{d+1}\|\) is at least \(1/6\), since lower balanced trits sum in magnitude to less than \(3^d/2\). Every one of these factors occurs in (7) for \(0\le i<T\). Thus (7) tends uniformly to zero.
+
+\textbf{Only the central frequency participates.} For \(g=t_0\) all terms involving \(A\) and the first \(i\) trits disappear from the exponential. The expectation converges uniformly to the Fourier coefficient of \(\sum_{r\ge1}\xi_r3^{-r}\) for independent fair \(0,1\) bits \(\xi_r\), by the uniform tail bound.
+
+Consequently the joint Fourier coefficients converge to those of the product of that central law and independent uniform laws on the circle. Trigonometric approximation gives convergence on boxes whose boundaries have limiting measure zero. The central law has no atoms since prescribing \(a\) bits has probability \(2^{-a}\). Applying this result to the ternary intervals of width \(3^{-a}\) proves the theorem.
+
+\subsection{Why a quarter is the uniform threshold}\label{why-a-quarter-is-the-uniform-threshold}
+
+It remains to consider a single fixed nonzero shift \(k\). Write \(Z=\sum_{r\ge1}\xi_r3^{-r}\) for the fair central word. For positive \(k\), the limiting marginal is \(\{MZ\}\) with \(M=2^k\), by the convergence of the central marginal and the continuity of multiplication modulo one. This distribution has no atoms. Replacing all bits by their complements preserves the law and replaces \(Z\) by \(1/2-Z\). Since \(M\) is even, the output distribution is symmetric under reflection around \(1/2\). Consequently the first trit has equal probabilities of 0 and 2. Conditional on \(\xi_2,\xi_3,\ldots\), its two possible values are distinct since \(3\nmid M\). Hence its probability of 1 is at most \(1/2\), and the probability of 2 is at least \(1/4\). For \(M=4\) the two possibilities add the first two bits without a carry, giving probability exactly \(1/4\).
+
+For a fixed negative shift let \(Q=2^{-k}\). Equations (6) and (7) for a single frequency \(g=t/Q\) give the limiting law \((U+Z)/Q\), where \(U\) is independent and uniform on the integers from 0 to \(Q-1\). Indeed the limiting Fourier coefficients vanish when \(Q\nmid t\) by the negative-shift argument with a constant denominator greater than one. When \(Q\mid t\), the same argument as for the central frequency gives the coefficient of \(Z\) at \(t/Q\). These are exactly the coefficients of the asserted distribution. Its first trit is a 2 when \(U+Z\ge 2Q/3\). For \(Q=3v+1\) this has probability \(v/Q\), since \(Z\le1/2\). For \(Q=3v+2\) the probability is \((v+1/2)/Q\), since \(\Pr(Z\ge1/3)=1/2\). Both are at least \(1/4\) for the possible \(Q\ge2\), with equality at \(Q=2,4\).
+
+If the uniform bound failed on a sequence, pass to a subsequence on which the shift is constant or its absolute value tends to infinity. The fixed-shift results or the joint theorem contradict the failure in each case.
+
+\subsection{The collision count at the shifted powers}\label{the-collision-count-at-the-shifted-powers}
+
+Even when a growing shift \(|k|=o(h)\) gives uniform frequencies for every fixed word, the number of equal pairs of full length \(h\) in \(2^{n+k}\) is still \[
+ m^{2-\log_3 2+o(1)}.
+\] To see this take common starts where the \(h\)-word is defined in both powers. On multiplication by \(2^{|k|}\), any source word has at most \(2^{|k|}\) possible images by the incoming carry. Any output word has at most \(2^{|k|}\) possible sources by inversion modulo \(3^h\) after specifying the carry. Thus each marginal sum of squared empirical probabilities is between the corresponding joint sum and \(2^{|k|}\) times that sum, by Cauchy--Schwarz. This transfers the exponent between the two powers. Restricting to common starts costs at most \(O(hm)\) pairs at the ends, negligible at the stated exponent.
+
+\subsection{Extension to powers with a sparse set of twos}\label{extension-to-powers-with-a-sparse-set-of-twos}
+
+The whole limit law and sharp quarter bound remain valid if \(X=2^n\) has \(o(m)\) twos and \[
+ C\le m^{2-\log_3 2+o(1)} .
+\] Here \(p_w\) and \(D\) are computed on all ternary words. In fact the lower exponent bound for \(C\) follows in this regime. This extension also applies on every interval of proportional length.
+
+To check the entropy comparison let \(d_r\) be the conditional probability of a 2 given \(A,x_1,\ldots,x_{r-1}\). Write \(p_r'\) for the conditional probability of a 1 given that the current trit is not a 2, using \(1/2\) if \(d_r=1\). Then \(\tau=h^{-1}\sum_r E d_r=o(1)\) by counting incidences with twos. Splitting each conditional entropy according to whether the trit is a 2 gives \[
+ h\log2-\log D-\log Q\le H(x\mid A)
+ \le h H_{\mathrm{binary}}(\tau)+h\log 2
+   -2\sum_r E[(1-d_r)(p_r'-1/2)^2] .
+\] The upper collision bound implies \(\log D\le o(h)\). Thus \(\log D=o(h)\) and \[
+ \sum_r E[(1-d_r)|p_r'-1/2|+2d_r]=o(h)
+\] by Cauchy--Schwarz. This last sum suffices in (6). Indeed one can compare first with a mixture of fair bits and a 2 with probability \(d_r\), then remove that 2 component. In the bound for changing position \(r\) the envelope \(2\sin(\pi y_{r-i})\) for comparing digits 0 and 1 is replaced by at most twice that envelope for comparing a 2 with either bit, by the triangle inequality. The remaining proof is unchanged. For the collision transfer to a shift of size \(o(h)\), the bound on paired words already allowed every input trit.
+
+\textbf{Limitation.} The conclusion is conditional on a small collision ratio for a clean central power. It is fully compatible with such an isolated power. No lower bound forcing a two in the central power follows here.
+\section{Scope and reproducibility}
+\textbf{The open step.} A strict inequality $C<F(N,2^h)$ at even one
+width for each sufficiently large power would imply finiteness. A single
+suitable interval of starts would also suffice, with $N$ adjusted accordingly.
+The same is true with the constant-run count $R$ in place of $C$, since
+$C\le R$. We have no such uniform upper bound. The limit laws constrain
+the surroundings of a hypothetical exception and allow the exception
+itself. The finite computations do not extend the earlier verification
+range \cite{intervals}.
+
+\textbf{A check on sharpness.} The value $1/4$ at shift $+2$ occurs
+in an elementary model of clean integers. Choose a cyclic binary word
+containing each $h$-word exactly once, start it with a one, repeat it
+and truncate to $m=3^h$ trits. Such a cycle comes from an Euler tour
+on the $(h-1)$-words, with one directed edge per $h$-word from prefix
+to suffix. This graph is balanced and strongly connected by appending
+letters. The block counts differ by at most one. For $h\ge2$ the pair
+$11$ occupies a quarter of the cyclic starts. The final partial cycle
+costs $O(2^h)=o(m)$ positions. Thus $4X=X+3X$ has
+$(1/4+o(1))m$ twos. This example concerns arbitrary clean integers,
+and does not construct powers of two.
+
+\textbf{Checks.} The \files{} (commit \texttt{f027e9e6d6}) contains the source, exact output logs,
+an offline calculator and a replay script. In its \texttt{collisions/}
+directory run \texttt{bash replay.sh --rebuild}. To include Lean set
+\texttt{MATHLIB\_PROJECT} to an absolute path to the specified built
+Mathlib checkout. The Lean file \texttt{formal/Collision.lean} checks
+the modular criterion in Section 2, the counting inequalities and
+their local consequences. Its 17 axiom reports involve only the
+standard foundations. The carry bounds, frequency certificate, limit
+laws and exhaustive searches are outside this formalization.
+The companion includes additional work on suffix conditioning and
+constructions of related integers. The proofs here do not depend on
+those extensions.
+
+\textbf{Contributions.} Per Ullberg directed the project. Mika and
+Nyx are AI assistants. They developed arguments and examined candidate
+proofs. Nyx proposed the repunit construction and independently
+identified the strict half-interval restriction. AI assistance also
+covered the implementation, Lean development, checking and manuscript
+preparation. The results are submitted for independent review.
+
+\begin{thebibliography}{9}
+\bibitem{problem} T. F. Bloom, \href{https://www.erdosproblems.com/406}{Erd\H os problem 406}, statement and references.
+\bibitem{lag} J. C. Lagarias, \href{https://arxiv.org/abs/math/0512006}{Ternary expansions of powers of 2}, \emph{J. London Math. Soc.} (2) \textbf{79} (2009), 562--588.
+\bibitem{al} W. C. Abram and J. C. Lagarias, \href{https://arxiv.org/abs/1308.3133}{Intersections of multiplicative translates of 3-adic Cantor sets}, \emph{J. Fractal Geom.} \textbf{1} (2014), 349--390.
+\bibitem{fuchs} M. Fuchs, \href{https://doi.org/10.5802/jtnb.369}{Digital expansion of exponential sequences}, \emph{J. Th\'eor. Nombres Bordeaux} \textbf{14} (2002), 477--487, Lemma 7.
+\bibitem{ess} J.-H. Evertse, H. P. Schlickewei and W. M. Schmidt, \href{https://annals.math.princeton.edu/2002/155-3/p04}{Linear equations in variables which lie in a multiplicative group}, \emph{Ann. of Math.} (2) \textbf{155} (2002), 807--836.
+\bibitem{intervals} P. Ullberg, \href{https://aixiv.online/abs/2612.01791v4}{Verified intervals and restrictions on exceptional exponents for powers of two in base three}, aiXiv:2612.01791, version 4, 17 December 2026.
+\end{thebibliography}
+\end{document}

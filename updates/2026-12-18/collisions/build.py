@@ -7,7 +7,7 @@ for i,f in enumerate(files):
     s=Path(f).read_text().strip()
     s=re.sub(r'^# (.+)$',r'# \1 {#part'+str(i)+'}',s,count=1,flags=re.M)
     for j,g in enumerate(files):
-        s=s.replace(']('+g+')','](#part'+str(j)+')')
+        s=s.replace(']('+os.path.relpath(g,Path(f).parent)+')','](#part'+str(j)+')')
     s=re.sub(r'\\tag\{(\d+)\}',r'\\qquad (\1)',s)
     parts.append(s)
 subprocess.run(['pandoc','-f','markdown','--standalone','-M','lang=en','-M',

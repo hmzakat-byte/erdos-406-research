@@ -2,6 +2,13 @@
 
 We welcome error reports as much as confirmations. Open an issue for each mathematical objection or reproducibility problem. Identify the commit you reviewed. Omit private details from logs.
 
+## Repeated blocks and carries
+
+1. Follow the [collision replay](updates/2026-12-18/collisions/README.md) with the optional Lean project set. Distinguish the modular pair count on an arbitrary integer from the ordinary collision count. They agree for a clean input.
+2. Check the strict half-interval restriction on the carries. After discarding near-antipodal pairs, the failure fraction exceeds $1/16$. Verify the loss of six initial times in the quantitative conclusion.
+3. Examine both directions of the centered-difference test in the [threshold search](updates/2026-12-18/collisions/shift/finite.md). For four proposed lower-half carries, distinguish abstract starting states from reachable ones.
+4. For the [conditional law](updates/2026-12-18/collisions/point/law.md), check the moving endpoint in the cosine product, the role of the high residue for negative shifts and the nondegeneracy condition on the vanishing subsums. The collision bound is an assumption.
+
 ## Stopping and paired tests
 
 1. Run the [stopping replay](updates/2026-12-17/stopping/) with `--full`. Compare the split of the signed interval at the sign change, the inverse lookup at a bin boundary, and the quadratic coefficient modulo the last block.
