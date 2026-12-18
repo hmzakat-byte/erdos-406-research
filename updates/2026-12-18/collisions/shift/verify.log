@@ -1,0 +1,17 @@
+s 3 length 0 four carries [0, 1, 2, 3] word (empty)
+s 4 length 1 four carries [0, 2, 5, 6] word 0
+s 5 length 4 four carries [0, 5, 11, 15] word 2102
+s 6 length 6 four carries [1, 9, 22, 28] word 122011
+s 7 length 12 four carries [4, 43, 58, 63] word 020212111120
+s 8 length 16 four carries [11, 37, 113, 118] word 0000112222111012
+input words 1100101111111110 0011010010011101 1001011101100000 0100111100101101
+s 9 length 16 four carries [0, 83, 173, 252] word 2221122201012222
+s 10 length 17 four carries [54, 343, 468, 505] word 00012102020001001
+s 11 length 25 four carries [340, 707, 920, 997] word 2222122021100021020212121
+s 12 length 28 four carries [52, 70, 1977, 1990] word 0121112210220012112100122001
+s 13 length 30 four carries [1361, 2866, 3644, 3989] word 102000001102220020221100110001
+s 14 length 44 four carries [817, 2698, 6093, 7551] word 00100200122221120021100212101122221122010021
+s 15 length 44 four carries [1634, 5396, 12186, 15102] word 00201101022220010112201201210022220021020112
+s 16 length 43 four carries [1089, 3597, 29969, 31913] word 0110220212221002100211011012012221011211100
+Independent carry enumeration matched s=3 through 10.
+Checked nonspecial triple types 2017

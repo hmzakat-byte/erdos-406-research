@@ -1,0 +1,18 @@
+p* is between 75 and 76 parts per 10000
+inconclusive 9 pairs 7 minimum 6 distinct 2 digits 200222
+inconclusive 13 pairs 5 minimum 4 distinct 4 digits 102020102
+inconclusive 14 pairs 7 minimum 4 distinct 4 digits 211110211
+inconclusive 15 pairs 8 minimum 6 distinct 4 digits 1122221122
+inconclusive 26 pairs 24 minimum 24 distinct 8 digits 11200021111001111
+n h guaranteed_each a b
+24 2 1 7 64
+80 3 9 7 4
+806 5 100 9 3
+2000 6 249 7 2
+10000 7 1472 13 3
+65536 9 9431 11 2
+26 2 0 7 64
+15 2 0 5 64
+93590 10 11551 9 2
+842314 12 113023 9 2
+7580826 14 1045303 11 2

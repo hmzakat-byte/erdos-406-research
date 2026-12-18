@@ -1,0 +1,12 @@
+# What can one power tell us?
+
+[Erdős problem 406](https://www.erdosproblems.com/406) asks whether only finitely many powers of two have no 2 in base three. The stronger target here is to exclude every $2^n$ with $n>8$. We call a number **clean** when it has only trits 0 and 1. This companion to *Block collisions, carry rigidity and neighboring powers of two in base three* gives partial results. The universal step remains open.
+
+Read all overlapping blocks of $h$ trits in the $m$-trit expansion of $2^n$. Count unordered pairs of different starts with equal blocks, and call this count $C$. Overlaps are allowed. A clean power must repeat words often because it has only $2^h$ choices. Our main question is whether a single power can ever repeat them that often once $n$ is large.
+
+* **One power.** [The finite bound](trial/energy.md) converts the pair count into a simultaneous lower bound on occurrences of each digit. At $h=\lfloor\log_3 m\rfloor$, the original target $C=O(m^{4/3})$ would imply positive lower density of all three digits. For finiteness it suffices to beat the exact minimum for a missing digit by just one pair.
+* **A family of multiples.** [Nyx's observation and its converse](nyx/runs.md) convert the problem to counting constant blocks in $(3^d-1)2^{n-1}$. The comparison works for arbitrary input digits. The [carry theorem](shift/shift.md) bounds ambiguity when transferring repeated blocks to nearby powers.
+* **Nearby powers.** For a clean central power, the smallest possible exponent for $C$ at that scale is $2-\log_3 2$. If the count is $m^{2-\log_3 2+o(1)}$ along a hypothetical unbounded sequence, [the neighboring powers](point/law.md) at every fixed nonzero offset have at least $(1/4-o(1))m$ twos. The theorem covers growing offsets as well. This describes what could surround an isolated exception. It does not exclude it.
+* **Many exponents.** [Conditioning on a suffix](average/average.md) gives low collision counts on a growing window for almost every exponent within each allowed class. A single exceptional exponent can escape that argument. The final three chapters examine what information can be kept when generating related integers from the same word.
+
+**Verification.** The [modular test and counting lemmas](formal/collision.md) are formalized in Lean. Other results have written arguments, with finite computations where specified. The accompanying repository includes the sources, logs and a replay script. This is a working research draft.

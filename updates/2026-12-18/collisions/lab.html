@@ -1,0 +1,78 @@
+<section class="tester" aria-label="Interactive collision calculator">
+<div class="kicker">ERDŐS 406 &nbsp; / &nbsp; RESEARCH NOTE</div>
+<div class="title">Counting repeated ternary blocks</div>
+<p>Choose a power of two. See how many times each digit must occur, using only the number of repeated blocks.</p>
+<div class="choices">
+<button id="p8">2⁸</button><button id="p14">2¹⁴</button><button id="p26">2²⁶</button><button id="p80">2⁸⁰</button><button id="p806">2⁸⁰⁶</button><button id="p65536">2⁶⁵⁵³⁶</button>
+</div>
+<form id="choose"><label>Exponent <input id="exp" type="number" min="2" max="100000" required value="806"></label> <button type="submit">Calculate</button></form>
+<div class="slide"><label for="width">Width <span id="reading"></span></label><input id="width" type="range" min="1" max="8" value="5"></div>
+<div aria-live="polite">
+<div id="values"></div><div id="answer"></div><div id="actual"></div>
+</div>
+<div id="bits"></div><div class="caption" id="clip"></div>
+<p id="example"></p>
+<div class="caption">Positions start at 0 on the right. The default width is the largest h with 3ʰ at most the number of trits, or 1 for very short inputs. Everything runs offline.</div>
+</section>
+<style>
+#exp{font:inherit;background:#f2fffc;color:#143142;border-radius:6px;border:0;padding:8px;width:7em;margin:3px}
+#choose button{font-size:15px}#example{color:#9df2d4;font-size:15px}
+#values{margin-top:16px}#actual{font-size:15px}
+</style>
+<script>
+const el=id=>document.getElementById(id);
+const presets=[8,14,26,80,806,65536];
+function guarantee(N,h,C){
+ let K=2**h, cells=[K],best=0;
+ for(let j=1;j<=h;j++) cells.push(cells[j-1]*(h-j+1)/(2*j));
+ for(let b=1;b<=64;b++){
+  let lo=0,hi=2*N+b*h;
+  while(hi-lo>1){
+   let a=Math.floor((hi+lo)/2),s=0;
+   for(let j=0;j<=h;j++)s+=cells[j]*Math.floor(Math.max(0,a-b*j+1)/2);
+   if(s>=N)hi=a;else lo=a;
+  }
+  let z=hi*N-N-2*C;
+  for(let j=0;j<=h;j++)z-=cells[j]*Math.floor(Math.max(0,hi-b*j)**2/4);
+  best=Math.max(best,Math.ceil(z/(b*h)));
+ }
+ return best;
+}
+function sample(n,h){
+ const X=1n<<BigInt(n),str=X.toString(3),m=str.length;
+ let def=1;while(3**(def+1)<=m)def++;
+ h=h||def;
+ const N=m-h+1,K=2**h,q=Math.floor(N/K),F=K*q*(q-1)/2+q*(N%K);
+ let first=new Map(),cnt=new Map(),C=0,pair=null,t=[0,0,0];
+ for(const d of str)t[+d]++;
+ for(let j=0;j<N;j++){
+  const w=str.slice(m-j-h,m-j),c=cnt.get(w)||0;
+  if(!c)first.set(w,j);
+  else if(!pair){
+   const i=first.get(w),Z=(3n**BigInt(j-i)-1n)*X/2n;
+   const run=(Z/3n**BigInt(j)%3n**BigInt(h)).toString(3).padStart(h,'0');
+   pair={i,j,w,run};
+  }
+  C+=c;cnt.set(w,c+1);
+ }
+ return {n,m,h,N,C,F,K,t,pair,str,bound:Math.max(Number(C<F),guarantee(N,h,C))};
+}
+let selected=806;
+function render(n,h){
+ selected=n;el('exp').value=String(n);
+ const v=sample(n,h), f=x=>x.toLocaleString('en-US');
+ for(const p of presets)el('p'+p).setAttribute('aria-pressed',String(n===p));
+ el('width').max=String(Math.min(v.m,14));el('width').value=String(v.h);el('reading').textContent=String(v.h);
+ el('values').textContent=f(v.m)+' trits  ·  '+f(v.N)+' windows  ·  '+f(v.C)+' equal pairs  ·  '+f(v.F)+' pairs required if any digit is missing';
+ el('answer').textContent=v.bound?'At least '+f(v.bound)+' of each digit.':'Pair count inconclusive at this width.';
+ el('actual').textContent='Direct count  ·  '+f(v.t[0])+' zeros  ·  '+f(v.t[1])+' ones  ·  '+f(v.t[2])+' twos';
+ el('bits').innerHTML=Array.from(v.str.slice(-60),d=>'<span class="'+['zero','one','two'][+d]+'">'+d+'</span>').join('');
+ el('clip').textContent=(v.m<=60?'Entire ternary expansion':'Last 60 trits')+'  ·  twos in orange';
+ const p=v.pair;
+ el('example').textContent=p?'The word '+p.w+' occurs at positions '+p.i+' and '+p.j+'. Multiply this power by (3^'+(p.j-p.i)+' − 1)/2. At position '+p.j+' the product has the constant block '+p.run+'.':'All windows at this width are different.';
+}
+for(const p of presets)el('p'+p).addEventListener('click',()=>render(p));
+el('choose').addEventListener('submit',e=>{e.preventDefault();const n=Number(el('exp').value);if(Number.isInteger(n)&&n>=2&&n<=100000)render(n)});
+el('width').addEventListener('input',()=>render(selected,Number(el('width').value)));
+render(806);
+</script>

@@ -1,0 +1,8 @@
+All integer and width cases 49208
+n m h C R 8 6 1 7 15
+n m h C R 24 16 2 18 34
+n m h C R 80 51 3 38 131
+n m h C R 254 161 4 154 442
+n m h C R 806 509 5 511 1574
+n m h C R 2000 1262 6 1079 3240
+Nyx fixture checked at [8, 9, 10, 11, 12, 13, 17, 18, 21, 22, 33, 34]

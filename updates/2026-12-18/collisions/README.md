@@ -1,0 +1,11 @@
+# Erdős 406 · Counting repeated ternary blocks
+
+Supplementary arguments and standalone checks for [Paper 5](../paper/collisions.pdf). See the [interactive calculator](../Erdos406-collisions.html) and the [research overview](intro.md). Download the HTML and open it locally for the controls. The universal exponent bound remains open.
+
+Run `bash replay.sh` from the extracted source tree. Use `bash replay.sh --rebuild` to generate Erdos406-collisions.html beside the tree and check its structure. Requirements are Bash, GNU coreutils, Python 3.11+, Node.js 18+, a C++17 compiler (g++ with __uint128_t), GMP with C++ headers and Pandoc for the optional rebuild. The scan covers every exponent 9 through 65536 and three individual larger samples. The last three samples have lengths 3^10, 3^12 and 3^14. The C++ scan's minimum_frequency column gives the smallest observed count across the three trits. trial/entropy.py uses only the window length, number of starts and pair count for its stronger lower bound, then compares this to the observed minimum.
+
+For Lean, set MATHLIB_PROJECT to the absolute path of a built Lean 4.19.0 Mathlib project before replay. The project used for checking had Mathlib commit c44e0c8ee63ca166450922a373c7409c5d26b00b. Alternatively run `bash formal/lean.sh /absolute/path/to/your/project`. Only formal/Collision.lean is formalized. Its 17 axiom reports cover the modular and counting statements described in formal/collision.md.
+
+The other arguments are written proofs. nyx contains the repunit multiple comparison developed from Nyx's observation. shift contains the carry argument and finite exhaustive graph search. point covers neighboring exponents, average covers suffix conditioning, and amplify contains the integer constructions. Finite tests illustrate and check steps, with no numerical extrapolation serving as proof. build.py gives the chapter order and rewrites internal chapter links. lab.html contains the offline calculator. lab-check.cjs tests it against a separate sorting count.
+
+The stronger carry bound uses a robust fraction greater than 1/16. The replay verifies this inequality on the enumerated triples. All logs are plain text. SHA256SUMS covers the extracted source files except the checksum list itself. No external service or signing key is needed.

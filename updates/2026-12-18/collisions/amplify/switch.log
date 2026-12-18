@@ -1,0 +1,4 @@
+Zero sum lists 36928
+s h r L 4 4 1 2 input words 8192 outputs 11048 after correction 8704
+s h r L 4 5 2 3 input words 16384 outputs 16840 after correction 16384
+s h r L 6 4 1 2 input words 729 outputs 7983 after correction 3355
